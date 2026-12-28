@@ -312,8 +312,14 @@ pub(crate) struct Look<'a> {
 impl Look<'_> {
     /// Colour at a place on a triangle. `spread` is how many mm one pixel covers there.
     pub fn color(&self, tri: &Tri, uv: P2, spread: f64) -> [f32; 3] {
+        let (c, ink) = (self.board(tri, uv, spread), self.ink(tri, uv, spread));
+        std::array::from_fn(|i| c[i] * (1.0 - ink[3]) + ink[i])
+    }
+
+    /// The board or the product, without artwork.
+    pub fn board(&self, tri: &Tri, uv: P2, spread: f64) -> [f32; 3] {
         let rgb = |c: [u8; 3]| c.map(|v| f32::from(v) / 255.0);
-        let mut c = match tri.surface {
+        match tri.surface {
             Surface::Front => rgb(self.front),
             Surface::Back => rgb(self.back),
             Surface::Goods => self.goods.get(tri.panel - self.panels).map_or([0.8; 3], |c| rgb(*c)),
@@ -331,21 +337,18 @@ impl Look<'_> {
                     _ => base,
                 }
             }
-        };
-        if let Some(art) = self.artwork {
-            let tex = match tri.surface {
-                Surface::Front => art.front.as_ref(),
-                Surface::Back => art.back.as_ref(),
-                Surface::Edge | Surface::Goods => None,
-            };
-            if let Some(tex) = tex {
-                let a = art.sample(tex, uv, spread);
-                for i in 0..3 {
-                    c[i] = c[i] * (1.0 - a[3]) + a[i];
-                }
-            }
         }
-        c
+    }
+
+    /// The artwork at that place, and how much of the board it covers.
+    pub fn ink(&self, tri: &Tri, uv: P2, spread: f64) -> [f32; 4] {
+        let Some(art) = self.artwork else { return [0.0; 4] };
+        let tex = match tri.surface {
+            Surface::Front => art.front.as_ref(),
+            Surface::Back => art.back.as_ref(),
+            Surface::Edge | Surface::Goods => None,
+        };
+        tex.map_or([0.0; 4], |t| art.sample(t, uv, spread))
     }
 }
 

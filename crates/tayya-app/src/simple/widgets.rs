@@ -55,16 +55,24 @@ pub fn choice(ui: &mut Ui, names: &[&str], now: usize) -> Option<usize> {
     let w = ui.available_width();
     let (r, _) = ui.allocate_exact_size(vec2(w, 32.0), Sense::hover());
     ui.painter().rect_filled(r, 7.0, c.button);
+    // All as wide as each other, or as wide as their words when one of them is long.
+    let font = FontId::proportional(crate::theme::TEXT);
+    let words: Vec<f32> = names.iter().map(|n| ui.painter().layout_no_wrap(tr(*n), font.clone(), c.ink).size().x).collect();
     let part = w / names.len() as f32;
+    let left_over = (w - words.iter().sum::<f32>()) / names.len() as f32;
+    let equal = words.iter().all(|x| x + 14.0 < part);
+    let mut at = r.left();
     let mut out = None;
     for (i, n) in names.iter().enumerate() {
-        let b = Rect::from_min_size(pos2(r.left() + part * i as f32, r.top()), vec2(part, r.height())).shrink(2.5);
+        let wide = if equal { part } else { words[i] + left_over };
+        let b = Rect::from_min_size(pos2(at, r.top()), vec2(wide, r.height())).shrink(2.5);
+        at += wide;
         let resp = ui.interact(b, ui.scope_id().with(("choice", names[0], i)), Sense::click());
         if i == now {
             ui.painter().rect(b, 5.0, c.panel, Stroke::new(1.0, c.line), StrokeKind::Inside);
         }
         let ink = if i == now || resp.hovered() { c.ink } else { c.muted };
-        ui.painter().text(b.center(), Align2::CENTER_CENTER, tr(*n), FontId::proportional(crate::theme::TEXT), ink);
+        ui.painter().text(b.center(), Align2::CENTER_CENTER, tr(*n), font.clone(), ink);
         resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, i == now, *n));
         if resp.clicked() && i != now {
             out = Some(i);

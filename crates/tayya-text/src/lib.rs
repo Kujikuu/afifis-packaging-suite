@@ -60,6 +60,18 @@ pub fn arabic_pieces(line: &[char]) -> Option<Vec<Range<usize>>> {
     order(line, Some(unicode_bidi::Level::rtl()))
 }
 
+/// Brackets open towards the text in them, so in Arabic their pictures change places. The programs
+/// that draw letters don't do that by themselves. `arabic` is for a line of an Arabic text.
+pub fn turn_brackets(line: &str, arabic: bool) -> String {
+    const PAIRS: [(char, char); 4] = [('(', ')'), ('[', ']'), ('«', '»'), ('<', '>')];
+    let other = |c: char| PAIRS.iter().find_map(|p| (p.0 == c).then_some(p.1).or((p.1 == c).then_some(p.0)));
+    if !line.chars().any(is_arabic) || !line.chars().any(|c| other(c).is_some()) {
+        return line.to_string();
+    }
+    let info = unicode_bidi::BidiInfo::new(line, arabic.then(unicode_bidi::Level::rtl));
+    line.char_indices().map(|(i, c)| other(c).filter(|_| info.levels[i].is_rtl()).unwrap_or(c)).collect()
+}
+
 fn order(line: &[char], base: Option<unicode_bidi::Level>) -> Option<Vec<Range<usize>>> {
     if !line.iter().any(|c| is_arabic(*c)) {
         return None;
@@ -136,6 +148,7 @@ struct Letter {
 
 /// Letters of one line for a text of height 1, and the width of the line.
 fn line_up(line: &str) -> (Vec<Letter>, f64) {
+    let line = &*turn_brackets(line, false);
     let chars: Vec<char> = line.chars().collect();
     let order = pieces(&chars).unwrap_or_else(|| std::iter::once(0..chars.len()).filter(|r| !r.is_empty()).collect());
     let (mut out, mut x) = (vec![], 0.0);
@@ -269,6 +282,14 @@ mod tests {
         assert!(face("ټوپی").iter().all(|f| *f == pashto));
         // Digits stay the same ones inside Arabic text.
         assert_eq!(face("مقاس 12")[..2], [0, 0]);
+    }
+
+    #[test]
+    fn brackets_open_towards_their_text() {
+        assert_eq!(turn_brackets("عرض المشكلات (7)", true), "عرض المشكلات )7(");
+        assert_eq!(turn_brackets("اكتب «6 كب كيك» هنا", true), "اكتب »6 كب كيك« هنا");
+        assert_eq!(turn_brackets("Box (small) علبة", false), "Box (small) علبة");
+        assert_eq!(turn_brackets("plain (text)", true), "plain (text)");
     }
 
     #[test]

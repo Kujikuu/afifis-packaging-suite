@@ -17,9 +17,9 @@ pub fn is_arabic() -> bool {
 }
 
 struct Table {
-    exact: HashMap<&'static str, &'static str>,
+    exact: HashMap<&'static str, String>,
     /// Texts with `{}` for the parts that change, cut at those places.
-    open: Vec<(Vec<&'static str>, &'static str)>,
+    open: Vec<(Vec<&'static str>, String)>,
     /// What was worked out from `open` lately.
     known: Mutex<HashMap<String, String>>,
 }
@@ -33,6 +33,7 @@ fn table() -> &'static Table {
         let mut t = Table { exact: HashMap::new(), open: vec![], known: Mutex::default() };
         let mut lines = TEXTS.iter().flat_map(|t| t.lines()).filter(|l| !l.is_empty() && !l.starts_with('#'));
         while let (Some(en), Some(ar)) = (lines.next(), lines.next()) {
+            let ar = tayya_text::turn_brackets(ar, true);
             if en.contains("{}") {
                 t.open.push((en.split("{}").collect(), ar));
             } else {
@@ -72,7 +73,7 @@ fn times(text: String) -> String {
 fn arabic(text: &str, depth: usize) -> String {
     let table = table();
     if let Some(x) = table.exact.get(text) {
-        return (*x).to_string();
+        return x.clone();
     }
     // Commands that open a window end in dots in menus, and nowhere else.
     if let Some(x) = table.exact.get(format!("{text}...").as_str()) {
@@ -106,7 +107,7 @@ fn parts(text: &str) -> Option<String> {
     let table = table();
     let find = |p: &str| {
         let big: String = p.chars().take(1).flat_map(char::to_uppercase).chain(p.chars().skip(1)).collect();
-        let exact = |x: &str| table.exact.get(x).map(|x| (*x).to_string());
+        let exact = |x: &str| table.exact.get(x).cloned();
         exact(p).or_else(|| exact(&big)).or_else(|| exact(big.strip_suffix('s')?))
     };
     let one = |p: &str| {

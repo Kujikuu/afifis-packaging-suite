@@ -71,7 +71,7 @@ impl Drop for Work {
 }
 
 /// The quick looks, one after the other: part of the full size, and rays for each pixel.
-const LOOKS: [(f64, usize); 3] = [(0.4, 6), (1.0, 10), (1.0, 48)];
+const LOOKS: [(f64, usize); 3] = if cfg!(test) { [(0.1, 2), (0.1, 3), (0.1, 4)] } else { [(0.4, 6), (1.0, 10), (1.0, 48)] };
 
 impl ClientPicture {
     pub fn open(app: &mut App) -> Option<ClientPicture> {
@@ -251,7 +251,7 @@ impl ClientPicture {
 
     fn save(&mut self, app: &mut App, ctx: &egui::Context) -> bool {
         let name = files::safe_name(&self.name);
-        let mut dlg = rfd::FileDialog::new().add_filter("PNG picture", &["png"]).set_file_name(format!("{name}.png"));
+        let mut dlg = rfd::FileDialog::new().add_filter("PNG picture", &["png"]).set_file_name(format!("{name}, {}.png", tr("Picture").to_lowercase()));
         if let Some(p) = app.doc().and_then(|d| d.path.as_ref()?.parent().map(std::path::Path::to_path_buf)) {
             dlg = dlg.set_directory(p);
         }

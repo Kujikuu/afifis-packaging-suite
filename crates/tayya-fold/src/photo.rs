@@ -399,7 +399,10 @@ impl<'a> Room<'a> {
         let uv = t.uv[0] * k[0] + t.uv[1] * k[1] + t.uv[2] * k[2];
         let mut c = light_of(self.look.color(t, uv, spread));
         if t.surface != Surface::Goods {
-            c = fibre(c, uv, spread);
+            // Ink covers the paper, and its fibres too.
+            let bare = 1.0 - self.look.ink(t, uv, spread)[3];
+            let f = fibre(light_of(self.look.board(t, uv, spread)), uv, spread);
+            c = c.map(|c| c * (1.0 + (f - 1.0) * bare));
         }
         (c, n, o + d * h.far, t.surface)
     }
@@ -559,13 +562,13 @@ impl<'a> Room<'a> {
     }
 }
 
-/// Paper isn't one even colour. Far away the difference is too small to see.
-fn fibre(c: Rgb, uv: P2, spread: f64) -> Rgb {
+/// Paper isn't one even colour: how much lighter or darker it is here. Far away the difference is too small to see.
+fn fibre(c: Rgb, uv: P2, spread: f64) -> f32 {
     let seen = (1.0 - spread / 0.6).clamp(0.0, 1.0) as f32;
     // White board is smooth, brown board shows its fibres.
     let brown = (c[0] - c[2]).max(0.0) * 0.5 + 0.012;
     if spread >= 2.0 {
-        return c;
+        return 1.0;
     }
     let grid = |s: f64| {
         let (x, y) = (uv.x * s, uv.y * s * 0.35);
@@ -576,8 +579,7 @@ fn fibre(c: Rgb, uv: P2, spread: f64) -> Rgb {
         let low = g(i, j + 1.0) * (1.0 - fx) + g(i + 1.0, j + 1.0) * fx;
         top * (1.0 - fy) + low * fy - 0.5
     };
-    let v = 1.0 + (grid(1.1) + grid(3.7) * 0.7) * brown * seen + grid(0.35) * brown * 0.5 * (1.0 - spread / 2.0).clamp(0.0, 1.0) as f32;
-    c.map(|c| c * v)
+    1.0 + (grid(1.1) + grid(3.7) * 0.7) * brown * seen + grid(0.35) * brown * 0.5 * (1.0 - spread / 2.0).clamp(0.0, 1.0) as f32
 }
 
 /// Rays start this far from a surface, in mm, so that they don't meet it again.

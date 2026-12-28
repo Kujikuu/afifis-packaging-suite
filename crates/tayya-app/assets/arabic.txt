@@ -4539,8 +4539,8 @@ All shortcuts
 كل الاختصارات
 Open the settings folder
 فتح مجلد الإعدادات
-Choose a box and type its length, width and height. The drawing follows while you type. Click a flap to change only that flap.
-اختر علبة واكتب الطول والعرض والارتفاع، ويتغير الرسم أثناء الكتابة. انقر على أي لسان لتغييره وحده.
+Describe your product or choose a box, then type its length, width and height. The drawing follows while you type. Click a flap to change only that flap.
+صف منتجك أو اختر علبة، ثم اكتب الطول والعرض والارتفاع، ويتغير الرسم أثناء الكتابة. انقر على أي لسان لتغييره وحده.
 Drop your design on the window: PDF, Illustrator, SVG, PNG or JPEG. It covers the box, and you can move it or put it on one side.
 أفلت تصميمك على النافذة: PDF أو Illustrator أو SVG أو PNG أو JPEG. يغطي العلبة، ويمكنك تحريكه أو وضعه على وجه واحد.
 Fold the box, turn it around, and put a product inside. Save a picture, a film or a web page for your customer.
@@ -4625,22 +4625,6 @@ Report a problem
 الإبلاغ عن مشكلة
 Open About and press Copy details. Send that together with your project file.
 افتح عن البرنامج وانقر نسخ البيانات، ثم أرسلها مع ملف المشروع.
-Almost twice as many boxes
-ضعف عدد العلب تقريبًا
-More than 600 new designs: boxes with windows and tear strips, takeaway food, bottle carriers, displays, rigid boxes, bags, cards and inserts.
-أكثر من 600 تصميم جديد: علب بنوافذ وشرائط نزع، وعلب طعام، وحوامل زجاجات، وستاندات عرض، وعلب هارد، وحقائب ورقية، وكروت، وحشوات داخلية.
-Artwork from PDF, Illustrator and SVG
-التصميم المطبوع من PDF وIllustrator وSVG
-It lands in its place, and its text and inks stay as they are in the file for the printer.
-يستقر في مكانه، ويبقى نصه وأحباره كما هي في ملف المطبعة.
-Every knife and rule with its length, bends and bridges, as PDF and Excel.
-كل سكين قص وسكين كريز مع الطول والثنيات والبريدجات، بصيغة PDF وExcel.
-In Arabic and English, with a warning when it is too close to a fold or an edge.
-بالعربية والإنجليزية، مع تحذير عند اقترابه كثيرًا من طية أو حافة.
-A new welcome, guide and About
-شاشة ترحيب ودليل وصفحة عن البرنامج، كلها جديدة
-The guide is in the Help menu.
-الدليل في قائمة مساعدة.
 Can't save {}. {}
 تعذر حفظ {}. {}
 Can't open {}. {}
@@ -4813,3 +4797,31 @@ Taking the picture
 جارٍ التقاط الصورة
 No coat
 بدون
+Describe the product, find the box
+صف المنتج، وستجد العلبة
+Write "perfume bottle, 12 cm high" or "6 cupcakes". The box opens in the right size.
+اكتب «زجاجة عطر ارتفاعها 12 سم» أو «6 كب كيك»، وتفتح العلبة بالمقاس المناسب.
+The artwork is checked before print
+فحص التصميم المطبوع قبل الطباعة
+Missing bleed, blurred pictures, texts and codes on a fold: each one is shown on the box itself, flat and in 3D.
+بليد ناقص، صور غير واضحة، نصوص وأكواد فوق خط الطي: يظهر مكان كل منها على العلبة نفسها، مفرودة وفي 3D.
+A picture for the client
+صورة للعميل
+Your box as if it stood in a photo studio: from the front and the back, or open next to closed.
+علبتك كأنها في استوديو تصوير: من الوجه والظهر، أو مفتوحة بجوار المغلقة.
+More than 600 new boxes
+أكثر من 600 علبة جديدة
+Windows, tear strips, takeaway food, bottle carriers, displays, rigid boxes, bags, cards and inserts.
+علب بنوافذ وشرائط فتح، وعلب وجبات، وحاملات زجاجات، وستاندات، وعلب هارد، وحقائب، وكروت، وحشوات داخلية.
+The inside is as big as you ask
+المقاس الداخلي كما تطلبه تمامًا
+Trays with double walls and boxes with a tucked lid were a little too narrow. A box you saved earlier keeps its old size.
+كانت الصواني ذات الجدران المزدوجة والعلب ذات الغطاء الداخل أضيق قليلًا من المطلوب. العلب المحفوظة من قبل تبقى بمقاسها القديم.
+Safer and easier to type in
+حفظ أأمن وكتابة أسهل
+Safety copies of your work, pasting from other programs, and a cursor that follows Arabic.
+نسخ احتياطية من عملك، ولصق من البرامج الأخرى، ومؤشر كتابة يتبع اتجاه العربية.
+4. Look at the check
+4. راجع نتيجة الفحص
+If something could go wrong in print, a button under the artwork says how many places to look at, and shows them.
+إذا كان هناك ما قد يفسد في الطباعة، يظهر زر تحت التصميم المطبوع بعدد الأماكن التي تحتاج إلى مراجعة، ويعرضها لك.

@@ -581,3 +581,37 @@ impl Imported {
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The box to try at a print shop, with all its files:
+    /// `TAYYA_KIT=folder cargo test -p tayya test_box -- --ignored`
+    #[test]
+    #[ignore = "writes files for a print shop"]
+    fn test_box() {
+        let to = PathBuf::from(std::env::var("TAYYA_KIT").unwrap());
+        crate::lang::set_arabic(std::env::var("TAYYA_ENGLISH").is_err());
+        let d = tayya_library::designs().iter().find(|d| d.code == "A20.20.03.01").unwrap();
+        let (mut p, id) = tayya_library::open_design(d, crate::thumbs::default_material(d.board));
+        for (name, size) in [("A", 70.0), ("B", 45.0), ("H", 120.0)] {
+            p.params.rows.iter_mut().find(|r| r.name == name).unwrap().expr = size.to_string();
+        }
+        p.name = "Test box 70x45x120".into();
+        p.add_drawing("Box_3D", DrawingKind::Model3D(Model3D::new(id)));
+        let mut d = Doc::new(p, id);
+        let write = |name: String, data: Vec<u8>| files::write(&to.join(name), &data).unwrap();
+        let o = Options { dims: false, title: "Test box".into(), ..Default::default() };
+        for f in [Format::Pdf, Format::Dxf, Format::Dwg, Format::Cf2, Format::Ai] {
+            write(format!("test-box-cut.{}", f.ext()), flat(&mut d, id, f, &o).unwrap());
+        }
+        write("test-box-sizes.pdf".into(), print_pdf(&mut d).unwrap());
+        write("test-box.afbox".into(), d.project.to_file().unwrap());
+        let b = d.extent(id);
+        println!("{} {:.2} x {:.2} mm", d.project.name, b.w(), b.h());
+        for r in &d.project.params.rows {
+            println!("{} = {} {}", r.name, r.expr, r.note);
+        }
+    }
+}

@@ -12,7 +12,8 @@ pub fn line(p: &Painter, text: &str, font: FontId, color: Color32) -> Arc<Galley
 /// Add such a box with `edit`, which puts the cursor where it belongs.
 pub fn layouter(font: FontId, color: Color32) -> impl FnMut(&Ui, &dyn TextBuffer, f32) -> Arc<Galley> {
     move |ui, text, _| {
-        let mut g = line(ui.painter(), text.as_str(), font.clone(), color);
+        let shown = tayya_text::turn_brackets(text.as_str(), crate::lang::is_arabic());
+        let mut g = line(ui.painter(), &shown, font.clone(), color);
         if g.rows.len() == 1 && text.as_str().chars().any(tayya_text::is_arabic) {
             let row = &mut Arc::make_mut(&mut g).rows[0].row;
             place_cursors(Arc::make_mut(row), &text.as_str().chars().collect::<Vec<_>>());

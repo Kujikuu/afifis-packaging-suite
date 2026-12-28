@@ -175,7 +175,7 @@ impl Topic {
     fn lines(self) -> &'static [(&'static str, &'static str, &'static str)] {
         match self {
             Topic::Steps => &[
-                ("flat", "Box size", "Choose a box and type its length, width and height. The drawing follows while you type. Click a flap to change only that flap."),
+                ("flat", "Box size", "Describe your product or choose a box, then type its length, width and height. The drawing follows while you type. Click a flap to change only that flap."),
                 ("image", "Artwork", "Drop your design on the window: PDF, Illustrator, SVG, PNG or JPEG. It covers the box, and you can move it or put it on one side."),
                 ("box3d", "3D", "Fold the box, turn it around, and put a product inside. Save a picture, a film or a web page for your customer."),
                 ("layout", "Sheet and cost", "Type how many boxes you need. Every sheet size shows how many fit, the waste and the cost. Put your own prices in first."),
@@ -192,6 +192,7 @@ impl Topic {
                 ("save", "1. Save the template", "In Files, under For the designer, save the template as PDF, Illustrator or SVG."),
                 ("edit", "2. Draw on it", "Keep the page as big as it is. Let colours run about 3 mm over the cutting lines."),
                 ("import", "3. Bring it back", "Save as PDF and drop it on the window. It lands exactly where you drew it, and the text stays sharp for the printer."),
+                ("inspect", "4. Look at the check", "If something could go wrong in print, a button under the artwork says how many places to look at, and shows them."),
             ],
             Topic::Files => &[
                 ("print", "The printer", "The whole sheet with the artwork, in real size, as PDF or Illustrator."),
@@ -218,18 +219,19 @@ impl Topic {
 /// What this version brought, the most useful first.
 #[rustfmt::skip]
 const NEWS: &[(&str, &str, &str)] = &[
-    ("library", "Almost twice as many boxes", "More than 600 new designs: boxes with windows and tear strips, takeaway food, bottle carriers, displays, rigid boxes, bags, cards and inserts."),
-    ("image", "Artwork from PDF, Illustrator and SVG", "It lands in its place, and its text and inks stay as they are in the file for the printer."),
-    ("path", "Bending list for the steel", "Every knife and rule with its length, bends and bridges, as PDF and Excel."),
-    ("braille", "Braille", "In Arabic and English, with a warning when it is too close to a fold or an edge."),
-    ("wave", "A new welcome, guide and About", "The guide is in the Help menu."),
+    ("search", "Describe the product, find the box", "Write \"perfume bottle, 12 cm high\" or \"6 cupcakes\". The box opens in the right size."),
+    ("inspect", "The artwork is checked before print", "Missing bleed, blurred pictures, texts and codes on a fold: each one is shown on the box itself, flat and in 3D."),
+    ("image", "A picture for the client", "Your box as if it stood in a photo studio: from the front and the back, or open next to closed."),
+    ("library", "More than 600 new boxes", "Windows, tear strips, takeaway food, bottle carriers, displays, rigid boxes, bags, cards and inserts."),
+    ("measure", "The inside is as big as you ask", "Trays with double walls and boxes with a tucked lid were a little too narrow. A box you saved earlier keeps its old size."),
+    ("save", "Safer and easier to type in", "Safety copies of your work, pasting from other programs, and a cursor that follows Arabic."),
 ];
 
 pub fn guide(app: &mut App, ctx: &egui::Context, topic: &mut Topic) -> bool {
     if *topic == Topic::News {
         app.prefs.seen = VERSION.into();
     }
-    window(ctx, "Guide", vec2(760.0, 540.0), |ui| {
+    window(ctx, "Guide", vec2(780.0, 610.0), |ui| {
         above_buttons(ui, |ui| {
             Panel::left("topics").exact_size(200.0).resizable(false).frame(Frame::new().inner_margin(Margin::symmetric(10, 8))).show(ui, |ui| {
                 for t in Topic::ALL {
