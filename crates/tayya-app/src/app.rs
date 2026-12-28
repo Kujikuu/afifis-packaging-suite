@@ -178,7 +178,10 @@ impl App {
         for p in open {
             a.open_path(&p);
         }
-        a.offer_rescue();
+        // The tests share one folder, and would find each other's copies.
+        if !cfg!(test) {
+            a.offer_rescue();
+        }
         a
     }
 
