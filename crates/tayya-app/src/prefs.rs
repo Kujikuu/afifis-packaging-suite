@@ -54,7 +54,7 @@ impl Default for Prefs {
             show_tables: true,
             show_start: true,
             undo_limit: 100,
-            autosave: 5,
+            autosave: 2,
             grid: false,
             grid_step: 5.0,
             snap_grid: false,

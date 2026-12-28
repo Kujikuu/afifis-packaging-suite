@@ -60,12 +60,13 @@ pub fn rescue(app: &mut App, ctx: &egui::Context, list: &[PathBuf]) -> bool {
                     }
                     app.prefs.recent.retain(|r| r != p);
                 }
+                // This run looks after them from here on.
+                app.save_copies();
+                crate::safety::discard(list);
                 stay = false;
             }
             if plain(ui, "Discard").clicked() {
-                for p in list {
-                    let _ = std::fs::remove_file(p);
-                }
+                crate::safety::discard(list);
                 stay = false;
             }
             stay

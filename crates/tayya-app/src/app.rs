@@ -6,12 +6,14 @@ use crate::canvas::{self, Drag};
 use crate::command::{Cmd, Keys};
 use crate::dialogs::{self, Dialog};
 use crate::doc::{cost_rows, Doc, Placing};
+use crate::jobs::Done;
 use crate::paint2d::Pictures;
 use crate::prefs::Prefs;
 use crate::thumbs::Thumbs;
 use crate::tools::Tool;
 use crate::{files, page, shell, theme, view3d};
 use eframe::egui::{self, Key};
+use std::panic::{catch_unwind, resume_unwind, AssertUnwindSafe};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 use tayya_geom::{BBox, Xf, P2};
@@ -95,7 +97,7 @@ pub struct App {
     chord_at: Instant,
     /// What the window's title bar says now.
     title: String,
-    autosaved: Instant,
+    pub safety: crate::safety::Safety,
     pub jobs: crate::jobs::Jobs,
     quitting: bool,
     pub folder: Vec<String>,
@@ -156,8 +158,8 @@ impl App {
             chord: vec![],
             chord_at: Instant::now(),
             title: String::new(),
-            autosaved: Instant::now(),
-            jobs: Default::default(),
+            safety: Default::default(),
+            jobs: crate::jobs::Jobs::new(&cc.egui_ctx),
             quitting: false,
             folder: vec![],
             component: None,
@@ -224,9 +226,13 @@ impl App {
     /// Runs something with both the app and the open project.
     pub fn with_doc<R>(&mut self, f: impl FnOnce(&mut App, &mut Doc) -> R) -> Option<R> {
         let mut d = self.take_doc()?;
-        let r = f(self, &mut d);
+        // The project comes back in its place even when a fault stops the work on it.
+        let r = catch_unwind(AssertUnwindSafe(|| f(self, &mut d)));
         self.put_doc(d);
-        Some(r)
+        match r {
+            Ok(r) => Some(r),
+            Err(fault) => resume_unwind(fault),
+        }
     }
     pub fn titles(&self) -> Vec<String> {
         self.docs.iter().map(|d| d.as_ref().map_or(String::new(), Doc::title)).collect()
@@ -410,37 +416,9 @@ impl App {
 
     /// Copies of changed projects from a session that ended badly.
     fn offer_rescue(&mut self) {
-        let left: Vec<PathBuf> =
-            std::fs::read_dir(files::autosave_folder()).into_iter().flatten().filter_map(|e| Some(e.ok()?.path())).filter(|p| files::is_project(p)).collect();
+        let left = crate::safety::left_over();
         if !left.is_empty() && self.dialog.is_none() {
             self.dialog = Some(Dialog::Rescue(left));
-        }
-    }
-    fn autosave(&mut self) {
-        let every = u64::from(self.prefs.autosave) * 60;
-        if every == 0 || self.autosaved.elapsed().as_secs() < every {
-            return;
-        }
-        self.autosaved = Instant::now();
-        let list: Vec<(String, Vec<u8>)> = self
-            .docs
-            .iter()
-            .flatten()
-            .filter(|d| d.dirty)
-            .filter_map(|d| Some((files::safe_name(d.title().trim_end_matches(" *")), d.project.to_file().ok()?)))
-            .collect();
-        for (name, data) in list {
-            if let Err(e) = files::write(&files::autosave_folder().join(format!("{name}.{}", files::EXT)), &data) {
-                self.fail(e);
-            }
-        }
-    }
-    /// A session that ends well needs no rescue copies.
-    fn clear_autosaves(&self) {
-        for p in std::fs::read_dir(files::autosave_folder()).into_iter().flatten().flatten() {
-            if files::is_project(&p.path()) {
-                let _ = std::fs::remove_file(p.path());
-            }
         }
     }
 
@@ -454,21 +432,24 @@ impl App {
     }
 
     /// Imports into the open drawing, or into a new project when none is open.
+    /// Reads a file that isn't a project of ours. That happens beside the window, so a big file doesn't
+    /// hold it up and a damaged one can't close it.
     pub fn import_path(&mut self, path: &Path) {
         let ext = path.extension().unwrap_or_default().to_string_lossy().to_lowercase();
+        let file = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
+        let name = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
         // On an open box in the easy view, a page is the printed design. Elsewhere it is a drawing.
         let is_design = self.prefs.simple && self.doc().is_some_and(|d| d.root().is_some()) && tayya_io::art::EXTENSIONS.contains(&ext.as_str());
         if is_design || PICTURES.contains(&ext.as_str()) {
             self.load_picture(path);
             return;
         }
+        let from = path.to_path_buf();
         if tayya_io::solid::EXTENSIONS.contains(&ext.as_str()) {
-            let done =
-                self.with_doc(|_, d| if d.is_3d() { crate::panels::goods::import(d, path) } else { Err("Open a 3D drawing first, then add the model".into()) });
-            match done {
-                Some(Ok(())) => self.set_table(Table::Goods),
-                Some(Err(e)) => self.fail(e),
+            match self.doc() {
                 None => self.fail("Open a box first, then add the model to its 3D drawing"),
+                Some(d) if !d.is_3d() => self.fail("Open a 3D drawing first, then add the model"),
+                Some(_) => self.jobs.open(&file, move || Ok(Done::Model(name, tayya_io::solid::read(&files::read(&from)?, &ext)?))),
             }
             return;
         }
@@ -476,50 +457,49 @@ impl App {
             self.fail(format!("Files that end in .{ext} can't be opened"));
             return;
         };
-        match files::read(path).and_then(|d| tayya_io::import(&d, format, None)) {
-            Ok(got) => {
-                let name = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
-                if !self.doc().is_some_and(Doc::is_one_up) {
-                    let m = self.prefs.last_material.clone().unwrap_or_default();
-                    let (p, id) = tayya_model::project::blank_project(&name, m);
-                    self.add_doc(Doc::new(p, id));
-                }
-                self.dialog = Some(Dialog::Imported(dialogs::Imported::new(name, got)));
-            }
-            Err(e) => self.fail(e),
+        self.jobs.open(&file, move || Ok(Done::Drawing(name, tayya_io::import(&files::read(&from)?, format, None)?)));
+    }
+
+    /// Goes on with a drawing that was read.
+    pub fn imported(&mut self, name: String, got: tayya_io::Imported) {
+        if !self.doc().is_some_and(Doc::is_one_up) {
+            let m = self.prefs.last_material.clone().unwrap_or_default();
+            let (p, id) = tayya_model::project::blank_project(&name, m);
+            self.add_doc(Doc::new(p, id));
         }
+        self.dialog = Some(Dialog::Imported(dialogs::Imported::new(name, got)));
     }
 
     fn load_picture(&mut self, path: &Path) {
         let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
         let ext = path.extension().unwrap_or_default().to_string_lossy().to_lowercase();
-        let r = files::read(path).and_then(|d| {
+        let from = path.to_path_buf();
+        self.jobs.open(&name.clone(), move || {
+            let d = files::read(&from)?;
             if tayya_io::art::EXTENSIONS.contains(&ext.as_str()) {
                 let art = tayya_io::art::read(&d, &ext, &name)?;
-                if art.pages > 1 {
-                    self.tell(format!("The file has {} pages. The first one is used.", art.pages));
-                }
-                return Ok(art.picture);
+                let note = (art.pages > 1).then(|| format!("The file has {} pages. The first one is used.", art.pages));
+                return Ok(Done::Picture(art.picture, note));
             }
             let img = image::load_from_memory(&d).map_err(|_| "This picture can't be read".to_string())?;
-            Ok(Picture { name, px: [img.width(), img.height()], file: std::sync::Arc::new(d), place: Xf::default(), back_side: false, master: None })
+            let px = [img.width(), img.height()];
+            Ok(Done::Picture(Picture { name, px, file: std::sync::Arc::new(d), place: Xf::default(), back_side: false, master: None }, None))
         });
-        match r {
-            Ok(picture) => {
-                self.picture = Some(picture);
-                if self.prefs.simple && self.doc().is_some_and(|d| d.root().is_some()) {
-                    self.cover_with_picture();
-                } else if let Some(d) = self.docs.get_mut(self.at).and_then(Option::as_mut).filter(|d| d.is_one_up()) {
-                    d.tool.start(Tool::PlaceImage);
-                    // A page knows how wide it is.
-                    if let Some(m) = self.picture.as_ref().and_then(|p| p.master.as_ref()) {
-                        d.tool.set("Width", m.size.x);
-                    }
-                } else {
-                    self.fail("Open a flat drawing first, then add the image");
-                }
+    }
+
+    /// Goes on with a picture that was read.
+    pub fn got_picture(&mut self, picture: Picture) {
+        self.picture = Some(picture);
+        if self.prefs.simple && self.doc().is_some_and(|d| d.root().is_some()) {
+            self.cover_with_picture();
+        } else if let Some(d) = self.docs.get_mut(self.at).and_then(Option::as_mut).filter(|d| d.is_one_up()) {
+            d.tool.start(Tool::PlaceImage);
+            // A page knows how wide it is.
+            if let Some(m) = self.picture.as_ref().and_then(|p| p.master.as_ref()) {
+                d.tool.set("Width", m.size.x);
             }
-            Err(e) => self.fail(e),
+        } else {
+            self.fail("Open a flat drawing first, then add the image");
         }
     }
 
@@ -691,7 +671,7 @@ impl App {
             CloseProject => self.close(),
             Quit => {
                 if self.docs.is_empty() {
-                    self.clear_autosaves();
+                    self.safety.clear();
                     ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                 } else {
                     self.quit();
@@ -1255,6 +1235,19 @@ pub fn key_name(k: Key) -> String {
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        // In a test, a fault has to stop the test.
+        if cfg!(test) {
+            self.window(ui);
+        } else {
+            self.guarded(&ctx, |app| app.window(ui));
+        }
+    }
+}
+
+impl App {
+    /// Everything in the window, and what the person did since the last picture of it.
+    fn window(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
         let typing = ctx.memory(|m| m.focused().is_some());
         ctx.data_mut(|d| d.insert_temp(egui::Id::unique("typing"), typing));
         let rolled = ctx.input(|i| i.raw.events.iter().rev().find_map(by_trackpad));
@@ -1272,7 +1265,7 @@ impl eframe::App for App {
                 ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
                 self.quit();
             } else {
-                self.clear_autosaves();
+                self.safety.clear();
             }
         }
         if !self.intro(ui, &ctx) {

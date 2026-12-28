@@ -1,161 +1,161 @@
-# The designs of the extended library in Arabic: the English text, and below it the Egyptian Arabic one.
+# The designs of the extended library in Arabic: the English text, and below it the Arabic one.
 
 A box whose upright corners are cut off: the two at the front, or all four.
-علبة أركانها الواقفة مقصوصة: الركنين اللي قدام أو الأربعة.
+علبة أركانها الرأسية مقصوصة: الركنان الأماميان أو الأربعة كلها.
 A part of the panel that is pressed in and torn out. The goods come out one by one.
-حتة من الوش بتضغط عليها وتتقطع. البضاعة بتطلع واحدة واحدة.
+جزء من الوجه يُضغط إلى الداخل ويُنزع. تخرج البضاعة قطعة بعد قطعة.
 A perforated line around the front and the sides. The top opens like a lid that hangs on the back.
-خط تخريم حوالين الوش والجوانب. الجزء اللي فوق بيفتح زي غطا متعلق في الضهر.
+خط بيرفوريشن حول الوجه الأمامي والجوانب. ينفتح الجزء العلوي كغطاء متصل بالوجه الخلفي.
 AK is the length at the back.
-AK هو الطول من ورا.
+AK هو الطول من الخلف.
 comes off
-بيتشال
+ينفصل
 Body that is narrower at the back
-جسم أضيق من ورا
+جسم أضيق من الخلف
 Body with cut corners
 جسم بأركان مقصوصة
 Box with double side walls
-علبة بجوانب دوبل
+علبة بجوانب مزدوجة
 lid with a hang tab
-غطا بشماعة
+غطاء بلسان تعليق
 lid with a perforated opening
-غطا بفتحة مخرمة
+غطاء بفتحة بيرفوريشن
 lid with three flaps and a window
-غطا بتلات ألسنة وشباك
+غطاء بثلاثة ألسنة ونافذة
 tuck lid with a window
-غطا لسان بشباك
+غطاء بلسان إغلاق ونافذة
 two lids with a handle
-غطائين بإيد
+غطاءان بمقبض
 Box with glued corners
-علبة بأركان ملزوقة
+علبة بأركان ملصقة
 Box with webbed corners
-علبة بأركان كسرة
+علبة بأركان بثنية
 Boxes with lids
-علب بغطا
+علب بأغطية
 Built-in divider
-فاصل من نفس القطعة
+فاصل من القطعة نفسها
 glued ends
-نهايات ملزوقة
+نهايات ملصقة
 CC is the size of the cut corners.
-CC مقاس الأركان المقصوصة.
+CC هو مقاس الأركان المقصوصة.
 Cut and creased flap in a side. It swings out for pouring and closes again.
-لسان مقصوص ومكسور في الجنب. بيفتح لبره عشان تصب، ويتقفل تاني.
+لسان في الجانب بخطوط قص وكريز. ينفتح إلى الخارج للصب ثم يُغلق من جديد.
 Cut corner
 ركن مقصوص
 Cut corners at its free edge
-أركان مقصوصة عند حرفه الحر
+أركان مقصوصة عند حافته الحرة
 Cut corners at its hinge
-أركان مقصوصة عند مفصلته
+أركان مقصوصة عند مفصله
 Cut corners: 2 at the front, or 4
-الأركان المقصوصة: 2 من قدام أو 4
+الأركان المقصوصة: 2 من الأمام أو 4
 Dividers inside
-فواصل من جوه
+فواصل داخلية
 Drawer box
 علبة درج
 plain sleeve
 سليف سادة
 sleeve with a window
-سليف بشباك
+سليف بنافذة
 sleeve with thumb cuts
-سليف بقصة للصباع
+سليف بقصات للإبهام
 Drawers
 علب درج
 Dust flap with two slants
-لسان تراب بميلين
+لسان غبار بميلين
 Eight-sided lid and base
-غطا وقاعدة بتمن أضلاع
+غطاء وقاعدة بثمانية أضلاع
 Fifth panel with a hanger
-وش خامس بشماعة
+وجه خامس بلسان تعليق
 Five-sided lid and base
-غطا وقاعدة بخمس أضلاع
+غطاء وقاعدة بخمسة أضلاع
 Flip top
-غطا قلاب
+غطاء قلاب
 front
-وش
+الوجه الأمامي
 side
-جنب
+الجانب
 back
-ضهر
+الوجه الخلفي
 Follows a body with cut corners. With or without a tuck.
-بيمشي مع جسم أركانه مقصوصة. بلسان قفل أو من غيره.
+يتبع جسمًا أركانه مقصوصة، بلسان إغلاق أو من دونه.
 Four cut corners
-أربع أركان مقصوصة
+أربعة أركان مقصوصة
 sloping top
-سقف مايل
+سقف مائل
 Four slopes that meet in a point. A ribbon through the holes keeps them together.
-أربع ميول بتتقابل في نقطة. شريط ستان في الخروم بيمسكهم مع بعض.
+أربعة أسطح مائلة تلتقي في نقطة. يثبتها معًا شريط زينة يمر في الثقوب.
 Front above the window
-الوش اللي فوق الشباك
+الوجه الأمامي فوق النافذة
 Front and top tear off for the shelf
-الوش والسقف بيتقطعوا للعرض على الرف
+الوجه الأمامي والسقف يُنزعان للعرض على الرف
 Front of the box
-وش العلبة
+الوجه الأمامي للعلبة
 Glued shut. Once open, the tab of the outer flap goes into the slot of the inner one.
-مقفولة باللزق. بعد ما تتفتح، بروز اللسان الخارجي بيدخل في شق الداخلي.
+مغلقة باللصق. بعد فتحها يدخل بروز اللسان الخارجي في شق اللسان الداخلي.
 HA is the height of the handle.
-HA هو ارتفاع الإيد.
+HA هو ارتفاع المقبض.
 HF is the height at the front.
-HF هو الارتفاع من قدام.
+HF هو الارتفاع من الأمام.
 Hand holes in the front and back
-خروم إيد في الوش والضهر
+فتحات لليد في الوجهين الأمامي والخلفي
 Handles and hangers
-إيدين وشماعات
+مقابض وألسنة تعليق
 Hang tab lining
-بطانة الشماعة
+بطانة لسان التعليق
 Hangs on the front of a body that is narrower at the back.
-متعلق في وش جسم أضيق من ورا.
+يتصل بالوجه الأمامي لجسم أضيق من الخلف.
 Header height
 ارتفاع الهيدر
 Height of the point
-ارتفاع السن
+ارتفاع الرأس المدبب
 Hinged lids
-أغطية بمفصلة
+أغطية بمفصل
 Hole distance from the fold
-بُعد الخرم من الكسرة
+بُعد الثقب عن الطية
 Holes in the handle
-خروم في الإيد
+ثقوب في المقبض
 House roof top
-سقف بيت
+سقف على شكل بيت
 Its ends lean by different amounts, for bodies whose corners aren't square.
-نهاياته مايلة بمقدارين مختلفين، للأجسام اللي أركانها مش قايمة.
+نهاياته مائلة بمقدارين مختلفين، للأجسام التي أركانها غير قائمة.
 Length at the back
-الطول من ورا
+الطول من الخلف
 Length at the front
-الطول من قدام
+الطول من الأمام
 lid with a window
-غطا بشباك
+غطاء بنافذة
 Lid height at the back
-ارتفاع الغطا من ورا
+ارتفاع الغطاء من الخلف
 Lid height at the front
-ارتفاع الغطا من قدام
+ارتفاع الغطاء من الأمام
 Lid that gets narrower
-غطا بيضيق
+غطاء يضيق تدريجيًا
 Lid with cut corners
-غطا بأركان مقصوصة
+غطاء بأركان مقصوصة
 Mailer carton with a tear strip
-علبة شحن دوبلكس بشريط قطع
+علبة شحن دوبلكس بشريط نزع
 Mailer carton with a window
-علبة شحن دوبلكس بشباك
+علبة شحن دوبلكس بنافذة
 Mailer carton
 علبة شحن دوبلكس
 ears go into the side walls
-الودان بتدخل في الجدران الجانبية
+الأذنان تدخلان في الجدران الجانبية
 Milk carton top
-سقف علبة لبن
+سقف علبة حليب
 Narrower at the back
-أضيق من ورا
+أضيق من الخلف
 One more panel, glued to the back of the box. It goes on above the box and has a hole for a hook.
-وش زيادة ملزوق على ضهر العلبة. بيطلع فوق العلبة وفيه خرم للخطاف.
+وجه إضافي ملصق على ظهر العلبة. يمتد فوق العلبة وفيه ثقب للخطاف.
 One round hole in the middle of a panel.
-خرم مدور في نص الوش.
+ثقب دائري واحد في وسط الوجه.
 One window in the front and both sides.
-شباك واحد في الوش والجنبين.
+نافذة واحدة في الوجه الأمامي والجانبين.
 One window in two panels, so that the goods are seen from the front and the side.
-شباك واحد في وشين، عشان البضاعة تبان من قدام ومن الجنب.
+نافذة واحدة في وجهين، لتظهر البضاعة من الأمام ومن الجانب.
 Opening distance from the edge
-بُعد الفتحة من الحرف
+بُعد الفتحة عن الحافة
 Opening distance from the fold
-بُعد الفتحة من الكسرة
+بُعد الفتحة عن الطية
 Opening height
 ارتفاع الفتحة
 Opening length
@@ -163,191 +163,191 @@ Opening length
 Opening width
 عرض الفتحة
 Other lids
-أغطية تانية
+أغطية أخرى
 Oval opening for tissues or gloves. Attach it to the edge of a panel.
-فتحة بيضاوي للمناديل أو الجوانتيات. ركبها على حرف وش.
+فتحة بيضاوية للمناديل أو القفازات. أضفها إلى حافة وجه.
 Part that comes off
-الجزء اللي بيتشال
+الجزء الذي ينفصل
 Part that opens
-الجزء اللي بيفتح
+الجزء الذي ينفتح
 Perforated flip top
-غطا قلاب مخرم
+غطاء قلاب ببيرفوريشن
 Perforated half circle at the top of the front. The lid is glued to it, so everyone sees if the box was opened.
-نص دايرة مخرمة فوق الوش. الغطا ملزوق فيها، فأي حد يعرف لو العلبة اتفتحت.
+نصف دائرة ببيرفوريشن أعلى الوجه الأمامي. الغطاء ملصق عليها، فيظهر للجميع إن كانت العلبة قد فُتحت.
 Perforated line around the box. The front and the top come off, and the box becomes a tray for the shelf.
-خط تخريم حوالين العلبة. الوش والسقف بيتشالوا، والعلبة تبقى صينية للرف.
+خط بيرفوريشن حول العلبة. ينفصل الوجه الأمامي والسقف، وتصبح العلبة صينية للرف.
 Perforated opening
-فتحة مخرمة
+فتحة بيرفوريشن
 Perforated opening in the front
-فتحة مخرمة في الوش
+فتحة بيرفوريشن في الوجه الأمامي
 Perforated oval
-بيضاوي مخرم
+شكل بيضاوي ببيرفوريشن
 Pour spout
-بزبوز صب
+فوهة صب
 Pour spout in the side
-بزبوز صب في الجنب
+فوهة صب في الجانب
 Pyramid top
-سقف هرم
+سقف هرمي
 Pyramid top for a ribbon
-سقف هرم بشريط ستان
+سقف هرمي لشريط زينة
 Ribbon hole diameter
-قطر خرم الشريط
+قطر ثقب شريط الزينة
 Ridge strip
-شريط ضهر السقف
+شريط قمة السقف
 Roof height
 ارتفاع السقف
 Roof tab
 لسان السقف
 Round hole
-خرم مدور
+ثقب دائري
 Seal end that closes again
-قفلة لزق بتتقفل تاني
+إغلاق باللصق يُغلق من جديد
 Seen from above it is a trapezoid, so that several boxes make a round cake or a fan.
-من فوق شكلها شبه منحرف، فكذا علبة جنب بعض يعملوا دايرة أو مروحة.
+تبدو من الأعلى شبه منحرف، فتشكل عدة علب معًا دائرة كالكعكة أو مروحة.
 Separate lids
 أغطية منفصلة
 Shaped bodies
-أجسام بأشكال
+أجسام بأشكال خاصة
 Shows the box standing with this panel towards you. It draws nothing.
-بيوقف العلبة والوش ده ناحيتك. مش بيرسم حاجة.
+يعرض العلبة واقفة وهذا الوجه نحوك. لا يرسم شيئًا.
 Side tabs of the roof
 ألسنة السقف الجانبية
 Six-sided lid and base
-غطا وقاعدة بست أضلاع
+غطاء وقاعدة بستة أضلاع
 Slant on the left
-الميل من الشمال
+الميل من اليسار
 Slant on the right
 الميل من اليمين
 Sloping top
-سقف مايل
+سقف مائل
 Special cartons
 علب خاصة
 Spout distance from the edge
-بُعد البزبوز من الحرف
+بُعد الفوهة عن الحافة
 Spout height
-ارتفاع البزبوز
+ارتفاع الفوهة
 Spout width
-عرض البزبوز
+عرض الفوهة
 Tear line for a shelf box
-خط قطع لعلبة رف
+خط نزع لعلبة رف
 Tear strip around the box
-شريط قطع حوالين العلبة
+شريط نزع حول العلبة
 Tear strips and openings
-شرايط قطع وفتحات
+شرائط نزع وفتحات
 Tear tab
-لسان قطع
+لسان نزع
 Tear tab height
-ارتفاع لسان القطع
+ارتفاع لسان النزع
 Tear tab width
-عرض لسان القطع
+عرض لسان النزع
 Tear-out opening
-فتحة بتتقطع
+فتحة قابلة للنزع
 The front is lower than the back, so the lid slopes like the roof of a shed.
-الوش أوطى من الضهر، فالغطا مايل زي سقف العشة.
+الوجه الأمامي أقل ارتفاعًا من الخلفي، فيميل الغطاء كسقف كوخ.
 The front of the lid stays outside, and its tongue goes into a slit in the box.
-واجهة الغطا بتفضل بره، وخطافها بيدخل في شق في العلبة.
+تبقى واجهة الغطاء في الخارج، ويدخل خطافها في شق في العلبة.
 The hang tab is folded over itself, so that a heavy box doesn't tear off its hook.
-الشماعة مطوية على نفسها، عشان العلبة التقيلة متقطعش من الخطاف.
+لسان التعليق مطوي على نفسه، حتى لا تتمزق العلبة الثقيلة عند الخطاف.
 The panel goes on above the box, for a picture or a price.
-الوش بيكمل فوق العلبة، لصورة أو سعر.
+يمتد الوجه فوق العلبة، لصورة أو سعر.
 Three-sided lid and base
-غطا وقاعدة بتلات أضلاع
+غطاء وقاعدة بثلاثة أضلاع
 Top with two handles
-سقف بإيدين
+سقف بمقبضين
 Tuck end with a double hang tab
-قفلة لسان بشماعة دوبل
+إغلاق بلسان مع لسان تعليق مزدوج
 Tuck end with a hole for the neck
-قفلة لسان بخرم للرقبة
+إغلاق بلسان مع ثقب للرقبة
 Tuck end with a tear tab
-قفلة لسان بلسان قطع
+إغلاق بلسان مع لسان نزع
 Tuck end with header
-قفلة لسان بهيدر
+إغلاق بلسان مع هيدر
 Tuck end with tongue lock
-قفلة لسان بخطاف
+إغلاق بلسان مع خطاف قفل
 Two cut corners at the front
-ركنين مقصوصين من قدام
+ركنان مقصوصان من الأمام
 Two perforated lines around the front and the sides. Without the strip, the lid opens on the back.
-خطين تخريم حوالين الوش والجوانب. لما الشريط يتشال، الغطا يفتح من ورا.
+خطا بيرفوريشن حول الوجه الأمامي والجوانب. بعد نزع الشريط ينفتح الغطاء من الخلف.
 Two roof slopes over pointed ends. The strip at the ridge goes in under the other slope.
-ميلين سقف فوق نهايات مسننة. شريط الضهر بيدخل تحت الميل التاني.
+سطحان مائلان فوق نهايات مدببة. يدخل شريط قمة السقف تحت السطح الآخر.
 Two sloping panels that end in handles. Loose flaps close the box below them.
-وشين مايلين بينتهوا بإيدين. ألسنة سايبة بتقفل العلبة تحتهم.
+وجهان مائلان ينتهيان بمقبضين. تحتهما ألسنة حرة تغلق العلبة.
 Width at the free edge
-العرض عند الحرف الحر
+العرض عند الحافة الحرة
 Width of the fifth panel
-عرض الوش الخامس
+عرض الوجه الخامس
 Window around a corner
-شباك حوالين الركن
+نافذة حول الركن
 tuck bottom
-لسان من تحت
+قاع بلسان إغلاق
 hang tab
-شماعة
+لسان تعليق
 Window in the front and back
-شباك في الوش والضهر
+نافذة في الوجهين الأمامي والخلفي
 Window in the front
-شباك في الوش
+نافذة في الوجه الأمامي
 Window in three panels
-شباك في تلات أوش
+نافذة في ثلاثة أوجه
 Window width in the first panel
-عرض الشباك في الوش الأول
+عرض النافذة في الوجه الأول
 Window width in the second panel
-عرض الشباك في الوش التاني
+عرض النافذة في الوجه الثاني
 Window width in the sides
-عرض الشباك في الجوانب
+عرض النافذة في الجوانب
 With a tuck
-بلسان قفل
+بلسان إغلاق
 A round piece is cut out of the front, so that the food is easy to reach.
-حتة مدورة مقصوصة من الوش، عشان الأكل يبقى سهل تاخده.
+قصة دائرية في الوجه الأمامي، ليسهل تناول الطعام.
 A2 and B2 are the sizes at the top.
-A2 و B2 هما المقاسات من فوق.
+A2 و B2 هما المقاسان من الأعلى.
 Bottle and cup carriers
-حوامل زجاجات وكوبايات
+حوامل زجاجات وأكواب
 Bottle basket with a handle
-سبت زجاجات بإيد
+سلة زجاجات بمقبض
 Bottle basket with a handle and dividers
-سبت زجاجات بإيد وفواصل
+سلة زجاجات بمقبض وفواصل
 Bottle basket with a handle at the back
-سبت زجاجات بإيد من ورا
+سلة زجاجات بمقبض خلفي
 Bottle basket with high ends and dividers
-سبت زجاجات بنهايات عالية وفواصل
+سلة زجاجات بنهايات عالية وفواصل
 Box for one bottle with a handle
-علبة زجاجة واحدة بإيد
+علبة لزجاجة واحدة بمقبض
 Box for two bottles with a divider
-علبة زجاجتين بفاصل
+علبة لزجاجتين بفاصل
 Box that leans at the front and the back
-علبة مايلة من قدام ومن ورا
+علبة مائلة من الأمام والخلف
 Bucket with a cord
-جردل بحبل
+دلو بحبل
 Carry box with six cells
-علبة شيل بست خانات
+علبة حمل بست خانات
 Carry box with six cells and a high handle
-علبة شيل بست خانات وإيد عالية
+علبة حمل بست خانات ومقبض عالٍ
 Cone tray with holes
-صينية كونو بخروم
+صينية أقماع بثقوب
 Cup carrier with a handle
-حامل كوبايات بإيد
+حامل أكواب بمقبض
 Cup carrier
-حامل كوبايات
+حامل أكواب
 one row
 صف واحد
 two rows
-صفين
+صفان
 three rows
-تلات صفوف
+ثلاثة صفوف
 Cupcake box
 علبة كب كيك
 with insert
-بحشو
+بحشوة داخلية
 DM is the room for one cake, ND its hole, HI the height of the insert.
-DM مكان القطعة الواحدة، وND خرمها، وHI ارتفاع الحشو.
+DM مكان القطعة الواحدة، وND ثقبها، وHI ارتفاع الحشوة الداخلية.
 DM is the room for one cup, ND its hole, HA the height of the handle.
-DM مكان الكوباية، وND خرمها، وHA ارتفاع الإيد.
+DM مكان الكوب الواحد، وND ثقبه، وHA ارتفاع المقبض.
 DM is the room for one cup, ND its hole, HC the height.
-DM مكان الكوباية، وND خرمها، وHC الارتفاع.
+DM مكان الكوب الواحد، وND ثقبه، وHC الارتفاع.
 Depth of the cut-out
 عمق القصة
 Divider distance from the edge
-بُعد الفاصل من الحرف
+بُعد الفاصل عن الحافة
 Divider height
 ارتفاع الفاصل
 Divider length
@@ -355,69 +355,69 @@ Divider length
 Dividers cut out of the wall
 فواصل مقصوصة من الجدار
 Flaps in a wall that swing out and keep the bottles apart. Attach it to the top edge.
-ألسنة في الجدار بتفتح لبره وتفصل الزجاجات عن بعض. ركبها على الحرف اللي فوق.
+ألسنة في الجدار تنفتح إلى الخارج وتفصل الزجاجات بعضها عن بعض. أضفها إلى الحافة العلوية.
 Flower pot cover
 غلاف أصيص زرع
 Food box with a raised platform
-علبة أكل بأرضية مرفوعة
+علبة طعام بأرضية مرفوعة
 Food tray with two compartments
-صينية أكل بخانتين
+صينية طعام بخانتين
 Four leaning sides
-أربع جوانب مايلة
+أربعة جوانب مائلة
 Fries box
-علبة بطاطس
+علبة بطاطس مقلية
 raised back
-بضهر عالي
+بظهر عالٍ
 H is the length of a slope.
-H هو طول الميل.
+H هو طول السطح المائل.
 HI is the height of the platform.
 HI هو ارتفاع الأرضية.
 HW is the height of the tray, H the height of the back.
-HW ارتفاع الصينية، وH ارتفاع الضهر.
+HW ارتفاع الصينية، وH ارتفاع الظهر.
 HW is the height of the tray, H the height of the wall with the handle.
-HW ارتفاع الصينية، وH ارتفاع الجدار اللي فيه الإيد.
+HW ارتفاع الصينية، وH ارتفاع الجدار الذي فيه المقبض.
 Height of the raised back
-ارتفاع الضهر العالي
+ارتفاع الظهر العالي
 Height of the square corner
-ارتفاع الركن القايم
+ارتفاع الركن القائم
 Length at the top
-الطول من فوق
+الطول من الأعلى
 Long triangle, for a slice of pizza or cake.
 مثلث طويل، لقطعة بيتزا أو كيك.
 Lowered front
-وش واطي
+وجه أمامي منخفض
 ND is the size of the holes for the necks, HS the height of the edges.
-ND مقاس خروم الرقاب، وHS ارتفاع الحروف.
+ND مقاس ثقوب الرقاب، وHS ارتفاع الحواف.
 Neck carrier with a handle
-حامل رقاب بإيد
+حامل رقاب بمقبض
 Neck carrier
 حامل رقاب
 Noodle box with a window
-علبة نودلز بشباك
+علبة نودلز بنافذة
 Noodle box
 علبة نودلز
 Popcorn box with hand holes
-علبة فشار بخروم إيد
+علبة فشار بفتحات لليد
 Popcorn box
 علبة فشار
 wavy edge
-حرف مموج
+حافة مموجة
 Raised back
-ضهر عالي
+ظهر عالٍ
 Rectangular below and above, wider or narrower at the top. For popcorn, noodles and flower pots.
-مستطيل من تحت ومن فوق، وأوسع أو أضيق من فوق. للفشار والنودلز وأصيص الزرع.
+مستطيلة من الأسفل والأعلى، وأوسع أو أضيق من الأعلى. للفشار والنودلز وأصص الزرع.
 Round scallops along the top of a box, as on popcorn boxes.
-موجات مدورة على حرف العلبة من فوق، زي علب الفشار.
+تموجات دائرية على الحافة العلوية للعلبة، كما في علب الفشار.
 Sandwich wedge with a tear strip
-علبة ساندوتش مثلث بشريط قطع
+علبة ساندويتش مثلثة بشريط نزع
 Sandwich wedge with a window
-علبة ساندوتش مثلث بشباك
+علبة ساندويتش مثلثة بنافذة
 Side with a square corner at one end, for a sandwich box. A tab on it is glued to the back.
-جنب بركن قايم من ناحية، لعلبة ساندوتش. عليه لسان بيتلزق في الضهر.
+جانب بركن قائم عند أحد طرفيه، لعلبة ساندويتش. عليه لسان يُلصق بالوجه الخلفي.
 Slice box with a lid
-علبة قطعة بيتزا بغطا
+علبة قطعة بيتزا بغطاء
 Slice box with a window
-علبة قطعة بيتزا بشباك
+علبة قطعة بيتزا بنافذة
 Slice tray
 صينية قطعة بيتزا
 open
@@ -425,35 +425,35 @@ open
 Taco holder
 حامل تاكو
 three places
-تلات أماكن
+ثلاثة أماكن
 Takeaway food
-أكل تيك أواي
+طعام تيك أواي
 The back goes on above the box in a round shape.
-الضهر بيكمل فوق العلبة بشكل مدور.
+يمتد الظهر فوق العلبة بشكل دائري.
 The square corner is on the left
-الركن القايم على الشمال
+الركن القائم على اليسار
 Tower box
 علبة برج
 narrower at the top
-أضيق من فوق
+أضيق من الأعلى
 Triangular lid on the short side of a wedge.
-غطا مثلث على الضلع القصير.
+غطاء مثلث على الضلع القصير لعلبة مثلثة.
 Triangular side
-جنب مثلث
+جانب مثلث
 Wave height
 ارتفاع الموجة
 Waves on each side
-عدد الموجات في كل جنب
+عدد الموجات في كل جانب
 Wavy edge
-حرف مموج
+حافة مموجة
 Wedge
-شكل مثلث طويل
+مثلث طويل
 Wedge lid
-غطا مثلث طويل
+غطاء مثلث طويل
 A perforated line all around a shipping box. The upper part comes off as a hood, the lower one stays as a tray.
-خط تخريم حوالين كرتونة الشحن. الجزء اللي فوق بيتشال زي غطا، واللي تحت بيفضل صينية.
+خط بيرفوريشن حول كرتونة الشحن كلها. ينفصل الجزء العلوي كغطاء، ويبقى السفلي صينية.
 Archive box with a tuck lid
-علبة أرشيف بغطا لسان
+علبة أرشيف بغطاء بلسان إغلاق
 Archive box
 علبة أرشيف
 Bottle box with a divider
@@ -463,247 +463,247 @@ six cells
 Bottle shipper
 كرتونة شحن زجاجات
 two platforms
-أرضيتين
+أرضيتان
 Bottle shippers
 كراتين شحن زجاجات
 Box with a door for unpacking
 علبة بباب للتفريغ
 CC is the size of the cut corners. It stands on a pallet or in a tray.
-CC مقاس الأركان المقصوصة. بتقف على باليتة أو في صينية.
+CC هو مقاس الأركان المقصوصة. توضع على باليت أو في صينية.
 Crate with air holes
-قفص بخروم تهوية
+قفص بثقوب تهوية
 Cut on three sides. It opens to the front, for clothes or for unpacking.
-مقصوص من تلات نواحي. بيفتح لقدام، للهدوم أو للتفريغ.
+مقصوص من ثلاث جهات. ينفتح إلى الأمام، للملابس أو للتفريغ.
 DH2 is the height of the strips.
-DH2 هو ارتفاع الشرايط.
+DH2 هو ارتفاع الشرائط.
 DM is the diameter of a bottle, HB the height of the lower platform, HN of the one at the necks.
-DM قطر الزجاجة، وHB ارتفاع الأرضية اللي تحت، وHN اللي عند الرقاب.
+DM قطر الزجاجة، وHB ارتفاع الأرضية السفلى، وHN ارتفاع الأرضية عند الرقاب.
 Depth of the opening in the sides
 عمق الفتحة في الجوانب
 Door
 باب
 Door distance from the edge
-بُعد الباب من الحرف
+بُعد الباب عن الحافة
 Door distance from the sides
-بُعد الباب من الجوانب
+بُعد الباب عن الجوانب
 Door height
 ارتفاع الباب
 Door in a panel
-باب في وش
+باب في وجه
 Eight-sided bulk box
-صندوق كبير بتمن أضلاع
+صندوق كبير بثمانية أضلاع
 Fruit punnet with a handle
-سبت فاكهة صغير بإيد
+سلة فاكهة صغيرة بمقبض
 HR is the height of the runners, BR their width.
-HR ارتفاع الرجلين، وBR عرضهم.
+HR ارتفاع الأرجل، وBR عرضها.
 Height of the tray
 ارتفاع الصينية
 Height that stays above
-الارتفاع اللي بيفضل فوق
+الارتفاع الذي يبقى في الأعلى
 Height that stays below
-الارتفاع اللي بيفضل تحت
+الارتفاع الذي يبقى في الأسفل
 Holes for bottles, jars or flasks. Attach it to the edge of a panel.
-خروم لزجاجات أو برطمانات أو قوارير. ركبها على حرف وش.
+ثقوب لزجاجات أو برطمانات أو قوارير. أضفها إلى حافة وجه.
 Hood side
-جنب الغطا
+جانب الغطاء العلوي
 Low at one end and high at the other, with a round shoulder between them.
-واطي من ناحية وعالي من التانية، وبينهم كتف مدور.
+منخفض عند طرف وعالٍ عند الآخر، وبينهما كتف دائري.
 Magazine file
-ملف مجلات
+حافظة مجلات
 Mailer that folds flat
-علبة شحن بتتفرد
+علبة شحن تُطوى مسطحة
 Mailer that opens on the short side
-علبة شحن بتفتح من الضلع القصير
+علبة شحن تنفتح من الضلع القصير
 Mailer with a glued front and a tear strip
-علبة شحن بوش ملزوق وشريط قطع
+علبة شحن بوجه أمامي ملصق وشريط نزع
 Mailer with a glued front
-علبة شحن بوش ملزوق
+علبة شحن بوجه أمامي ملصق
 tear strip and return strip
-شريط قطع وشريط إرجاع
+شريط نزع وشريط إرجاع
 Mailer with a second bottom
-علبة شحن بقاع تاني
+علبة شحن بقاع ثانٍ
 Mailer with a tear strip in the lid
-علبة شحن بشريط قطع في الغطا
+علبة شحن بشريط نزع في الغطاء
 Mailer with a window
-علبة شحن بشباك
+علبة شحن بنافذة
 Mailer with cushions on four sides
-علبة شحن بوسايد من أربع نواحي
+علبة شحن بوسائد من أربع جهات
 Mailer with glued corners and dust flaps
-علبة شحن بأركان ملزوقة وألسنة تراب
+علبة شحن بأركان ملصقة وألسنة غبار
 Mailer with hand holes in the end walls
-علبة شحن بخروم إيد في النهايات
+علبة شحن بفتحات لليد في جداري الطرفين
 Mailers
 علب شحن
 Moving and storage
 نقل وتخزين
 Moving box with hand holes
-كرتونة عزال بخروم إيد
+كرتونة نقل أثاث بفتحات لليد
 tongue lock top
-قفلة خطاف من فوق
+إغلاق علوي بخطاف قفل
 Pallet box with a door
-صندوق باليتة بباب
+صندوق باليت بباب
 Pallet box: tray
-صندوق باليتة: صينية
+صندوق باليت: صينية
 sleeve and cap
-سليف وغطا
+سليف وغطاء
 Pallet boxes
-صناديق باليتة
+صناديق باليت
 Pallet with folded runners
-باليتة برجلين مطوية
+باليت بأرجل مطوية
 Produce trays
 صواني خضار وفاكهة
 Record mailer with a glued flap
-علبة شحن أسطوانات بلسان ملزوق
+علبة شحن أسطوانات بلسان ملصق
 Round openings in rows
-فتحات مدورة في صفوف
+فتحات دائرية في صفوف
 Shelf opening
 فتحة الرف
 Shelf tray with a hood
-صينية رف بغطا
+صينية رف بغطاء علوي
 even walls
 جدران متساوية
 Shelf tray with sloping sides
-صينية رف بجوانب مايلة
+صينية رف بجوانب مائلة
 Shelf-ready boxes
 علب جاهزة للرف
 Side of the opening
-جنب الفتحة
+جانب الفتحة
 Side that slopes down to the front
-جنب بينزل لقدام
+جانب ينحدر إلى الأمام
 Storage box with a lid
-علبة تخزين بغطا
+علبة تخزين بغطاء
 Storage drawer in a sleeve
 درج تخزين في سليف
 Strip above the opening
-الشريط اللي فوق الفتحة
+الشريط فوق الفتحة
 Suitcase box with a handle
-علبة شنطة سفر بإيد
+علبة على شكل حقيبة سفر بمقبض
 Tab on the front end
-لسان على الناحية اللي قدام
+لسان على الطرف الأمامي
 Tear line around a shelf opening
-خط قطع حوالين فتحة الرف
+خط نزع حول فتحة الرف
 Tear line between tray and hood
-خط قطع بين الصينية والغطا
+خط نزع بين الصينية والغطاء العلوي
 Tear-off front
-وش بيتقطع
+وجه أمامي قابل للنزع
 Tear-off hood
-غطا بيتقطع
+غطاء علوي قابل للنزع
 Tear-out shelf opening
-فتحة رف بتتقطع
+فتحة رف قابلة للنزع
 The front and parts of both sides come out in one piece, so that the goods are seen and taken from the front.
-الوش وجزء من الجنبين بيطلعوا حتة واحدة، عشان البضاعة تبان وتتاخد من قدام.
+يُنزع الوجه الأمامي وجزء من الجانبين قطعة واحدة، لتظهر البضاعة وتؤخذ من الأمام.
 The high end is on the left
-الناحية العالية على الشمال
+الطرف العالي على اليسار
 Tray with a rim on two sides
-صينية بشفة من ناحيتين
+صينية بحافة على جانبين
 Tray with stacking tabs and double ends
-صينية ببروز رص ونهايات دوبل
+صينية ببروزات رص ونهايات مزدوجة
 Tray with triangular corner posts
-صينية بعمدان ركن مثلثة
+صينية بأعمدة ركن مثلثة
 Tray with triangular corner posts and end rims
-صينية بعمدان ركن مثلثة وشفة في النهايات
+صينية بأعمدة ركن مثلثة وحواف عند الطرفين
 Wardrobe box with a door
-كرتونة هدوم بباب
+كرتونة ملابس بباب
 Wrap for books
 غلاف كتب
 four heights
-أربع ارتفاعات
+أربعة ارتفاعات
 Wrap with cushioned ends
 غلاف بنهايات مبطنة
 A glued box that is a display right away: goods are taken from the front, and the back is a header.
-علبة ملزوقة وهي استاند على طول: البضاعة بتتاخد من قدام، والضهر هو الهيدر.
+علبة ملصقة تصلح ستاند عرض مباشرة: تؤخذ البضاعة من الأمام، والظهر هو الهيدر.
 A round sign on a springy strip. The end of the strip is stuck to the shelf.
-لوحة مدورة على شريط بيتهز. طرف الشريط بيتلزق على الرف.
+لوحة دائرية على شريط مرن. يُلصق طرف الشريط بالرف.
 A row of tongues along a strip. Bags hang on them.
-صف ألسنة على طول شريط. الأكياس بتتعلق عليها.
+صف ألسنة على طول شريط. تُعلق عليها الأكياس.
 BP is the depth of one pocket, SH how much each one is higher than the one in front.
-BP عمق الجيب الواحد، وSH كل جيب أعلى من اللي قدامه بقد إيه.
+BP عمق الجيب الواحد، وSH مقدار ارتفاع كل جيب عن الذي أمامه.
 Bin with a lowered front
-سلة بوش واطي
+سلة عرض بوجه أمامي منخفض
 Bin with a raised floor
-سلة بأرضية مرفوعة
+سلة عرض بأرضية مرفوعة
 Bin with a round header
-سلة بهيدر مدور
+سلة عرض بهيدر دائري
 Body with a high back and a low front
-جسم بضهر عالي ووش واطي
+جسم بظهر عالٍ ووجه أمامي منخفض
 Counter display with a glued seam
-استاند كاونتر بلحام ملزوق
+ستاند كاونتر بوصلة ملصقة
 Counter display with a raised floor
-استاند كاونتر بأرضية مرفوعة
+ستاند كاونتر بأرضية مرفوعة
 Counter display with compartments
-استاند كاونتر بخانات
+ستاند كاونتر بخانات
 curved sides
 جوانب منحنية
 Counter display with four steps
-استاند كاونتر بأربع درجات
+ستاند كاونتر بأربع درجات
 Counter display with holes for tubes
-استاند كاونتر بخروم للأنابيب
+ستاند كاونتر بثقوب للأنابيب
 Counter display with two steps and holes
-استاند كاونتر بدرجتين وخروم
+ستاند كاونتر بدرجتين وثقوب
 Counter display with hooks
-استاند كاونتر بخطافات
+ستاند كاونتر بخطافات
 arched header
 هيدر مقوس
 no header
-من غير هيدر
+من دون هيدر
 sides with steps
-جوانب بدرجات
+جوانب مدرجة
 Cube seat with a cross inside
-مكعب قعدة بصليب من جوه
+مكعب جلوس بدعامة متقاطعة في الداخل
 Display box
 علبة عرض
 lid folds back and down
-الغطا بيتني لورا ولتحت
+الغطاء ينثني إلى الخلف والأسفل
 lid stands up as header
-الغطا بيقف هيدر
+الغطاء يقف كهيدر
 Eight-sided bin
-سلة بتمن أضلاع
+سلة عرض بثمانية أضلاع
 First row, distance from the edge
-أول صف، بُعده من الحرف
+الصف الأول، البُعد عن الحافة
 First slit, distance from the edge
-أول شق، بُعده من الحرف
+الشق الأول، البُعد عن الحافة
 Floor display with 2 shelves
-استاند أرضي برفين
+ستاند أرضي برفين
 Floor display with 6 shelves
-استاند أرضي بـ 6 رفوف
+ستاند أرضي بستة رفوف
 Floor display with hooks
-استاند أرضي بخطافات
+ستاند أرضي بخطافات
 Foot
-رجل
+قدم
 Foot height
-ارتفاع الرجل
+ارتفاع القدم
 Foot with a slit
-رجل بشق
+قدم بشق
 Goes down to the front in steps, like stairs.
-بينزل لقدام بدرجات زي السلم.
+ينزل إلى الأمام على درجات كالسلم.
 HB is the height of the tray, HT of the header.
 HB ارتفاع الصينية، وHT ارتفاع الهيدر.
 HB is the height of the tray.
 HB هو ارتفاع الصينية.
 HF is the height at the front, H the height of the sides at the back.
-HF الارتفاع من قدام، وH ارتفاع الجوانب من ورا.
+HF الارتفاع من الأمام، وH ارتفاع الجوانب من الخلف.
 HF is the height at the front, HS of the sides, BH of the back.
-HF الارتفاع من قدام، وHS ارتفاع الجوانب، وBH الضهر.
+HF الارتفاع من الأمام، وHS ارتفاع الجوانب، وBH ارتفاع الظهر.
 HF is the height of the foot.
-HF هو ارتفاع الرجل.
+HF هو ارتفاع القدم.
 HH is the height of the body, HB of the base, HT of the header. The hooks go into the small holes.
-HH ارتفاع الجسم، وHB القاعدة، وHT الهيدر. الخطافات بتدخل في الخروم الصغيرة.
+HH ارتفاع الجسم، وHB ارتفاع القاعدة، وHT ارتفاع الهيدر. تدخل الخطافات في الثقوب الصغيرة.
 HH is the height of the body, HB of the base, SL of the shelf edges.
-HH ارتفاع الجسم، وHB القاعدة، وSL حروف الرفوف.
+HH ارتفاع الجسم، وHB ارتفاع القاعدة، وSL ارتفاع حواف الرفوف.
 HI is the height of the second floor.
-HI هو ارتفاع الأرضية التانية.
+HI هو ارتفاع الأرضية الثانية.
 HL is the back of the tray, HF its front.
-HL ضهر الصينية، وHF وشها.
+HL ارتفاع ظهر الصينية، وHF ارتفاع وجهها الأمامي.
 HL is the height of a tray, HF of its front, PO the width of its corner posts.
-HL ارتفاع الصينية، وHF وشها، وPO عرض عمدان الأركان.
+HL ارتفاع الصينية، وHF ارتفاع وجهها الأمامي، وPO عرض أعمدة أركانها.
 HT is the height of the header, HF the height at the front.
-HT ارتفاع الهيدر، وHF الارتفاع من قدام.
+HT ارتفاع الهيدر، وHF الارتفاع من الأمام.
 Hang strip with a header
 شريط تعليق بهيدر
 Height of the sides at the back
-ارتفاع الجوانب من ورا
+ارتفاع الجوانب من الخلف
 Holes for hooks
-خروم للخطافات
+ثقوب للخطافات
 Hook cut-out
 فتحة تعليق
 Hooks
@@ -711,55 +711,55 @@ Hooks
 Hooks in a row
 عدد الخطافات في الصف
 Leaflet holder for the wall
-حامل فلايرات للحيطة
+حامل فلايرات للحائط
 Leaflet holder with a high header
-حامل فلايرات بهيدر عالي
+حامل فلايرات بهيدر عالٍ
 Leaflet holder with a leg
 حامل فلايرات بسنادة
 Leaflet holder with a window
-حامل فلايرات بشباك
+حامل فلايرات بنافذة
 Leaflet holder with four tiers
-حامل فلايرات بأربع أدوار
+حامل فلايرات بأربعة مستويات
 Leaflet holder with three tiers
-حامل فلايرات بتلات أدوار
+حامل فلايرات بثلاثة مستويات
 Leaflet holder with two tiers
-حامل فلايرات بدورين
+حامل فلايرات بمستويين
 Leaflet holder
 حامل فلايرات
 three side by side
-تلاتة جنب بعض
+ثلاثة متجاورة
 two side by side
-اتنين جنب بعض
+اثنان متجاوران
 Leans back, in degrees
-الميل لورا، بالدرجات
+الميل إلى الخلف، بالدرجات
 Low triangle that a standing board is pushed into.
-مثلث واطي بتدخل فيه لوحة واقفة.
+مثلث منخفض تدخل فيه لوحة قائمة.
 Open at the side
-مفتوحة من الجنب
+مفتوحة من الجانب
 Opening that goes over a door handle, a bottle neck or a rod.
-فتحة بتدخل في أوكرة باب أو رقبة زجاجة أو ماسورة.
+فتحة تدخل في مقبض باب أو رقبة زجاجة أو قضيب.
 Pairs of small holes for plastic or metal shop hooks.
-أزواج خروم صغيرة لخطافات بلاستيك أو معدن.
+أزواج ثقوب صغيرة لخطافات العرض البلاستيكية أو المعدنية.
 Pallet display with a hollow middle
-استاند باليتة فاضي من النص
+ستاند باليت مفرغ من الوسط
 Pallet display with a wall at the back
-استاند باليتة بجدار من ورا
+ستاند باليت بجدار خلفي
 Pallet display with three walls
-استاند باليتة بتلات جدران
+ستاند باليت بثلاثة جدران
 Pallet tray with a high back
-صينية باليتة بضهر عالي
+صينية باليت بظهر عالٍ
 Pallet tray with corner posts
-صينية باليتة بعمدان ركن
+صينية باليت بأعمدة في الأركان
 four sides
-أربع نواحي
+أربع جهات
 Pavement sign
 لوحة رصيف
 two boards
-لوحين
+لوحان
 Photo frame with an easel
-برواز صورة بسنادة
+إطار صورة بمسند
 Price card with a foot
-كارت سعر برجل
+كارت سعر بقاعدة
 Price card
 كارت سعر
 folded over
@@ -767,29 +767,29 @@ folded over
 Rows of hooks
 صفوف الخطافات
 SH is the height of a step, DH1 the size of the holes.
-SH ارتفاع الدرجة، وDH1 مقاس الخروم.
+SH ارتفاع الدرجة، وDH1 مقاس الثقوب.
 Shelf strip with a fold
-شريط رف بتنية
+شريط رف بثنية
 Shelf talker
 كارت رف
 double sided
-بوشين
+بوجهين
 Side of a floor display with a curve between two shelves, so that the goods are easy to reach.
-جنب استاند أرضي بانحناء بين كل رفين، عشان البضاعة تبقى سهلة.
+جانب ستاند أرضي بانحناء بين كل رفين، ليسهل الوصول إلى البضاعة.
 Side of a floor display. Attach it to the upright edge of the back.
-جنب استاند أرضي. ركبه على الحرف الواقف للضهر.
+جانب ستاند أرضي. ركّبه على الحافة الرأسية للظهر.
 Side that is deeper at the bottom
-جنب أعمق من تحت
+جانب أعمق من الأسفل
 Side with a wavy front
-جنب بوش مموج
+جانب بواجهة مموجة
 Side with steps
-جنب بدرجات
+جانب بدرجات
 Sign
 لوحة
 Six-sided bin with header
-سلة بست أضلاع وهيدر
+سلة سداسية بهيدر
 Slit distance from the sides
-بُعد الشق من الجوانب
+بُعد الشق عن الجوانب
 Slit width
 عرض الشق
 Slits
@@ -797,221 +797,221 @@ Slits
 Slits for bags
 شقوق للأكياس
 Slits for feet
-شقوق للرجلين
+شقوق للأقدام
 Stacked trays
-صواني مرصوصة
+صوانٍ مرصوصة
 3 trays and a header
-3 صواني وهيدر
+3 صوانٍ وهيدر
 4 trays and a header
-4 صواني وهيدر
+4 صوانٍ وهيدر
 5 trays and a header
-5 صواني وهيدر
+5 صوانٍ وهيدر
 Standing board with a box foot
-لوحة واقفة برجل علبة
+لوحة قائمة بقاعدة على شكل علبة
 Standing board with folded sides
-لوحة واقفة بجوانب مطوية
+لوحة قائمة بجوانب مطوية
 Standing board with two feet
-لوحة واقفة برجلين
+لوحة قائمة بقدمين
 Steps
 الدرجات
 Sticky end
-طرف لازق
+طرف لاصق
 Straight front edge or steps, one for each shelf
-حرف مستقيم من قدام أو درجات، واحدة لكل رف
+حافة أمامية مستقيمة أو درجات، واحدة لكل رف
 Strip width
 عرض الشريط
 Table pyramid with four sides
-هرم ترابيزة بأربع أضلاع
+هرم طاولة بأربعة جوانب
 Table tent with a pocket
-كارت ترابيزة بجيب
+كارت طاولة هرمي بجيب
 Table tent with a tuck foot
-كارت ترابيزة برجل لسان
+كارت طاولة هرمي بقاعدة ذات لسان
 The bottom is on the left
-القاع على الشمال
+القاع على اليسار
 The cross stands from corner to corner and carries the weight.
-الصليب بيقف من ركن لركن وبيشيل الوزن.
+يمتد الصليب من ركن إلى ركن ويحمل الوزن.
 The hooks go into the small holes of the back.
-الخطافات بتدخل في الخروم الصغيرة اللي في الضهر.
+تدخل الخطافات في الثقوب الصغيرة في الظهر.
 Three-sided bin
-سلة بتلات أضلاع
+سلة بثلاثة جوانب
 Tray on a column
 صينية على عمود
 Two upright slits in the lower edge of a board. Its feet go into them.
-شقين واقفين في حرف اللوحة اللي تحت. الرجلين بتدخل فيهم.
+شقان رأسيان في الحافة السفلية للوحة، تدخل فيهما أقدامها.
 Wobbler
 ووبلر
 Bottle neck tag
-كارت لرقبة الزجاجة
+تيكت لرقبة الزجاجة
 Selfie frame with folded sides
-برواز سيلفي بجوانب مطوية
+إطار سيلفي بجوانب مطوية
 Door hanger with a folded card
-دلاية باب بكارت مطوي
+علّاقة باب بكارت مطوي
 open at the side
-مفتوحة من الجنب
+مفتوحة من الجانب
 folds in half
-بتتني نصين
+تُطوى من المنتصف
 Box with a hinged lid
-علبة بغطا بمفصلة
+علبة بغطاء بمفصلة
 Box with a hinged lid and a neck
-علبة بغطا بمفصلة ورقبة
+علبة بغطاء بمفصلة ورقبة
 Box with two drawers
 علبة بدرجين
 Book box with a tuck at the front
-علبة كتاب بلسان من قدام
+علبة كتاب بلسان إغلاق أمامي
 Case with two doors and a tray
 غلاف ببابين وصينية
 Clamshell box for documents
-علبة مستندات بتقفل زي الكتاب
+علبة مستندات تُغلق كالكتاب
 Drawer box with a ribbon hole
-علبة درج بخرم للشريط
+علبة درج بثقب للشريط
 closed back
-مقفولة من ورا
+مغلقة من الخلف
 Drawer box with thumb cuts in the sleeve
-علبة درج بقصة للصباع في السليف
+علبة درج بفتحات للإبهام في السليف
 Explosion box: three layers and a lid
-علبة مفاجأة: تلات طبقات وغطا
+علبة مفاجأة: ثلاث طبقات وغطاء
 Folding box with a magnet lid
-علبة بتتفرد بغطا مغناطيس
+علبة قابلة للطي بغطاء مغناطيسي
 HB is the height of the base, HL of the lid. The boards are separate, and the paper makes the hinge.
-HB ارتفاع القاعدة، وHL الغطا. الكرتون قطع منفصلة، والورق هو المفصلة.
+HB ارتفاع القاعدة، وHL ارتفاع الغطاء. قطع الكرتون منفصلة، والورق هو المفصلة.
 Hard cover: boards and paper
 غلاف هارد كفر: كرتون وورق
 L and B are the size of the pages, SP the thickness of the book.
-L و B مقاس الصفحات، وSP تخانة الكتاب.
+L و B مقاس الصفحات، وSP سمك الكتاب.
 LH0 is the height of the lid, HI of the platform, DH1 the size of the holes.
-LH0 ارتفاع الغطا، وHI الأرضية، وDH1 مقاس الخروم.
+LH0 ارتفاع الغطاء، وHI ارتفاع المنصة، وDH1 مقاس الثقوب.
 LH0 is the height of the lid, SH of a step.
-LH0 ارتفاع الغطا، وSH ارتفاع الدرجة.
+LH0 ارتفاع الغطاء، وSH ارتفاع الدرجة.
 LH0 is the height of the lid. GT is the grey board thickness, TN the turn-in.
-LH0 ارتفاع الغطا. GT سمك الكرتون الرمادي، وTN التنية.
+LH0 ارتفاع الغطاء. GT سمك الكرتون الرمادي، وTN عرض الثنية.
 Lid and base on a wide foot
-غطا وقاعدة على رجل عريضة
+غطاء وقاعدة على قدم عريضة
 Lid and base with a grid inside
-غطا وقاعدة بشبكة فواصل
+غطاء وقاعدة بشبكة فواصل داخلية
 Lid and base with a paper band
-غطا وقاعدة بشريط ورق
+غطاء وقاعدة بشريط ورقي
 Lid and base with a platform with holes
-غطا وقاعدة بأرضية مخرمة
+غطاء وقاعدة بمنصة ذات ثقوب
 Lid and base with steps inside
-غطا وقاعدة بدرجات من جوه
+غطاء وقاعدة بدرجات داخلية
 Lid with a window
-غطا بشباك
+غطاء بنافذة
 Slipcase and a box with a lid
-جراب وعلبة بغطا
+جراب وعلبة بغطاء
 Slipcase with a divider
 جراب بفاصل
 The corners fold flat. A loose board on the bottom keeps the box in shape.
-الأركان بتتفرد. كرتونة سايبة على القاع بتحافظ على شكل العلبة.
+تنبسط الأركان عند الطي. وتحافظ قطعة كرتون غير ملصقة في القاع على شكل العلبة.
 The foot is a flat board under the base. The lid stands on it.
-الرجل كرتونة مسطحة تحت القاعدة. الغطا بيقف عليها.
+القدم قطعة كرتون مسطحة تحت القاعدة. يستند إليها الغطاء.
 The loose shelf is glued into the sleeve between the drawers.
-الرف السايب بيتلزق جوه السليف بين الدرجين.
+يُلصق الرف المنفصل داخل السليف بين الدرجين.
 The walls are held up only by the lid. The layers are glued into each other on their bottoms.
-الجدران واقفة بالغطا بس. الطبقات بتتلزق في بعض من القاع.
+الغطاء وحده يثبّت الجدران. تُلصق الطبقات بعضها داخل بعض من القاع.
 Twelve-sided lid and base
-غطا وقاعدة باتناشر ضلع
+غطاء وقاعدة باثني عشر ضلعًا
 nearly round
-شبه مدورة
+شبه دائرية
 Two trays are glued to a cover. The bigger one closes over the smaller one.
-صينيتين ملزوقين في غلاف. الكبيرة بتقفل على الصغيرة.
+صينيتان ملصقتان في غلاف. تنغلق الكبيرة على الصغيرة.
 A row of small holes along an edge, for a calendar or a notebook.
-صف خروم صغيرة على الحرف، لنتيجة أو نوتة.
+صف ثقوب صغيرة على الحافة، لتقويم أو دفتر.
 A4 folder with a slanted pocket
-فولدر A4 بجيب مايل
+فولدر A4 بجيب مائل
 A4 folder with a spine and two pockets
 فولدر A4 بكعب وجيبين
 A4 folder with one pocket and card slits
 فولدر A4 بجيب واحد وشقوق للكارت
 A4 folder with two slanted pockets
-فولدر A4 بجيبين مايلين
+فولدر A4 بجيبين مائلين
 Backing card with a folded top
-كارت ضهر بحرف مطوي من فوق
+كارت خلفي بحافة علوية مطوية
 Bag for two bottles with a divider
-شنطة لإزازتين بفاصل
+حقيبة ورقية لزجاجتين بفاصل
 Bag with a flap over the front
-شنطة بلسان على الوش
+حقيبة ورقية بلسان فوق الواجهة
 Band around a paper cup. It is a part of a ring, because the cup is narrower at the bottom.
-حزام حوالين كوباية ورق. شكله جزء من حلقة عشان الكوباية أضيق من تحت.
+حزام حول كوب ورقي. شكله جزء من حلقة، لأن الكوب أضيق من الأسفل.
 Belly band
-حزام ورق
+حزام ورقي
 Blister card that stands
-كارت بليستر بيقف لوحده
+كارت بليستر قائم
 Blister card
 كارت بليستر
 Bread bag with a window
-كيس عيش بشباك
+كيس خبز بنافذة
 Card distance from the edge
-بعد الكارت عن الحرف
+بُعد الكارت عن الحافة
 Card for earrings
-كارت حلق
+كارت أقراط
 Card height
 ارتفاع الكارت
 Card mailer with a tear strip
-ظرف كرتون للشحن بشريط فتح
+ظرف كرتون للشحن بشريط نزع
 Card width
 عرض الكارت
 Card with a cross fold
 كارت بطيتين متقاطعتين
 Card with a tuck flap
-كارت بلسان دخول
+كارت بلسان إغلاق
 Card with a window in the middle panel
-كارت بشباك في الضلفة اللي في النص
+كارت بنافذة في الوجه الأوسط
 Cards
 كروت
 tags and bands
 تيكتات وأحزمة
 Carrier bag with cord handles and a window
-شنطة بحبل وشباك
+حقيبة ورقية بمقابض حبل ونافذة
 Coffee bag
 كيس قهوة
 sealed top and bottom
-مقفول من فوق وتحت
+مغلق من الأعلى والأسفل
 Cord hole distance from the edge
-بعد خرم الحبل عن الحرف
+بُعد ثقب الحبل عن الحافة
 Curve of the sides: 0 is straight
-انحناء الجناب: 0 مستقيم
+انحناء الجوانب: 0 مستقيم
 1 is round
-1 مدور
+1 دائري
 Curved band
 حزام مقوس
 Curved slit
 شق مقوس
 Cut across the fold of a card. It stands up as a box when the card is opened. Attach it to the fold.
-قطع على طية الكارت. بيقف زي علبة لما الكارت يتفتح. ركبه على الطية.
+قطع على طية الكارت. يبرز على شكل علبة عند فتح الكارت. ركّبه على الطية.
 Desk calendar on a stand
-نتيجة مكتب بحامل
+تقويم مكتب بحامل
 Desk calendar with a pen tray
-نتيجة مكتب بمكان للأقلام
+تقويم مكتب بصينية أقلام
 Diameter at the bottom
-القطر من تحت
+القطر من الأسفل
 Disc sleeve with a round window
-جراب سي دي بشباك مدور
+جراب أسطوانة بنافذة دائرية
 Envelope with a pointed flap
 ظرف بلسان مدبب
 Envelope with a round flap
-ظرف بلسان مدور
+ظرف بلسان دائري
 Envelope with a round window for a disc
-ظرف سي دي بشباك مدور
+ظرف بنافذة دائرية لأسطوانة
 Envelope with a second flap for the way back
-ظرف بلسان تاني للرجوع
+ظرف بلسان ثانٍ لإعادة الإرسال
 Envelope with a square flap
 ظرف بلسان مربع
 Envelope with a tear strip
-ظرف بشريط فتح
+ظرف بشريط نزع
 Envelope with a window
-ظرف بشباك
+ظرف بنافذة
 Envelope with pointed flaps
 ظرف بألسنة مدببة
 Envelope with thick sides
-ظرف بجناب عريضة
+ظرف بجوانب سميكة
 Envelope with two windows
-ظرف بشباكين
+ظرف بنافذتين
 File folder with a tab
 ملف بلسان للعنوان
 Flap of an envelope that comes to a rounded point.
-لسان ظرف بينتهي بسن مدور.
+لسان ظرف ينتهي بطرف مستدير.
 Flat bag with a hand hole
-كيس مسطح بفتحة إيد
+كيس مسطح بفتحة لليد
 Flat bag
 كيس مسطح
 Folder for a photo
@@ -1021,141 +1021,141 @@ Folder with a closing flap
 Folder with a deep pocket for samples
 فولدر بجيب عميق للعينات
 Folder with an upright pocket
-فولدر بجيب بالطول
+فولدر بجيب طولي
 Folder with three panels
-فولدر بتلات ضلف
+فولدر بثلاثة أوجه
 pocket in the middle
-الجيب في النص
+الجيب في الوسط
 two pockets
-بجيبين
+جيبان
 Food bag with a wavy edge
-كيس أكل بحرف مموج
+كيس طعام بحافة مموجة
 Four short slits that hold the corners of a card. Attach it to the edge of a pocket.
-أربع شقوق صغيرة بتمسك أركان الكارت. ركبها على حرف الجيب.
+أربعة شقوق قصيرة تمسك أركان الكارت. ركّبها على حافة الجيب.
 Front of the step
-وش الدرجة
+واجهة الدرجة
 Gate fold card
 كارت بوابة
 panels overlap
-الضلف فوق بعض
+الأوجه متراكبة
 Gatefold sleeve for a record
 جراب أسطوانة مزدوج
 Gift bag with cord holes
-شنطة هدايا بخروم للحبل
+حقيبة هدايا ورقية بثقوب للحبل
 Gift card holder
 حافظة كارت هدية
 Greeting card with a window
-كارت معايدة بشباك
+كارت معايدة بنافذة
 Hang tag
 تيكت معلق
 Header card for a bag
-كارت راس للكيس
+كارت علوي للكيس
 High end on the left
-الطرف العالي على الشمال
+الطرف العالي على اليسار
 Hole spacing
-المسافة بين الخروم
+المسافة بين الثقوب
 Holes for a cord
-خروم للحبل
+ثقوب للحبل
 Holes for a wire spine
-خروم للسلك
+ثقوب للسلك
 Invitation with a pocket
 دعوة بجيب
 Key card holder
-حافظة كارت الأوضة
+حافظة كارت الغرفة
 Leaflet with four panels
-مطوية بأربع ضلف
+مطوية بأربعة أوجه
 folded in half twice
-مطوية نصين مرتين
+مطوية من المنتصف مرتين
 rolled up
-ملفوفة على بعضها
+ملفوفة على نفسها
 Menu holder with corner slits
 حافظة منيو بشقوق في الأركان
 Middle of the step
-نص الدرجة
+منتصف الدرجة
 Money envelope with a tongue lock
-ظرف فلوس بقفل لسان
+ظرف نقود بقفل لسان
 Name: 0 closing flap
 الاسم: 0 لسان القفل
 1 side flap
-1 لسان الجنب
+1 اللسان الجانبي
 2 back
-2 الضهر
+2 الظهر
 Napkin ring
 حلقة منديل
 Opening angle of the card
 زاوية فتح الكارت
 Petal envelope
-ظرف وردة
+ظرف بتلات
 four round flaps
-بأربع ألسنة مدورة
+أربعة ألسنة دائرية
 Pocket
 جيب
 Pocket for a sandwich
 جيب ساندوتش
 one corner open
-مفتوح من ركن
+مفتوح من ركن واحد
 Pocket for cutlery
-جيب شوك ومعالق
+جيب لأدوات المائدة
 Pocket height at the high end
 ارتفاع الجيب عند الطرف العالي
 Pocket height at the low end
-ارتفاع الجيب عند الطرف الواطي
+ارتفاع الجيب عند الطرف المنخفض
 Pocket of a folder that is lower at one end.
-جيب فولدر أوطى من ناحية.
+جيب فولدر أحد طرفيه أكثر انخفاضًا.
 Pocket with a slanted edge
-جيب بحرف مايل
+جيب بحافة مائلة
 Pointed flap
 لسان مدبب
 Pop-up card with one step
 كارت مجسم بدرجة واحدة
 Pop-up card with three steps
-كارت مجسم بتلات درجات
+كارت مجسم بثلاث درجات
 Pop-up step
 درجة مجسمة
 Saddle card for a jar
-كارت بيركب على برطمان
+كارت يُركّب فوق برطمان
 Seed packet
 كيس بذور
 Sleeve around a tray
-سليف حوالين صينية
+سليف حول صينية
 cut-out in the front
-بفتحة في الوش
+بفتحة في الواجهة
 Sleeve for a paper cup
-سليف لكوباية ورق
+سليف لكوب ورقي
 Slipcase for discs
-جراب لعلب سي دي
+جراب لعلب الأسطوانات
 Slits for a business card
 شقوق لكارت شخصي
 Soap band
 حزام صابونة
 Sock card
-كارت شرابات
+كارت جوارب
 Tent card for a table
-كارت هرم للترابيزة
+كارت هرمي للطاولة
 The tip of a flap goes in here and holds without glue.
-طرف اللسان بيدخل هنا ويمسك من غير لزق.
+يدخل طرف اللسان هنا ويثبت دون غراء.
 Ticket wallet
 محفظة تذاكر
 Top of the step
 سطح الدرجة
 Two small holes near the top edge of a bag.
-خرمين صغيرين جنب حرف الشنطة من فوق.
+ثقبان صغيران قرب الحافة العلوية للحقيبة.
 Wall calendar with a hanging hole
-نتيجة حيطة بخرم تعليق
+تقويم حائط بثقب تعليق
 Wallet folder with three flaps
-فولدر محفظة بتلات ألسنة
+فولدر محفظة بثلاثة ألسنة
 header blister label tag hang hook band sleeve cup jewellery socks
-كارت راس بليستر ليبل تيكت تعليق خطاف حزام سليف كوباية مجوهرات شرابات
+كارت علوي بليستر ليبل تيكت تعليق خطاف حزام سليف كوب مجوهرات جوارب
 Collar for a bottle neck with glued corners
-ياقة لرقبة إزازة بأركان ملزوقة
+ياقة لرقبة زجاجة بأركان ملصقة
 Collar for a bottle neck
-ياقة لرقبة إزازة
+ياقة لرقبة زجاجة
 sides go down
-الجناب نازلة لتحت
+الجوانب متجهة إلى الأسفل
 Collars and cradles
 ياقات وحوامل
 Corner cap for a picture frame
-طاقية ركن لبرواز
+واقي ركن لإطار صورة
 Corner post with two wings
 عمود ركن بجناحين
 Corner post
@@ -1165,13 +1165,13 @@ square
 triangle
 مثلث
 round rests
-بتجاويف مدورة
+بتجاويف دائرية
 Cradle for ampoules
 حامل أمبولات
 Cushion with folds
-مخدة بطيات
+وسادة بطيات
 Cushions and corners
-مخدات وأركان
+وسائد وأركان
 Depth of the flaps
 عمق الألسنة
 Depth of the platform
@@ -1181,254 +1181,254 @@ Depth of the rest
 Divider with a wide foot
 فاصل بقاعدة عريضة
 End cap with hollow walls
-طاقية طرف بجدران مفرغة
+غطاء طرف بجدران مفرغة
 False bottom with finger holes
-قاع تاني بفتحات للصوابع
+قاع ثانٍ بفتحات للأصابع
 Frame that holds a device under a film
-إطار بيمسك الجهاز تحت فيلم
+إطار يثبّت الجهاز تحت فيلم
 Frame with a wall across
-إطار بجدار في النص
+إطار بجدار في الوسط
 Grooves for pens or tubes
-مجاري للأقلام أو الأنابيب
+مجارٍ للأقلام أو الأنابيب
 Half circles cut out of the edge of a wall, for bottles, tubes or pens that lie down.
-أنصاف دواير مقصوصة من حرف الجدار، لإزايز أو أنابيب أو أقلام نايمة.
+أنصاف دوائر مقصوصة من حافة الجدار، لزجاجات أو أنابيب أو أقلام موضوعة أفقيًا.
 Holder for a bulb
 حامل لمبة
 round openings in both ends
-فتحات مدورة في الطرفين
+فتحات دائرية في الطرفين
 Holder for a lying tube
-حامل لأنبوبة نايمة
+حامل لأنبوب أفقي
 holes in both ends
-خروم في الطرفين
+ثقوب في الطرفين
 Holder for a standing bottle
-حامل لإزازة واقفة
+حامل لزجاجة قائمة
 holes for neck and foot
-خرم للرقبة وخرم للقاعدة
+ثقب للرقبة وثقب للقاعدة
 Holes for vials, tubes or small jars. Attach it to the edge of a platform.
-خروم لفيالات أو أنابيب أو برطمانات صغيرة. ركبها على حرف المنصة.
+ثقوب لفيالات أو أنابيب أو برطمانات صغيرة. ركّبها على حافة المنصة.
 Insert for a set of three
-حشوة لطقم تلات قطع
+حشوة داخلية لطقم من ثلاث قطع
 openings in different shapes
 فتحات بأشكال مختلفة
 Lifter with two handles for a cake
-رافعة تورتة بإيدين
+رافعة كعكة بمقبضين
 Liner with a rim that carries a second layer
-بطانة بحرف بيشيل طبقة تانية
+بطانة بحافة تحمل طبقة ثانية
 Opening in a platform. The board from inside it folds down and holds the goods at the sides.
-فتحة في المنصة. الكرتون اللي جواها بيتني لتحت ويمسك المنتج من الجناب.
+فتحة في المنصة. ينطوي الكرتون الذي بداخلها إلى الأسفل ويثبّت المنتج من الجوانب.
 Opening with two flaps
 فتحة بلسانين
 Platform for a card
 منصة لكارت
 four corner slits
-بأربع شقوق في الأركان
+أربعة شقوق في الأركان
 Platform for a phone
-منصة لموبايل
+منصة لهاتف
 flaps hold it at the sides
-ألسنة بتمسكه من الجناب
+تثبّته ألسنة من الجوانب
 Platform for a ring
 منصة لخاتم
 one slit
-بشق واحد
+شق واحد
 Platform for one jar
 منصة لبرطمان واحد
 legs on two sides
-برجلين من ناحيتين
+أرجل من جهتين
 Platform for vials with glued corners
-منصة فيالات بأركان ملزوقة
+منصة فيالات بأركان ملصقة
 Platform for vials
 منصة فيالات
 legs on four sides
-برجول من الأربع نواحي
+أرجل من أربع جهات
 Platform for wine glasses
-منصة لكاسات برجل
+منصة لكؤوس ذات ساق
 stems slide in
-رجل الكاس بتتزحلق جوه
+تنزلق سيقان الكؤوس إلى الداخل
 Platform with feet turned in
-منصة برجول مطوية لجوه
+منصة بأرجل مطوية إلى الداخل
 Platform with three heights
-منصة بتلات ارتفاعات
+منصة بثلاثة ارتفاعات
 Platform with two heights
 منصة بارتفاعين
 Platforms
 منصات
 Ramp that shows the goods at an angle
-منصة مايلة بتعرض المنتج بزاوية
+منصة مائلة تعرض المنتج بزاوية
 Round holes in a grid
-خروم مدورة في صفوف
+ثقوب دائرية في صفوف وأعمدة
 Round rests in an edge
-تجاويف مدورة في الحرف
+تجاويف دائرية في الحافة
 Slip sheet with two lips
-فرخ سحب بشفتين
+فرخ سحب بلسانين
 Slot depth
 عمق الشق
 Slots for glass stems
-شقوق لرجل الكاس
+شقوق لسيقان الكؤوس
 Slots that open at the edge. The stem of a glass slides in and its foot stays on the other side.
-شقوق مفتوحة على الحرف. رجل الكاس بتدخل وقاعدته بتفضل الناحية التانية.
+شقوق مفتوحة على الحافة. تدخل فيها ساق الكأس وتبقى قاعدتها في الجهة الأخرى.
 Stem hole diameter
-قطر خرم الرجل
+قطر ثقب الساق
 Tray with one rib
 صينية بضلع واحد
 Tray with two ribs
 صينية بضلعين
 Two decks for vials
-دورين للفيالات
+طابقان للفيالات
 holes in both
-خروم في الاتنين
+ثقوب في كليهما
 Zigzag divider
 فاصل زجزاج
 five cells
 خمس خانات
 three cells
-تلات خانات
+ثلاث خانات
 Eight-sided cup
-كوباية بتمن أضلاع
+كوب بثمانية أضلاع
 Five-sided cup
-كوباية بخمس أضلاع
+كوب بخمسة أضلاع
 Four-sided cup
-كوباية بأربع أضلاع
+كوب بأربعة أضلاع
 More prisms and pyramids
-منشورات وأهرامات تانية
+المزيد من المناشير والأهرامات
 Six-sided cup
-كوباية بست أضلاع
+كوب بستة أضلاع
 Six-sided prism with a window
-منشور سداسي بشباك
+منشور سداسي بنافذة
 Stands on its narrow end
-واقف على طرفه الضيق
+قائم على طرفه الضيق
 as a cup
-زي الكوباية
+على شكل كوب
 Three-sided cup
-كوباية بتلات أضلاع
+كوب بثلاثة أضلاع
 Three-sided prism with a window
-منشور تلاتي بشباك
+منشور ثلاثي بنافذة
 Twelve sides
-اتناشر ضلع
+اثنا عشر ضلعًا
 Twelve-sided cup
-كوباية باتناشر ضلع
+كوب باثني عشر ضلعًا
 Twelve-sided prism
-منشور باتناشر ضلع
+منشور باثني عشر ضلعًا
 A4 presentation folder
-فولدر A4 للتقديم
+فولدر عروض A4
 Bottle basket
-سلة إزايز
+سلة زجاجات
 Bottle neck card
-كارت لرقبة الإزازة
+كارت لرقبة الزجاجة
 Bottle neck holder
-ماسك رقبة الإزازة
+ماسك رقبة الزجاجة
 Box for a slice of pizza or cake
-علبة لقطعة بيتزا أو تورتة
+علبة لقطعة بيتزا أو كعكة
 Card on top of a bag
-كارت فوق الكيس
+كارت أعلى الكيس
 Cup carrier for four
-حامل أربع كوبايات
+حامل لأربعة أكواب
 Desk calendar
-نتيجة مكتب
+تقويم مكتب
 Finger hole
-فتحة صباع
+فتحة إصبع
 Finger hole diameter
-قطر فتحة الصباع
+قطر فتحة الإصبع
 Finger hole distance from the edge
-بعد فتحة الصباع عن الحرف
+بُعد فتحة الإصبع عن الحافة
 Finger hole position
-مكان فتحة الصباع
+موضع فتحة الإصبع
 Gift box for one bottle
-علبة هدية لإزازة واحدة
+علبة هدية لزجاجة واحدة
 Handle strap
-إيد شريط
+مقبض شريطي
 Hole for a finger in the top of a wrap. Two of them make a grip.
-فتحة لصباع في سطح اللفة. اتنين منها بيبقوا مسكة.
+فتحة لإصبع في سطح الغلاف. اثنتان منها تشكلان مقبضًا.
 Insert for vials
-حشوة فيالات
+حشوة داخلية للفيالات
 Mailer box with a window
-علبة شحن بشباك
+علبة شحن بنافذة
 Matchbook cover
 غلاف دفتر كبريت
 Matchbox
 علبة كبريت
 Milk carton
-علبة لبن
+علبة حليب
 Moving box
-كرتونة نقل عفش
+كرتونة نقل أثاث
 Online shop box with a tear strip
-علبة متجر أونلاين بشريط فتح
+علبة متجر إلكتروني بشريط نزع
 Pillow pack with a carry handle
-علبة مخدة بإيد شيل
+علبة وسادة بمقبض حمل
 Pillow pack with a ribbon hole
-علبة مخدة بخرم للشريط
+علبة وسادة بثقب للشريط
 Pillow pack with a tear strip
-علبة مخدة بشريط فتح
+علبة وسادة بشريط نزع
 Pillow pack with a window
-علبة مخدة بشباك
+علبة وسادة بنافذة
 Popcorn cup
-كوباية فشار
+كوب فشار
 Sandwich box
 علبة ساندوتش
 Sleeve closed at one end
-سليف مقفول من طرف واحد
+سليف مغلق من طرف واحد
 Sleeve that leans at the front
-سليف مايل من قدام
+سليف مائل من الأمام
 Sleeve with a hanging hole in the top
-سليف بخرم تعليق من فوق
+سليف بثقب تعليق في الأعلى
 Sleeve with a middle wall
-سليف بجدار في النص
+سليف بجدار أوسط
 two boxes side by side
-علبتين جنب بعض
+علبتان متجاورتان
 Sleeve with a raised handle
-سليف بإيد مرفوعة
+سليف بمقبض مرتفع
 Sleeve with a round opening for a jar lid
-سليف بفتحة مدورة لغطا البرطمان
+سليف بفتحة دائرية لغطاء البرطمان
 Sleeve with a shelf
 سليف برف
 two boxes one above the other
-علبتين فوق بعض
+علبتان إحداهما فوق الأخرى
 Sleeve with a stop at each end
 سليف بحاجز في كل طرف
 Sleeve with a tear strip
-سليف بشريط فتح
+سليف بشريط نزع
 Sleeve with locks
 سليف بأقفال
 Sleeve with thumb cuts
-سليف بفتحات للصباع
+سليف بفتحات للإبهام
 Strap distance from the edge
-بعد الشريط عن الحرف
+بُعد الشريط عن الحافة
 Strap length
 طول الشريط
 Strap width
 عرض الشريط
 Top carrier for cans
-حامل علب كانز من فوق
+حامل علوي للعلب المعدنية
 Two slits in the top of a wrap. The strip between them bends up and becomes the handle.
-شقين في سطح اللفة. الشريط اللي بينهم بيترفع ويبقى إيد.
+شقان في سطح الغلاف. ينثني الشريط الذي بينهما إلى الأعلى ويصبح مقبضًا.
 Wardrobe box
-كرتونة دولاب
+كرتونة خزانة ملابس
 Wrap for cans in two rows with a handle strap
-لفة كانز صفين بإيد شريط
+غلاف علب معدنية في صفين بمقبض شريطي
 Wrap for cans in two rows with finger holes
-لفة كانز صفين بفتحات للصوابع
+غلاف علب معدنية في صفين بفتحات للأصابع
 Middle wall with arms that keep bottles apart
-جدار نص بأذرع بتفصل الإزايز
+جدار أوسط بأذرع تفصل الزجاجات
 Cradle for bottles or pens
-حامل إزايز أو أقلام
+حامل زجاجات أو أقلام
 Bin with a snap-lock bottom
-صندوق بقاع تعشيق
+صندوق بقاع سناب لوك
 Carrying box with two handles
-كرتونة شيل بإيدين
+كرتونة حمل بمقبضين
 Open trays
-صواني مفتوحة
+صوانٍ مفتوحة
 Slotted box with a perforated opening
-كرتونة عادية بفتحة مخرمة
+كرتونة عادية بفتحة بيرفوريشن
 Slotted box with a window in the front
-كرتونة عادية بشباك في الوش
+كرتونة عادية بنافذة في الواجهة
 Slotted box with air holes
-كرتونة عادية بخروم تهوية
+كرتونة عادية بثقوب تهوية
 Tray with a rim turned out
-صينية بحرف مطوي لبره
+صينية بحافة مطوية إلى الخارج
 Tray with grips in the ends
-صينية بفتحات شيل في الطرفين
+صينية بفتحات حمل في الطرفين
 Tray with high ends and grips
-صينية بأطراف عالية وفتحات شيل
+صينية بأطراف عالية وفتحات حمل
 Triangular mailing tube
-أنبوبة شحن مثلثة
+أنبوب شحن مثلث
 Tuck top with tongue lock
-غطا دخول بقفل لسان
+غطاء بلسان إغلاق وقفل لسان

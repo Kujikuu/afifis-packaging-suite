@@ -99,7 +99,7 @@ fn row(ui: &mut Ui, icon: &str, name: &str, more: &str) -> bool {
 fn details(app: &App, ctx: &egui::Context) -> String {
     let screen = ctx.content_rect().size() * ctx.pixels_per_point();
     format!(
-        "{} {VERSION}\nSystem: {} {}\nWindow: {} x {} at {:.0}%\nLanguage: {}\nView: {}{}",
+        "{} {VERSION}\nSystem: {} {}\nWindow: {} x {} at {:.0}%\nLanguage: {}\nView: {}{}{}",
         brand::NAME,
         std::env::consts::OS,
         std::env::consts::ARCH,
@@ -109,6 +109,7 @@ fn details(app: &App, ctx: &egui::Context) -> String {
         if app.prefs.arabic { "Arabic" } else { "English" },
         if app.prefs.simple { "easy" } else { "all tools" },
         if app.prefs.dark { ", dark" } else { "" },
+        crate::safety::last_fault().map_or(String::new(), |f| format!("\nLast fault: {f}")),
     )
 }
 

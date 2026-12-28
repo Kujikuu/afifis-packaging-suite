@@ -110,7 +110,7 @@ fn parts(text: &str) -> Option<String> {
         exact(p).or_else(|| exact(&big)).or_else(|| exact(big.strip_suffix('s')?))
     };
     let one = |p: &str| {
-        let ends = [(" top and bottom", "{} فوق وتحت"), (" bottom", "{} تحت"), (" base", "قاعدة {}")];
+        let ends = [(" top and bottom", "{} العلوي والسفلي"), (" bottom", "{} السفلي"), (" base", "قاعدة {}")];
         find(p).or_else(|| ends.iter().find_map(|(by, ar)| Some(ar.replace("{}", &find(p.strip_suffix(by)?)?))))
     };
     let known = |p: &str| {

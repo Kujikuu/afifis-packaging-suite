@@ -504,8 +504,9 @@ pub fn toast(app: &mut App, ctx: &egui::Context) {
                 ui.add(egui::Label::new(egui::RichText::new(tr(text)).size(theme::LARGE).color(c.on_accent)).wrap());
             });
         });
+        ui.interact(ui.min_rect(), Id::unique("message click"), Sense::click())
     });
-    if shown.response.interact(Sense::click()).clicked() {
+    if shown.inner.clicked() {
         app.message = None;
     }
     ctx.request_repaint_after(std::time::Duration::from_millis(500));

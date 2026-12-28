@@ -76,6 +76,15 @@ impl Run {
     fn doc(&mut self) -> &mut Doc {
         self.h.state_mut().doc_mut().expect("no project is open")
     }
+    /// Opens a file and waits until it is there.
+    fn read(&mut self, file: &std::path::Path) {
+        self.app().open_path(file);
+        while !self.app().jobs.list.is_empty() {
+            std::thread::sleep(std::time::Duration::from_millis(5));
+            self.frames(1);
+        }
+        self.frames(3);
+    }
     fn frames(&mut self, n: usize) {
         self.h.run_steps(n);
     }
@@ -585,8 +594,7 @@ fn box_with_artwork(picture: Vec<u8>, bottom: f64) -> Run {
     let file = temp(&format!("art-{:?}.png", std::thread::current().id()).replace(['(', ')'], ""));
     std::fs::write(&file, picture).unwrap();
     let mut r = Run::design("A20.20.03.03");
-    r.app().import_path(&file);
-    r.frames(2);
+    r.read(&file);
     let i = r.doc().tool.fields.iter().position(|f| f.key == "Width").unwrap();
     let f = &mut r.doc().tool.fields[i];
     (f.text, f.value) = ("199.5".into(), Some(199.5));
@@ -626,8 +634,7 @@ fn a_design_drawn_on_the_template_lands_in_its_size() {
     let template = tayya_io::export(&r.doc().project, &objects, tayya_io::Format::Pdf, &o).unwrap();
     let file = temp("template.pdf");
     std::fs::write(&file, template).unwrap();
-    r.app().import_path(&file);
-    r.frames(2);
+    r.read(&file);
     let all = r.objects();
     let p = all.iter().find_map(|o| if let Geom::Picture(p) = &o.geom { Some(p.clone()) } else { None }).unwrap_or_else(|| panic!("{}", r.message()));
     let m = p.master.as_ref().unwrap();
@@ -729,8 +736,7 @@ fn an_imported_drawing_folds() {
     let file = temp("box.dxf");
     std::fs::write(&file, data).unwrap();
     let mut r = Run::new();
-    r.app().open_path(&file);
-    r.frames(3);
+    r.read(&file);
     r.key(Key::Enter);
     assert!(!r.app().dialog_open(), "Enter imports");
     r.cmd(Cmd::New3D);
@@ -811,8 +817,7 @@ fn a_product_gives_the_box_its_size() {
         [d.x, d.y, d.z]
     };
     let empty = closed(&m, &f);
-    r.app().import_path(&file);
-    r.frames(2);
+    r.read(&file);
     let goods = r.doc().model(three).unwrap().goods.clone();
     let size = goods[0].size();
     assert!((0..3).all(|i| (size[i] - empty[i]).abs() < 1.0), "{size:?} {empty:?}");
@@ -894,8 +899,7 @@ fn easy_artwork_covers_the_box_and_the_steps_follow() {
     image::RgbImage::from_pixel(40, 30, image::Rgb([200, 30, 30])).write_to(&mut png, image::ImageFormat::Png).unwrap();
     let file = temp("artwork.png");
     std::fs::write(&file, png.into_inner()).unwrap();
-    r.app().import_path(&file);
-    r.frames(3);
+    r.read(&file);
     assert!(r.app().simple.step == Step::Artwork);
     let p = r.objects().into_iter().find(|o| matches!(o.geom, Geom::Picture(_))).expect("no picture").bbox();
     assert!(p.min.x <= area.min.x + 1e-6 && p.min.y <= area.min.y + 1e-6 && p.max.x >= area.max.x - 1e-6 && p.max.y >= area.max.y - 1e-6);
@@ -970,4 +974,76 @@ fn trackpad_and_wheel() {
     roll(&mut r, MouseWheelUnit::Line, 2.0);
     let zoomed = view(&mut r);
     assert!(zoomed.scale > moved.scale * 1.05);
+}
+
+/// Files that are broken, empty or something else say so, and the program goes on.
+#[test]
+fn a_broken_file_only_gives_a_message() {
+    let mut r = Run::blank();
+    for (name, data) in [
+        ("half.pdf", &b"%PDF-1.7 1 0 obj <</Type/Catalog/Pages 2 0 R"[..]),
+        ("empty.dxf", b""),
+        ("letters.dwg", b"not a drawing at all"),
+        ("no.png", b"\x89PNG\r\n\x1a\n\0\0"),
+        ("cut.step", b"ISO-10303-21; DATA; #1=(("),
+        ("old.afbox", b"{\"drawings\": ["),
+    ] {
+        let file = temp(name);
+        std::fs::write(&file, data).unwrap();
+        r.app().message = None;
+        r.read(&file);
+        assert!(r.app().message.as_ref().is_some_and(|m| m.1), "{name} gave no message");
+        assert!(!r.app().dialog_open(), "{name} opened something");
+    }
+}
+
+/// A fault in the program itself: the work is saved, the person goes on, and a change that brings it
+/// back with every picture of the window is undone.
+#[test]
+fn a_fault_loses_no_work() {
+    let mut r = Run::blank();
+    r.app().safety = Default::default();
+    r.doc().add_objects("Line", vec![crate::act::object(Geom::Curve(Curve::line(pt(0.0, 0.0), pt(50.0, 0.0))), 1)]);
+    let ctx = r.h.ctx.clone();
+    let broken = |app: &mut App| {
+        app.with_doc(|_, _| panic!("a fault for the test"));
+    };
+    r.app().guarded(&ctx, broken);
+    assert_eq!(r.doc().eval(1).objects.len(), 1, "the project is still open");
+    let copies = r.app().safety.copies();
+    assert_eq!(copies.len(), 1);
+    let p = crate::files::project(&std::fs::read(&copies[0]).unwrap()).unwrap();
+    assert_eq!(p.evaluate(p.drawings[0].id, &mut Default::default()).objects.len(), 1);
+    // While this program runs, its copies are not offered to another one.
+    assert!(!crate::safety::left_over().contains(&copies[0]));
+    r.app().guarded(&ctx, broken);
+    r.app().guarded(&ctx, broken);
+    let id = r.doc().active;
+    assert_eq!(r.doc().eval(id).objects.len(), 0, "the change was undone");
+    // Without the program its copies are left over, until they are not wanted.
+    r.doc().dirty = true;
+    r.app().save_copies();
+    let copies = r.app().safety.copies();
+    r.app().safety = Default::default();
+    assert!(crate::safety::left_over().contains(&copies[0]));
+    crate::safety::discard(&copies);
+    assert!(!copies[0].parent().unwrap().exists());
+}
+
+/// Two projects with one name keep a copy each.
+#[test]
+fn copies_of_projects_with_the_same_name() {
+    let mut r = Run::blank();
+    let p = r.doc().project.clone();
+    let id = r.doc().active;
+    r.app().add_doc(Doc::new(p, id));
+    for d in r.app().docs.iter_mut().flatten() {
+        d.dirty = true;
+    }
+    r.app().save_copies();
+    assert_eq!(r.app().safety.copies().len(), 2);
+    r.doc().dirty = false;
+    r.app().save_copies();
+    assert_eq!(r.app().safety.copies().len(), 1);
+    r.app().safety.clear();
 }

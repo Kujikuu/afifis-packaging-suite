@@ -48,7 +48,7 @@ pub fn write(groups: &[Group]) -> Vec<u8> {
             let _ = write!(s, "PU{x},{y};PD;");
             for c in &chain {
                 match *c {
-                    Curve::Arc { c: center, sweep, .. } => {
+                    Curve::Arc { c: center, sweep, .. } if stays_true(c, unit) => {
                         let (x, y) = unit(center);
                         let _ = write!(s, "AA{x},{y},{:.4},1;", sweep.to_degrees());
                         // The arc's end is rounded by the plotter, so say once more where it is.
@@ -58,7 +58,7 @@ pub fn write(groups: &[Group]) -> Vec<u8> {
                         }
                     }
                     _ => {
-                        for p in &c.flatten(0.02)[1..] {
+                        for p in &c.flatten(0.01)[1..] {
                             let (x, y) = unit(*p);
                             let _ = write!(s, "PA{x},{y};");
                         }
@@ -70,6 +70,17 @@ pub fn write(groups: &[Group]) -> Vec<u8> {
     }
     s.push_str("SP0;PU0,0;\n");
     s.into_bytes()
+}
+
+/// Whether an arc keeps its place when its centre and its start move to whole plotter units. The arcs that
+/// don't are drawn with short lines instead.
+fn stays_true(arc: &Curve, unit: impl Fn(P2) -> (i64, i64)) -> bool {
+    let Curve::Arc { c, r, .. } = *arc else { return false };
+    let exact = |p: P2| {
+        let ((x, y), (cx, cy)) = (unit(p), unit(c));
+        ((x - cx) as f64 / UNITS).hypot((y - cy) as f64 / UNITS)
+    };
+    (exact(arc.start()) - r).abs() < 0.012 && (exact(arc.end()) - r).abs() < 0.012
 }
 
 struct Plotter {

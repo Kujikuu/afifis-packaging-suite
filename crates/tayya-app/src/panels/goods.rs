@@ -7,7 +7,6 @@ use crate::theme::pal;
 use crate::view3d::edit_model;
 use crate::widgets::{check, icon_button, list_row, note, number, plain, section};
 use eframe::egui::{self, Frame, Grid, Margin, Ui};
-use std::path::Path;
 use std::sync::Arc;
 use tayya_model::goods::{Goods, Shape};
 use tayya_model::{expr::show as num, Project};
@@ -215,12 +214,8 @@ fn add(d: &mut Doc, g: Goods) {
 }
 
 /// Puts a 3D model from a file in the box.
-pub fn import(d: &mut Doc, path: &Path) -> Result<(), String> {
-    let ext = path.extension().unwrap_or_default().to_string_lossy();
-    let solid = tayya_io::solid::read(&crate::files::read(path)?, &ext)?;
-    let name = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
-    add(d, Goods::new(&name, Shape::Model(Arc::new(solid))));
-    Ok(())
+pub fn add_model(d: &mut Doc, name: &str, solid: tayya_model::goods::Solid) {
+    add(d, Goods::new(name, Shape::Model(Arc::new(solid))));
 }
 
 /// Space that all products take up together.

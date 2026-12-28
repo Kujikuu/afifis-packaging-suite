@@ -26,6 +26,7 @@ mod paint2d;
 mod panels;
 mod prefs;
 mod rtl;
+mod safety;
 mod shell;
 mod simple;
 mod start;
@@ -44,6 +45,7 @@ use eframe::egui::{IconData, ViewportBuilder};
 use std::path::PathBuf;
 
 fn main() -> eframe::Result {
+    safety::watch();
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().is_some_and(|a| a == "--export") {
         match dialogs::run_from_command_line(&args[1..]) {

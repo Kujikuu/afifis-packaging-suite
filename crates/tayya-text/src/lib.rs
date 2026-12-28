@@ -263,7 +263,10 @@ mod tests {
     fn letters_the_main_fonts_lack_come_from_the_others() {
         let face = |t: &str| line_up(t).0.iter().map(|l| l.face).collect::<Vec<_>>();
         assert_eq!(face("A⌘"), [0, 2]);
-        assert!(face("علبة").iter().all(|f| *f == 1) && face("ټوپی").iter().all(|f| *f == 3));
+        assert!(face("علبة").iter().all(|f| *f == 1));
+        // Noto Sans Arabic has these letters itself.
+        let pashto = if ARABIC_NAME == "Noto Sans Arabic" { 1 } else { 3 };
+        assert!(face("ټوپی").iter().all(|f| *f == pashto));
         // Digits stay the same ones inside Arabic text.
         assert_eq!(face("مقاس 12")[..2], [0, 0]);
     }
