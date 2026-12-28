@@ -1,0 +1,41 @@
+[package]
+name = "tayya"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "tayya"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+rfd = "0.18"
+serde.workspace = true
+serde_json.workspace = true
+image.workspace = true
+rayon.workspace = true
+tayya-geom.workspace = true
+tayya-model.workspace = true
+tayya-library.workspace = true
+tayya-fold.workspace = true
+tayya-produce.workspace = true
+tayya-io.workspace = true
+tayya-text.workspace = true
+sys-locale = "0.3.2"
+
+[dev-dependencies]
+ab_glyph = "0.2"
+egui_kittest = { version = "0.38", default-features = false, features = ["eframe"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+# For files that are opened with a double click.
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = { version = "0.30", default-features = false }
+objc2 = "0.6"
+muda = { version = "0.17", default-features = false }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSString", "NSURL"] }

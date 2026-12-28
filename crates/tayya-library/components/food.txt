@@ -1,0 +1,153 @@
+component taper_body
+title Four leaning sides
+folder Bases
+note Rectangular below and above, wider or narrower at the top. For popcorn, noodles and flower pots.
+param A 90 min=10 group=Main "Length"
+param B 70 min=10 group=Main "Width"
+param A2 A*1.3 min=5 group=Main "Length at the top"
+param B2 B*1.3 min=5 group=Main "Width at the top"
+param H 110 min=5 group=Main "Height"
+let p (A2-A)/2
+let q (B2-B)/2
+let e sqrt(p*p+q*q+H*H)
+let ga asin(p/e)
+let gb asin(q/e)
+let turn acos(p*q/sqrt((H*H+p*p)*(H*H+q*q)))
+let v 0-ga-gb
+let x 0
+let y 0
+for i 1 5
+let o i%2=1
+let w if(o,A,B)
+let g if(o,ga,gb)
+let tx x+e*sin(v-g)
+let ty y+e*cos(v-g)
+point b x y
+point t tx ty
+if i>1&&i<5
+crease fold=turn step=1: M x y L tx ty
+end
+if i<5
+let x2 x+w*cos(v)
+let y2 y-w*sin(v)
+cut: M x y L x2 y2
+cut: M tx ty L x2+e*sin(v+g) y2+e*cos(v+g)
+let s sqrt(e*e-(w-if(o,A2,B2))^2/4)
+let mx (x+x2)/2
+let my (y+y2)/2
+panel mx+s*0.04*sin(v)+(x2-x)*0.2 my+s*0.04*cos(v)+(y2-y)*0.2 Side
+if i=1
+cut: M x y L tx ty
+stand mx+s*0.05*sin(v) my+s*0.05*cos(v) sin(v) cos(v) 0-atan(q/H) -1
+end
+let x x2
+let y y2
+let v v+g+if(o,gb,ga)
+else
+cut: M x y L tx ty
+end
+end
+===
+component wave_edge
+title Wavy edge
+folder Individual Components/Cuts
+note Round scallops along the top of a box, as on popcorn boxes.
+anchors 90
+param WVN 4 min=1 max=20 group=Cuts "Waves on each side"
+param WVH 8 min=1 group=Cuts "Wave height"
+let s W/WVN
+open: M 0 0 H W
+for i 1 WVN
+cut: M (i-1)*s 0 T (i-0.5)*s WVH i*s 0
+end
+===
+component high_back
+title Raised back
+folder Individual Components/Panels
+note The back goes on above the box in a round shape.
+anchors 90
+param BKH 45 min=5 group=Main "Height of the raised back"
+open: M 0 0 H W
+cut: M 0 0 C W*0.08 BKH*0.75 W*0.25 BKH W/2 BKH
+cut: M W/2 BKH C W*0.75 BKH W*0.92 BKH*0.75 W 0
+===
+component low_front
+title Lowered front
+folder Individual Components/Cuts
+note A round piece is cut out of the front, so that the food is easy to reach.
+anchors 90
+param FRD 25 min=3 group=Main "Depth of the cut-out"
+open: M W*0.1 0 H W*0.9
+cut: M W*0.1 0 T W/2 0-FRD W*0.9 0
+===
+component wedge_base
+title Wedge
+folder Bases
+note Long triangle, for a slice of pizza or cake.
+param L 230 min=20 group=Main "Length"
+param B 200 min=20 group=Main "Width"
+param H 40 min=5 group=Main "Height"
+cut: M 0 0 L B/2 L
+cut: M B/2 L L B 0
+cut: M B 0 H 0
+point p1 0 0
+point p2 B/2 L
+point p3 B 0
+dim 0 0 B 0 0-H-12 B
+dim B/2 0 B/2 L 0 L
+stand B/2 L*0.2 0 1 -90 -1
+panel B/2 L*0.2 Base
+===
+component wedge_lid
+title Wedge lid
+folder Individual Components/Panels
+note Triangular lid on the short side of a wedge.
+anchors 200
+param L 230 min=20 group=Main "Length"
+param WLS 9 "Step in which the lid closes"
+crease fold=90 step=WLS: M 0 0 H W
+cut: M 0 0 L W/2 L-d()
+cut: M W/2 L-d() L W 0
+point q1 0 0
+point q2 W/2 L-d()
+point q3 W 0
+panel W/2 L*0.05 Lid
+===
+component right_triangle
+title Triangular side
+folder Individual Components/Panels
+note Side with a square corner at one end, for a sandwich box. A tab on it is glued to the back.
+anchors 100
+param SF No "The square corner is on the left"
+param TRH W min=5 "Height of the square corner"
+param TRG 14 min=4 group=Flaps "Glue flap width"
+param LS 2 "Step in which it folds"
+crease fold=90 step=LS: M 0 0 H W
+if SF
+crease fold=90 step=LS-1 inset=1: M 0 2 V TRH-2
+cut: M 0 0 V 2 L 0-TRG 6 V TRH-TRG-4 L 0 TRH-2 V TRH L W 0
+panel 0-TRG/2 TRH/2 Glue flap
+else
+crease fold=90 step=LS-1 inset=1: M W 2 V TRH-2
+cut: M W 0 V 2 L W+TRG 6 V TRH-TRG-4 L W TRH-2 V TRH L 0 0
+panel W+TRG/2 TRH/2 Glue flap
+end
+panel W/2 TRH*0.1 Side
+===
+component cell_doors
+title Dividers cut out of the wall
+folder Individual Components/Cuts
+note Flaps in a wall that swing out and keep the bottles apart. Attach it to the top edge.
+anchors 210
+param NC max(1,round(W/DM)) min=1 max=12 "Goods in a row"
+param DM 65 min=15 group=Main "Diameter"
+param CDY H*0.45 min=5 group=Cells "Divider distance from the edge"
+param CDH H*0.35 min=5 group=Cells "Divider height"
+param CDW DM*0.85 min=5 group=Cells "Divider length"
+for i 1 NC-1
+let x W*i/NC
+let y 0-CDY
+back fold=-90 step=4: M x y V y-CDH
+cut: M x y L x-CDW y-CDW*0.12 r=5 V y-CDH+4 r=5 L x y-CDH
+panel x-CDW/2 y-CDH/2 Divider
+end

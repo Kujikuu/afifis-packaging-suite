@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Afifi's Packaging Suite
+Comment=Boxes and displays, from drawing to die
+Exec=packaging-suite %F
+Icon=packaging-suite
+StartupWMClass=packaging-suite
+Categories=Graphics;Engineering;
+MimeType=application/x-packaging-suite;

@@ -1,0 +1,2 @@
+Noto Sans Arabic, Copyright Google LLC. https://github.com/notofonts/arabic
+Licensed under the SIL Open Font License, Version 1.1. The full text of the licence is at the end of Inter-LICENSE.txt.

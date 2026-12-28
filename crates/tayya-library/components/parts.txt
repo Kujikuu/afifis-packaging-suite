@@ -1,0 +1,901 @@
+component flap
+title Flap
+folder Individual Components/Flaps
+note Plain flap with slanted sides.
+anchors 60
+param FH 30 min=2 group=Flaps "Flap height"
+param FS 3 min=0 group=Flaps "Slant on each side"
+param FR 4 min=0 group=Flaps "Flap corner radius"
+param FA 90 "Fold angle"
+crease fold=FA step=3 inset=1: M 0 0 H W
+cut: M 0 0 L FS FH r=FR H W-FS r=FR L W 0
+point e0 FS FH
+point e1 W-FS FH
+panel W/2 FH/2 End flap
+===
+component wall
+title Wall
+folder Individual Components/Panels
+note Straight panel. More parts can be attached on its three free sides.
+anchors 120
+param H 40 min=2 group=Main "Height"
+param WO 0 group=Walls "Added to the wall height"
+param ST 2 "Step in which the wall goes up"
+crease fold=90 step=ST: M 0 0 H W
+let h H+WO
+cut: M 0 0 V h
+cut: M 0 h H W
+cut: M W h V 0
+point l0 0 0
+point l1 0 h
+point r1 W h
+point r0 W 0
+panel W/2 h/2 Wall
+===
+component slant_wall
+title Slanted wall
+folder Individual Components/Panels
+note Side wall that is higher at one end.
+anchors 120
+param H1 40 min=2 group=Main "Low side"
+param H2 120 min=2 group=Main "High side"
+param HF W*0.35 min=0 group=Walls "Length of the high part"
+param SF No group=Walls "High part on the left"
+crease fold=90 step=2: M 0 0 H W
+if SF
+cut: M 0 0 V H2
+cut: M 0 H2 H HF r=15 L W H1
+cut: M W H1 V 0
+point l1 0 H2
+point r1 W H1
+else
+cut: M 0 0 V H1
+cut: M 0 H1 L W-HF H2 r=15 H W
+cut: M W H2 V 0
+point l1 0 H1
+point r1 W H2
+end
+point l0 0 0
+point r0 W 0
+panel W/2 min(H1,H2)/2 Side wall
+===
+component corner_tab
+title Corner glue tab
+folder Individual Components/Flaps
+note Glued to the neighbouring wall of a tray.
+anchors 40
+param CT 14 min=4 group=Flaps "Corner tab width"
+param CA 12 min=0 max=45 group=Flaps "Corner tab angle"
+param FA 90 "Fold angle"
+param CK 0 "Slit for the opposite tab: 0 none, 1 from the left, 2 from the right"
+let s min(if(FA<89,max(CT*tan(CA),CT/tan(FA*0.88)),CT*tan(CA)),W*0.42)
+if CK=1
+cut: M s*(CT-8)/CT CT-8 H W/2
+end
+if CK=2
+cut: M W-s*(CT-8)/CT CT-8 H W/2
+end
+crease fold=FA step=1 inset=1: M 0 0 H W
+cut: M 0 0 L s CT r=2 H W-s r=2 L W 0
+panel W/2 CT/2 Corner tab
+===
+component roll_wall
+title Double wall
+folder Individual Components/Panels
+note Folds over itself and locks into slots in the bottom.
+anchors 120
+param H 40 min=5 group=Main "Height"
+param RG 2*d()+0.5 min=0 group=Walls "Top strip width"
+param RN max(1,round(W/160)) group=Walls "Locking tabs on each wall"
+param RT 24 min=5 group=Walls "Locking tab length"
+param RK 0 "0 locking tabs, 1 spreading ends, 2 strip on the floor, 3 glued"
+param RS 5 "Step in which the wall goes up"
+let h1 H+d()
+let h2 h1+RG
+let h3 h2+h1-0.5
+crease fold=90 step=RS: M 0 0 H W
+crease fold=90 step=if(RS<5,7,6): M 0 h1 H W
+crease fold=90 step=if(RS<5,7,6): M 0.5 h2 H W-0.5
+cut: M 0 0 V h1 L 0.5 h2 L 1.5 h2+3
+cut: M W 0 V h1 L W-0.5 h2 L W-1.5 h2+3
+point l0 0 0
+point l1 0 h1
+point r1 W h1
+point r0 W 0
+point l2 1.5 h2+3
+point l3 1.5 h3
+point r3 W-1.5 h3
+point r2 W-1.5 h2+3
+if RK=1
+let u 1.2+d()
+cut: M 1.5 h2+3 V h2+h1*0.35 L 1.5-u h2+h1*0.5 V h3 r=2 H 1.5+u*1.6 V h2+h1*0.55
+cut: M W-1.5 h2+3 V h2+h1*0.35 L W-1.5+u h2+h1*0.5 V h3 r=2 H W-1.5-u*1.6 V h2+h1*0.55
+cut: M 1.5+u*1.6 h3 H W-1.5-u*1.6
+else
+cut: M 1.5 h2+3 V h3
+cut: M W-1.5 h2+3 V h3
+end
+if RK=2
+let u min(18,h1*0.6)
+back fold=-90 step=if(RS<5,7,6): M 1.5 h3 H W-1.5
+cut: M 1.5 h3 L 1.5+u h3+u H W-1.5-u L W-1.5 h3
+panel W/2 h3+u/2 Floor strip
+end
+if RK=3
+cut: M 1.5 h3 H W-1.5
+end
+if RK<1
+let p W/RN
+let last 1.5
+for i 1 RN
+let c p*(i-0.5)
+cut: M last h3 H c-RT/2 V h3+0.5+d() r=1 H c+RT/2 r=1 V h3
+let last c+RT/2
+cut: R c-RT/2-0.5 0-RG-d()-0.25 RT+1 d()+0.5 0
+end
+cut: M last h3 H W-1.5
+end
+panel W/2 h1/2 Outer wall
+panel W/2 (h1+h2)/2 Wall top
+panel W/2 (h2+h3)/2 Inner wall
+===
+component tuck_flap
+title Tuck flap
+folder Individual Components/Flaps
+note Lid front that goes inside the box.
+anchors 120
+param TH 15 min=3 group=Flaps "Tuck height"
+param TR TH*0.6 min=0 group=Flaps "Tuck corner radius"
+param TI 0.5 "Board thicknesses that the flap sits inside the box"
+crease fold=90 step=8 inset=TI: M 0 0 H W
+cut: M 0 0 L 0.5 TH r=TR H W-0.5 r=TR L W 0
+panel W/2 TH/2 Tuck flap
+===
+component lid_panel
+title Lid
+folder Individual Components/Panels
+note Hinged cover.
+anchors 200
+param LD2 B-d() min=5 group=Lid "Lid depth"
+crease fold=90 step=9: M 0 0 H W
+cut: M 0 0 V LD2
+cut: M 0 LD2 H W
+cut: M W LD2 V 0
+point l0 0 0
+point l1 0 LD2
+point r1 W LD2
+point r0 W 0
+panel W/2 LD2/2 Lid
+===
+component lid_front
+title Lid front with ears
+folder Individual Components/Flaps
+note Front of a mailer lid. The two ears slide between the double walls.
+anchors 200
+param H 40 min=5 group=Main "Height"
+param EW 26 min=5 group=Lid "Ear length"
+let h H-d()
+crease fold=90 step=8: M 0 0 H W
+cut: M 0 0 L 1 2 V 4
+cut: M W 0 L W-1 2 V 4
+crease fold=90 step=7 inset=0: M 1 4 V h-3
+crease fold=90 step=7 inset=0: M W-1 4 V h-3
+cut: M 1 4 L 1-EW*0.4 6 L 1-EW h*0.45 r=8 L 1-EW*0.7 h-3 r=6 H 1
+cut: M W-1 4 L W-1+EW*0.4 6 L W-1+EW h*0.45 r=8 L W-1+EW*0.7 h-3 r=6 H W-1
+cut: M 1 h-3 L 3 h r=2 H W-3 r=2 L W-1 h-3
+panel W/2 h/2 Lid front
+panel 1-EW*0.3 h*0.5 Lid ear
+panel W-1+EW*0.3 h*0.5 Lid ear
+===
+component side_lug
+title Side flap
+folder Individual Components/Flaps
+note Dust flap beside a lid.
+anchors 120
+param LH 25 min=3 group=Lid "Side flap height"
+crease fold=90 step=8 inset=0: M 0 0 H W
+cut: M 0 0 L 2 2 L 2+LH*0.35 LH r=6 H W-2-LH*0.35 r=6 L W-2 2 L W 0
+panel W/2 LH/2 Side flap
+===
+component header
+title Header card
+folder Individual Components/Panels
+note Tall back wall with a rounded header for a display.
+anchors 200
+param BH 260 min=20 group=Main "Back height"
+param HR 40 min=0 group=Main "Header corner radius"
+crease fold=90 step=2: M 0 0 H W
+cut: M 0 0 V BH r=HR H W r=HR V 0
+point l0 0 0
+point r0 W 0
+point l1 0 min(BH,H2)
+point r1 W min(BH,H2)
+panel W/2 BH*0.3 Header
+===
+component web_corner
+title Webbed corner
+folder Individual Components/Flaps
+note Joins two walls of a tray without a cut. It folds in half and lies inside the wall.
+anchors 40
+param BR No "The bottom corner is on the right"
+param XA 90 "Angle between the two walls on the sheet"
+param XI Yes "Lies inside the wall"
+let a XA
+let e W/cos(a/2)
+let g if(XI,180,-180)
+if BR
+crease fold=g step=1 inset=1: M 0 0 H W
+back fold=-g step=1: M W 0 L W-e*cos(a/2) e*sin(a/2)
+crease fold=XA-if(XI,0,360) step=1: M W 0 L W-W*cos(a) W*sin(a)
+cut: M 0 0 L W-e*cos(a/2) e*sin(a/2)
+cut: M W-e*cos(a/2) e*sin(a/2) L W-W*cos(a) W*sin(a)
+panel W-(W+e*cos(a/2))*0.4 e*sin(a/2)*0.4 Corner web
+panel W-(W*cos(a)+e*cos(a/2))*0.4 (W*sin(a)+e*sin(a/2))*0.4 Corner web
+else
+crease fold=g step=1 inset=1: M 0 0 H W
+back fold=-g step=1: M 0 0 L e*cos(a/2) e*sin(a/2)
+crease fold=XA-if(XI,0,360) step=1: M 0 0 L W*cos(a) W*sin(a)
+cut: M W 0 L e*cos(a/2) e*sin(a/2)
+cut: M e*cos(a/2) e*sin(a/2) L W*cos(a) W*sin(a)
+panel (W+e*cos(a/2))*0.4 e*sin(a/2)*0.4 Corner web
+panel (W*cos(a)+e*cos(a/2))*0.4 (W*sin(a)+e*sin(a/2))*0.4 Corner web
+end
+===
+component fold_flat
+title Diagonal crease
+folder Individual Components/Cuts
+note Lets a glued tray fold flat. It sits in the wall beside the corner.
+anchors 40
+param BR No "The bottom corner is on the right"
+if BR
+back fold=0 step=1: M W 0 L 0 0-W
+panel W*0.3 0-W*0.25 Wall corner
+else
+back fold=0 step=1: M 0 0 L W 0-W
+panel W*0.7 0-W*0.25 Wall corner
+end
+===
+component claw_tab
+title Corner tab with hook
+folder Individual Components/Flaps
+note Locks two walls of a tray without glue. The hook goes through a slit in the other wall.
+anchors 40
+param FA 90 "Fold angle"
+param CT 14 min=6 group=Flaps "Corner tab width"
+param BR No "The bottom corner is on the right"
+let q W*0.3
+let k max(1.5,W*0.08)
+crease fold=FA step=1 inset=0: M 0 0 H W
+if BR
+cut: M 0 0 L 1 q*0.6 r=2 L W*0.3 CT*0.75 L W*0.3-k CT r=1.5 L W*0.4 CT+q r=3 H W*0.62 r=3 V CT*0.8 L W-1 CT*0.5 r=3 L W 0
+else
+cut: M W 0 L W-1 q*0.6 r=2 L W*0.7 CT*0.75 L W*0.7+k CT r=1.5 L W*0.6 CT+q r=3 H W*0.38 r=3 V CT*0.8 L 1 CT*0.5 r=3 L 0 0
+end
+panel W/2 CT*0.35 Locking tab
+===
+component claw_slit
+title Slit for a hook
+folder Individual Components/Cuts
+note Goes in the wall beside a corner tab with a hook.
+anchors 40
+param CT 14 min=6 group=Flaps "Corner tab width"
+param BR No "The bottom corner is on the right"
+if BR
+cut: M W*0.28 0-CT*0.86 H W*0.64
+else
+cut: M W*0.36 0-CT*0.86 H W*0.72
+end
+===
+component buffer_wall
+title Hollow wall
+folder Individual Components/Panels
+note Thick wall with air inside, for gift boxes and trays that need to look solid.
+anchors 120
+param H 40 min=5 group=Main "Height"
+param BW 14 min=3 group=Walls "Wall thickness"
+param BF 10 min=2 group=Walls "Strip under the wall"
+param RS 5 "Step in which the wall goes up"
+let h1 H+d()
+let h2 h1+BW
+let h3 h2+H-d()
+let h4 h3+min(BF,BW-d())
+let s if(RS<5,7,6)
+crease fold=90 step=RS: M 0 0 H W
+crease fold=90 step=s: M 0 h1 H W
+crease fold=90 step=s: M BW h2 H W-BW
+crease fold=90 step=s: M BW h3 H W-BW
+cut: M 0 0 V h1 L BW h2 V h3 L BW+2 h4 H W-BW-2 L W-BW h3 V h2 L W h1 V 0
+point l0 0 0
+point l1 0 h1
+point r1 W h1
+point r0 W 0
+panel W/2 h1/2 Outer wall
+panel W/2 (h1+h2)/2 Wall top
+panel W/2 (h2+h3)/2 Inner wall
+panel W/2 (h3+h4)/2 Bottom strip
+===
+component poly_lid
+title Polygon lid
+folder Individual Components/Panels
+note Lid with any number of equal sides. More flaps can be attached to its free sides.
+anchors 70
+param N 6 min=3 max=12 group=Main "Number of sides"
+param FA 90 "Fold angle"
+param PS 9 "Step in which the lid closes"
+let r W/2/sin(180/N)
+let ya W/2/tan(180/N)
+crease fold=FA step=PS: M 0 0 H W
+for i 1 N-1
+let p 270-180/N-(i-1)*360/N
+let q p-360/N
+cut: M W/2+r*cos(p) ya+r*sin(p) L W/2+r*cos(q) ya+r*sin(q)
+point p W/2+r*cos(p) ya+r*sin(p)
+end
+point pe W 0
+panel W/2 ya Lid
+===
+component lid_flap
+title Lid flap
+folder Individual Components/Flaps
+note Small flap on a side of a lid, with slanted ends so that neighbours don't meet.
+anchors 60
+param FT 12 min=2 group=Lid "Lid flap height"
+param FQ 45 min=0 max=80 "Slant of the ends"
+param FA2 90 "Fold angle"
+param PT 8 "Step in which the flap folds"
+let s min(FT*tan(FQ),W*0.35)
+crease fold=FA2 step=PT inset=if(FA2>0,0.5,0): M 0 0 H W
+cut: M 0 0 L s FT r=3 H W-s r=3 L W 0
+panel W/2 FT/2 Lid flap
+===
+component dust_flap
+title Dust flap
+folder Individual Components/Flaps
+note Lies over the goods, under the lid.
+anchors 100
+param DT 25 min=3 group=Flaps "Dust flap height"
+let s min(DT*0.6,W*0.3)
+crease fold=90 step=6 inset=1: M 0 0 H W
+cut: M 0 0 L 0.8 1.5 L s DT r=5 H W-s r=5 L W-0.8 1.5 L W 0
+panel W/2 DT/2 Dust flap
+===
+component double_front
+title Double lid front
+folder Individual Components/Flaps
+note The front of the lid is folded over itself, so its edge is smooth and strong.
+anchors 120
+param TH 15 min=5 group=Flaps "Tuck height"
+crease fold=90 step=8 inset=0.5: M 0 0 H W
+crease fold=180 step=7: M 0.6 TH H W-0.6
+cut: M 0 0 L 0.6 TH L 2 TH+TH-1 H W-2 L W-0.6 TH L W 0
+panel W/2 TH/2 Tuck flap
+panel W/2 TH*1.5 Tuck lining
+===
+component lid_tongue
+title Lid tongue
+folder Individual Components/Flaps
+note Locks into a slit in the front wall.
+anchors 120
+param LT 12 min=5 group=Lid "Tongue length"
+param LW W*0.35 min=8 group=Lid "Tongue width"
+param FH2 max(6,min(H*0.5,20)) min=4 group=Lid "Front flap height"
+let c W/2
+let t LW/2
+let g FH2
+crease fold=90 step=8 inset=-1: M 0 0 H W
+crease fold=35 step=8: M c-t g H c+t
+cut: M 0 0 L 2 g r=4 H c-t
+cut: M W 0 L W-2 g r=4 H c+t
+cut: M c-t g L c-t-2 g+3 r=1 L c-t+1 g+LT r=4 H c+t-1 r=4 L c+t+2 g+3 r=1 L c+t g
+panel c g/2 Lid front
+panel c g+LT/2 Tongue
+===
+component front_slit
+title Slit for a tongue
+folder Individual Components/Cuts
+note Goes in the front wall, under its top edge.
+anchors 120
+param LW W*0.35 min=8 group=Lid "Tongue width"
+param FH2 max(6,min(H*0.5,20)) min=4 group=Lid "Front flap height"
+cut: M W/2-LW/2-1.5 0-FH2-1 H W/2+LW/2+1.5
+===
+component crash_petal
+title Glued bottom flap
+folder Compound Components/Tops and Bottoms/Crash locks
+note Bottom flap whose corner is glued to the next flap, so that the bottom opens by itself.
+anchors 60
+param PC 50 min=3 "Distance from the panel to the centre"
+param FA 90 "Fold angle"
+param NA 60 "Angle between the walls"
+let q PC*0.85
+let e q*tan(NA/2)
+crease fold=FA step=3 inset=2: M 0 0 H W
+back fold=0 step=3: M W 0 L W-min(e,W*0.45) q
+cut: M 0 0 L min(e,W*0.45) q r=3 H W-min(e,W*0.45)
+cut: M W-min(e,W*0.45) q H W-1 r=3 L W-0.5 2 L W 0
+glue: M W-min(e,W*0.45)*0.6 q-2 L W-2.5 q-2 L W-2.5 q*0.4 Z
+panel W*0.45 q*0.4 Bottom flap
+panel W-min(e,W*0.45)*0.35 q*0.8 Glue corner
+===
+component hang_panel
+title Hang tab
+folder Individual Components/Panels
+note The panel goes on above the box, with a euro hole for a shop hook.
+anchors 60
+param HT 32 min=18 group=Hanging "Hang tab height"
+param HY 12 min=8 group=Hanging "Hole distance from the top"
+open: M 0 0 H W
+cut: M 0 0 V HT r=8 H W r=8 V 0
+let c W/2
+let y HT-HY
+cut: M c-13 y+3 A c-13 y-3 3 H c+13 A c+13 y+3 3 H c+4 A c-4 y+3 5 H c-13
+===
+component leaf
+title Panel in a row
+folder Individual Components/Panels
+note A plain panel that hangs on the one before it. Folders, trays and pads are rows of these.
+anchors 100
+param LH 60 min=0.5 group=Walls "Panel depth"
+param LA 90 "Fold angle"
+param LS 2 "Step in which it folds"
+param LI 0 min=0 group=Walls "Narrower on each side"
+param LQ 0 min=0 group=Walls "Slant on each side"
+param LR 0 min=0 group=Walls "Panel corner radius"
+param LN 0 "Name: 0 wall, 1 lid, 2 tuck, 3 side flap, 4 dust flap, 5 inner wall, 6 cover, 7 glue flap, 8 pad"
+param LO 0 "Lies below (+) or above (-) its neighbours, in board thicknesses"
+crease fold=LA step=LS inset=LO: M LI 0 H W-LI
+if LI>0
+cut: M 0 0 H LI
+cut: M W-LI 0 H W
+end
+cut: M LI 0 L LI+LQ LH r=LR H W-LI-LQ r=LR L W-LI 0
+point l0 LI 0
+point l1 LI+LQ LH
+point r1 W-LI-LQ LH
+point r0 W-LI 0
+if LN=0
+panel W/2 LH/2 Wall
+panel W/2 LH*0.04 Wall
+end
+if LN=1
+panel W/2 LH/2 Lid
+panel W/2 LH*0.04 Lid
+end
+if LN=2
+panel W/2 LH/2 Tuck flap
+panel W/2 LH*0.04 Tuck flap
+end
+if LN=3
+panel W/2 LH/2 Side flap
+panel W/2 LH*0.04 Side flap
+end
+if LN=4
+panel W/2 LH/2 Dust flap
+panel W/2 LH*0.04 Dust flap
+end
+if LN=5
+panel W/2 LH/2 Inner wall
+panel W/2 LH*0.04 Inner wall
+end
+if LN=6
+panel W/2 LH/2 Cover
+panel W/2 LH*0.04 Cover
+end
+if LN=7
+panel W/2 LH/2 Glue flap
+panel W/2 LH*0.04 Glue flap
+end
+if LN=8
+panel W/2 LH/2 Pad
+panel W/2 LH*0.04 Pad
+end
+===
+component frame
+title Upright panel
+folder Bases
+note First panel of a frame, a sleeve or a display that stands on its edge.
+param PL 200 min=5 group=Body "Panel length"
+param PB 120 min=5 group=Body "Panel height"
+param PV 0 "Level when parts are stacked, -1 for side by side"
+param PF No "Shown from its back"
+param PA 0 "Leans back, in degrees"
+cut: M 0 0 H PL
+cut: M PL 0 V PB
+cut: M PL PB H 0
+cut: M 0 PB V 0
+point bl 0 0
+point br PL 0
+point tr PL PB
+point tl 0 PB
+if PF
+stand PL*0.04 PB*0.04 0 -1 180 PV
+else
+stand PL*0.04 PB*0.04 0 1 PA PV
+end
+panel PL*0.04 PB*0.04 Back
+===
+component post_wall
+title Wall with high corners
+folder Individual Components/Panels
+note The corners are higher than the middle, so that trays can be stacked and air gets in.
+anchors 400
+param H 150 min=20 group=Main "Height"
+param HL H*0.6 min=10 group=Walls "Height in the middle"
+param PO 70 min=10 group=Walls "Width of the corner posts"
+param ST 2 "Step in which the wall goes up"
+let h H
+crease fold=90 step=ST: M 0 0 H W
+cut: M 0 0 V h
+cut: M 0 h H PO r=8 L PO+12 HL r=15 H W-PO-12 r=15 L W-PO h r=8 H W
+cut: M W h V 0
+point l0 0 0
+point l1 0 h
+point r1 W h
+point r0 W 0
+panel W/2 HL/2 Wall
+===
+component lock_male
+title Flap with locking heads
+folder Individual Components/Flaps
+note Bottom flap of a wrap. Its heads go into the slots of the other flap, without glue.
+anchors 200
+param LH 40 min=10 group=Walls "Panel depth"
+param LA 90 "Fold angle"
+param KN 2 min=1 max=8 group=Lock "Locks side by side"
+param KW 20 min=8 group=Lock "Lock width"
+let e LH-8
+crease fold=LA step=6: M 0 0 H W
+let last 1
+cut: M 0 0 L 1 e
+for i 1 KN
+let c W*(i-0.5)/KN
+cut: M last e H c-KW/2 L c-KW/2-3 e+5 L c-KW/2+3 e+13 r=2 H c+KW/2-3 r=2 L c+KW/2+3 e+5 L c+KW/2 e
+let last c+KW/2
+end
+cut: M last e H W-1 L W 0
+point l0 0 0
+point r0 W 0
+point l1 1 e
+point r1 W-1 e
+panel W/2 e/2 Bottom flap
+===
+component lock_female
+title Flap with locking slots
+folder Individual Components/Flaps
+note Bottom flap of a wrap. The heads of the other flap go into its slots.
+anchors 200
+param LH 40 min=10 group=Walls "Panel depth"
+param LA 90 "Fold angle"
+param KN 2 min=1 max=8 group=Lock "Locks side by side"
+param KW 20 min=8 group=Lock "Lock width"
+crease fold=LA step=5 inset=1: M 0 0 H W
+cut: M 0 0 L 1 LH r=2 H W-1 r=2 L W 0
+for i 1 KN
+let c W*(i-0.5)/KN
+cut: M c-KW/2-2 LH-14 L c-KW/2 LH-11 H c+KW/2 L c+KW/2+2 LH-14
+end
+point l0 0 0
+point r0 W 0
+point l1 1 LH
+point r1 W-1 LH
+panel W/2 LH*0.3 Bottom flap
+===
+component neck_holes
+title Holes for necks
+folder Individual Components/Cuts
+note Rows of round holes for bottle necks, with small cuts that let them grip.
+anchors 180
+param DM 60 min=15 group=Goods "Diameter"
+param NC max(1,round(W/DM)) min=1 max=12 "Goods in a row"
+param NR 1 min=1 max=6 group=Goods "Rows"
+param ND DM*0.45 min=5 group=Goods "Hole diameter"
+for j 1 NR
+for i 1 NC
+let x W*(i-0.5)/NC
+let y 0-DM*(j-0.5)
+cut: O x y ND/2
+end
+end
+===
+component can_slots
+title Openings for cans
+folder Individual Components/Cuts
+note Openings on a fold for the rims of cans or jars, so that they can't slide out.
+anchors 180
+param DM 66 min=15 group=Goods "Diameter"
+param NC max(1,round(W/DM)) min=1 max=12 "Goods in a row"
+param CO 7 min=2 group=Goods "Opening depth"
+for i 1 NC
+let x W*(i-0.5)/NC
+let r DM*0.36
+open: M x-r 0 H x+r
+cut: M x-r 0 T x CO x+r 0
+cut: M x+r 0 T x 0-CO*0.8 x-r 0
+end
+===
+component shelf_slits
+title Slits for a shelf
+folder Individual Components/Cuts
+note A row of slits that the tabs of a shelf go into.
+anchors 300
+param SY 200 min=5 group=Shelves "Slit distance from the edge"
+param SN 2 min=1 max=6 group=Shelves "Slits in a row"
+param SX 60 min=5 group=Shelves "Slit length"
+for i 1 SN
+let c W*(i-0.5)/SN
+cut: R c-SX/2 0-SY SX d()+1 0
+end
+===
+component easel
+title Easel back
+folder Individual Components/Panels
+note A folding leg that holds up a card. The narrow strip is glued to the back of it.
+anchors 200
+param EH 400 min=60 group=Easel "Leg height"
+param EF W*0.7 min=30 group=Easel "Foot length"
+param EA 70 min=20 max=90 "Opening angle"
+crease fold=EA step=2: M 0 0 H W
+cut: M 0 0 L W*0.7 EF H W*0.88 L W 0
+panel W*0.6 EF*0.3 Leg
+===
+component thumb_cut
+title Thumb cut
+folder Individual Components/Cuts
+note Half circle cut out of an edge.
+anchors 80
+param TC 9 min=2 group=Cuts "Thumb cut radius"
+let r min(TC,W*0.45)
+open: M W/2-r 0 H W/2+r
+cut: M W/2-r 0 A W/2+r 0 r
+===
+component euro_hole
+title Euro hole
+folder Individual Components/Cuts
+note Standard hanging hole for a shop hook.
+anchors 80
+param EY 12 min=5 group=Cuts "Hole distance from the edge"
+let c W/2
+let y 0-EY
+cut: M c-13 y+3 A c-13 y-3 3 H c+13 A c+13 y+3 3 H c+4 A c-4 y+3 5 H c-13
+===
+component hand_hole
+title Hand hole
+folder Individual Components/Cuts
+note Oval grip. Attach it to the top edge of a panel.
+anchors 120
+param HW 80 min=20 group=Cuts "Hand hole width"
+param HH 28 min=10 group=Cuts "Hand hole height"
+param HE 45 min=5 group=Cuts "Hand hole distance from the edge"
+cut: R W/2-HW/2 0-HE-HH/2 HW HH HH/2-0.1
+===
+component window
+title Window
+folder Individual Components/Cuts
+note Rounded window in a panel.
+anchors 80
+param WW 50 min=5 group=Cuts "Window width"
+param WH 60 min=5 group=Cuts "Window height"
+param WY 30 min=0 group=Cuts "Window distance from the edge"
+param WR 5 min=0 group=Cuts "Window corner radius"
+cut: R W/2-WW/2 0-WY-WH WW WH WR
+===
+component tear_strip
+title Tear strip
+folder Individual Components/Cuts
+note Two perforated lines with a thumb tab.
+anchors 80
+param TW 12 min=5 group=Cuts "Tear strip width"
+param TY 25 min=0 group=Cuts "Tear strip distance from the edge"
+perf: M 0 0-TY H W
+perf: M 0 0-TY-TW H W
+panel W/2 0-TY-TW/2 Tear strip
+panel W/2 0-TY/2 Part that comes off
+===
+component divider
+title Divider comb
+folder Individual Components/Inserts
+note One strip of a partition, slotted half way.
+param DL 300 min=20 group=Main "Strip length"
+param DH2 100 min=10 group=Main "Strip height"
+param DN 3 min=1 max=40 group=Main "Number of slots"
+param DS d()+0.5 min=0.2 group=Main "Slot width"
+param DU No "Slots from the bottom"
+let p DL/(DN+1)
+let last 0
+for i 1 DN
+let c p*i
+if DU
+cut: M last 0 H c-DS/2 V DH2/2 H c+DS/2 V 0
+else
+cut: M last DH2 H c-DS/2 V DH2/2 H c+DS/2 V DH2
+end
+let last c+DS/2
+end
+if DU
+cut: M last 0 H DL V DH2 H 0 V 0
+else
+cut: M last DH2 H DL V 0 H 0 V DH2
+end
+point l0 0 0
+point l1 0 DH2
+point r1 DL DH2
+point r0 DL 0
+stand p/2 DH2/2 0 1 0 -1
+panel p/2 DH2/2 Strip
+===
+component half_wall
+title Fifth panel lock
+folder Individual Components/Panels
+note Extra panel folded inwards behind a front.
+anchors 120
+param QH 30 min=5 group=Walls "Fifth panel height"
+crease fold=180 step=2 inset=0: M 0 0 H W
+cut: M 0 0 L 2 QH r=4 H W-2 r=4 L W 0
+panel W/2 QH/2 Fifth panel
+===
+component beyond
+title Place for another part
+folder Individual Components/Helpers
+note An invisible line at a distance. Attach a second piece, such as a lid, to it.
+anchors 100
+param OFF 100 group=Main "Distance to the next part"
+point s 0 OFF
+point e W OFF
+===
+component cut_base
+title Panel with cut corners
+folder Bases
+note Bottom of a tray whose corners are cut off. Attach walls to its eight sides.
+param L 300 min=20 group=Main "Length"
+param B 200 min=20 group=Main "Width"
+param CC 40 min=2 group=Main "Corner cut"
+param PL L hidden group=Body "Panel length with allowances"
+param PB B hidden group=Body "Panel width with allowances"
+param PV -1 "Level when parts are stacked, -1 for side by side"
+param PT No "Hangs upside down, as a lid"
+cut: M CC PB H PL-CC
+cut: M PL-CC PB L PL PB-CC
+cut: M PL PB-CC V CC
+cut: M PL CC L PL-CC 0
+cut: M PL-CC 0 H CC
+cut: M CC 0 L 0 CC
+cut: M 0 CC V PB-CC
+cut: M 0 PB-CC L CC PB
+point p1 CC PB
+point p2 PL-CC PB
+point p3 PL PB-CC
+point p4 PL CC
+point p5 PL-CC 0
+point p6 CC 0
+point p7 0 CC
+point p8 0 PB-CC
+dim 0 PB*0.3 PL PB*0.3 0 L=L
+dim PL*0.3 0 PL*0.3 PB 0 B=B
+if PT
+stand PL*0.3 PB*0.3 0 1 90 PV
+panel PL*0.3 PB*0.3 Lid
+else
+stand PL*0.3 PB*0.3 0 -1 -90 PV
+panel PL*0.3 PB*0.3 Base
+end
+===
+component octo_strip
+title Eight sides in a row
+folder Bases
+note Sleeve around a panel with cut corners. The slanted sides stand between the straight ones.
+param L 300 min=20 group=Main "Length"
+param B 200 min=20 group=Main "Width"
+param CC 40 min=2 group=Main "Corner cut"
+param H 200 min=10 group=Main "Height"
+param PV -1 "Level when parts are stacked, -1 for side by side"
+let k CC*sqrt(2)
+let x 0
+for i 1 8
+let w if(i=1||i=5,L-2*CC,if(i=3||i=7,B-2*CC,k))
+cut: M x 0 h w
+cut: M x H h w
+panel x+w/2 H/2 Side
+if i=1
+stand w/2 H/2 0 1 0 PV
+end
+if i>1
+crease fold=45 step=1: M x 0 V H
+end
+let x x+w
+end
+cut: M 0 0 V H
+cut: M x 0 V H
+point s0 0 0
+point s1 0 H
+point e0 x 0
+point e1 x H
+===
+component cup_cuts
+title Openings for cups
+folder Individual Components/Cuts
+note Openings in a wall, from fold to fold. The curved lips above and below hold cups or bottles.
+anchors 300
+param CH 60 min=10 group=Goods "Wall height"
+param NC max(1,round(W/(CH*1.1))) min=1 max=20 group=Goods "Goods in a row"
+param CG 10 min=4 group=Goods "Strip between two openings"
+param CL 7 min=1 group=Goods "Depth of the lip"
+for i 1 NC
+let a W*(i-1)/NC+CG/2
+let b W*i/NC-CG/2
+let c (a+b)/2
+open: M a 0 H b
+open: M a CH H b
+cut: M a 0 V CH
+cut: M b 0 V CH
+cut: M a 0 T c CL b 0
+cut: M a CH T c CH-CL b CH
+panel b+CG/2-0.5 CH/2 Post
+end
+panel CG/4 CH/2 Post
+===
+component stack_lug
+title Stacking tab
+folder Individual Components/Cuts
+note Stands up above the fold at the top of a double wall and goes into the notch of the tray above it.
+anchors 200
+param SG 10 min=3 group=Stacking "Tab height"
+param SGW 40 min=8 group=Stacking "Tab width"
+param SR 2*d()+0.5 min=0 "Width of the top of the wall"
+let c W/2
+let t SGW/2
+let g max(SG,SR+3)
+open: M c-t 0 H c+t
+open: M c-t SR H c+t
+cut: M c-t 0 V SR L c-t+3 g r=2 H c+t-3 r=2 L c+t SR V 0
+panel W*0.1 SR/2 Wall top
+panel W*0.9 SR/2 Wall top
+===
+component stack_notch
+title Stacking notch
+folder Individual Components/Cuts
+note Takes the stacking tab of the tray below it.
+anchors 200
+param SG 10 min=3 group=Stacking "Tab height"
+param SGW 40 min=8 group=Stacking "Tab width"
+let c W/2
+let t SGW/2+2
+open: M c-t 0 H c+t
+cut: M c-t 0 L c-t+3 SG+2 r=2 H c+t-3 r=2 L c+t 0
+cut: M c-t 0 V 0-d()-1 H c+t V 0
+===
+component hook_cut
+title Hook cut
+folder Individual Components/Cuts
+note A cut in the shape of a J. Two flaps with it hook into each other.
+anchors 100
+param HD 25 min=8 group=Lock "Hook distance from the edge"
+let c W/2
+let u min(HD*0.4,W*0.2)
+cut: M c-u 0-HD*0.45 L c-u 0-HD A c+u 0-HD 0-u V 0-HD*0.7
+===
+component wall_slots
+title Upright slits
+folder Individual Components/Cuts
+note Two slits in a wall for the hooks of the walls beside it.
+anchors 200
+param SD 60 min=8 group=Lock "Slit length"
+param SY2 8 min=2 group=Lock "Slit distance from the edge"
+cut: M W*0.36 0-SY2 v 0-SD
+cut: M W*0.64 0-SY2 v 0-SD
+===
+component tear_front
+title Tear line for a display front
+folder Individual Components/Cuts
+note Perforated line around a box. The part above it comes off, and the box becomes a display.
+anchors 300 200 300 200
+param TF H*0.35 min=10 group=Display "Height that stays at the front"
+param TB H*0.98 min=10 group=Display "Height that stays at the back"
+let x1 W1
+let x2 x1+W2
+let x3 x2+W3
+perf: M 0 0-H-2*d()+TB L x1 0-H-2*d()+TF
+perf: M x1 0-H-2*d()+TF H x2
+perf: M x2 0-H-2*d()+TF L x3 0-H-2*d()+TB
+panel x1/2 0-4 First side, comes off
+panel (x1+x2)/2 0-H+4 Front of the display
+panel (x2+x3)/2 0-4 Second side, comes off

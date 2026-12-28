@@ -1,0 +1,17 @@
+[package]
+name = "tayya-produce"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+rayon.workspace = true
+geo.workspace = true
+image.workspace = true
+tayya-geom.workspace = true
+tayya-model.workspace = true
+
+[dev-dependencies]
+tayya-library.workspace = true

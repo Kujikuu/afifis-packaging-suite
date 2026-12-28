@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.7.0"
+edition = "2021"
+license = "GPL-3.0-only"
+repository = "https://github.com/Kujikuu/afifis-packaging-suite"
+
+[workspace.dependencies]
+tayya-text = { path = "crates/tayya-text" }
+tayya-geom = { path = "crates/tayya-geom" }
+tayya-model = { path = "crates/tayya-model" }
+tayya-library = { path = "crates/tayya-library" }
+tayya-fold = { path = "crates/tayya-fold" }
+tayya-produce = { path = "crates/tayya-produce" }
+tayya-io = { path = "crates/tayya-io" }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+rayon = "1"
+geo = "0.34"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif"] }
+base64 = "0.22"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# The tests put every box of the library on sheets, which takes very long without this.
+[profile.dev.package.tayya-geom]
+opt-level = 3
+[profile.dev.package.tayya-produce]
+opt-level = 3
+[profile.dev.package.tayya-model]
+opt-level = 3
+[profile.dev.package.tayya-fold]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+strip = true
+lto = "thin"

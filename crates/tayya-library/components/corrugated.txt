@@ -1,0 +1,101 @@
+component tear_ring
+title Tear line between tray and hood
+folder Individual Components/Cuts
+note A perforated line all around a shipping box. The upper part comes off as a hood, the lower one stays as a tray.
+anchors 300 200 300 200
+param TRY H*0.35 min=10 group=Display "Height of the tray"
+let y TRY-H
+let x 0
+for i 1 4
+let w switch(i,1,W1,2,W2,3,W3,W4)
+perf: M x y H x+w
+panel x+w/2 0-4 Hood side
+let x x+w
+end
+===
+component tear_u
+title Tear line around a shelf opening
+folder Individual Components/Cuts
+note The front and parts of both sides come out in one piece, so that the goods are seen and taken from the front.
+anchors 200 300 200
+param TUD W1*0.5 min=5 group=Display "Depth of the opening in the sides"
+param TUL H*0.25 min=5 group=Display "Height that stays below"
+param TUT H*0.12 min=5 group=Display "Height that stays above"
+let a W1
+let b W1+W2
+let y 0-TUT
+let z TUL-H
+let r min(TUD*0.6,(y-z)*0.3)
+perf: M a-TUD y H a
+perf: M a y H b
+perf: M b y H b+TUD
+perf: M b+TUD y V z+r T b+TUD-r*0.3 z+r*0.3 b+TUD-r z
+perf: M b+TUD-r z H b
+perf: M b z H a
+perf: M a z H a-TUD+r
+perf: M a-TUD+r z T a-TUD+r*0.3 z+r*0.3 a-TUD z+r
+perf: M a-TUD z+r V y
+panel (a+b)/2 (y+z)/2 Shelf opening
+panel a-TUD*0.5 (y+z)/2 Side of the opening
+panel b+TUD*0.5 (y+z)/2 Side of the opening
+panel (a+b)/2 y/2 Strip above the opening
+===
+component open_door
+title Door in a panel
+folder Individual Components/Cuts
+note Cut on three sides. It opens to the front, for clothes or for unpacking.
+anchors 300
+param DOH H*0.55 min=10 group=Cuts "Door height"
+param DOT H*0.12 min=5 group=Cuts "Door distance from the edge"
+param DOI 40 min=5 group=Cuts "Door distance from the sides"
+param DOA 110 "Opening angle"
+let y 0-DOT
+let z y-DOH
+crease fold=0-DOA step=9: M DOI z H W-DOI
+cut: M DOI z V y H W-DOI V z
+panel W/2 (y+z)/2 Door
+===
+component wall_curve
+title Side that slopes down to the front
+folder Individual Components/Panels
+note Low at one end and high at the other, with a round shoulder between them.
+anchors 200
+param H 150 min=10 group=Main "Height"
+param HF H*0.4 min=5 group=Main "Height at the front"
+param SF No "The high end is on the left"
+param ST 2 "Step in which the wall goes up"
+param WTB 0 min=0 group=Walls "Tab on the front end"
+crease fold=90 step=ST: M 0 0 H W
+if SF
+cut: M 0 0 V H H W*0.5 C W*0.65 H W*0.65 HF W*0.8 HF
+cut: M W*0.8 HF H W V 0
+point l0 0 0
+point l1 0 H
+point r1 W HF
+point r0 W 0
+else
+cut: M 0 0 V HF H W*0.2
+cut: M W*0.2 HF C W*0.35 HF W*0.35 H W*0.5 H
+cut: M W*0.5 H H W V 0
+point l0 0 0
+point l1 0 HF
+point r1 W H
+point r0 W 0
+end
+panel W/2 HF*0.5 Side wall
+===
+component deck_holes
+title Round openings in rows
+folder Individual Components/Cuts
+note Holes for bottles, jars or flasks. Attach it to the edge of a panel.
+anchors 300
+param DM 85 min=10 group=Main "Diameter"
+param NC max(1,round(W/DM)) min=1 max=12 "Goods in a row"
+param NR 1 min=1 max=8 "Rows"
+param DHR DM*0.9 min=3 group=Cuts "Hole diameter"
+param DPY W/NC group=Cuts "Distance between the rows"
+for j 1 NR
+for i 1 NC
+cut: O W*(i-0.5)/NC 0-DPY*(j-0.5) DHR/2
+end
+end

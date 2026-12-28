@@ -1,0 +1,14 @@
+# Who the app is in the Microsoft Store. Copy the first three values, letter for letter, from
+# Partner Center > the app > Product identity. It shows them once the name is reserved.
+
+# "Package/Identity/Name", for example "12345Somebody.AfifisPackagingSuite"
+name = "FILL-IN"
+
+# "Package/Identity/Publisher", for example "CN=1A2B3C4D-0000-0000-0000-000000000000"
+publisher = "FILL-IN"
+
+# "Package/Properties/PublisherDisplayName", the name that people see in the Store
+publisher_name = "FILL-IN"
+
+# The name of the app, exactly as it was reserved
+app_name = "Afifi's Packaging Suite"

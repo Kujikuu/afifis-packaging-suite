@@ -1,0 +1,4644 @@
+# The interface in Arabic: the English text, and below it the Egyptian Arabic one.
+# {} stands for a part that changes. Use {1}, {2} to give them another order.
+
+New project...
+مشروع جديد...
+Design library...
+مكتبة التصميمات...
+Open...
+فتح...
+Save
+حفظ
+Save as...
+حفظ باسم...
+Save to my designs
+حفظ في تصميماتي
+Import...
+استيراد...
+Export...
+تصدير...
+Print...
+طباعة...
+Project properties...
+بيانات المشروع...
+Material...
+الخامة...
+Close project
+قفل المشروع
+Exit
+خروج
+Undo
+تراجع
+Redo
+إعادة
+Cut
+قص
+Copy
+نسخ
+Paste
+لصق
+Delete
+مسح
+Select all
+تحديد الكل
+Clear selection
+إلغاء التحديد
+Invert selection
+عكس التحديد
+Select connected
+تحديد المتصل
+Object properties...
+بيانات العنصر...
+Zoom in
+تكبير
+Zoom out
+تصغير
+Zoom to fit
+عرض الرسمة كلها
+Zoom window
+تكبير منطقة
+Zoom to selection
+تكبير المحدد
+Previous zoom
+العرض اللي فات
+Refresh
+تحديث
+Pan
+تحريك العرض
+Grid
+الشبكة
+Snap to grid
+الالتقاط على الشبكة
+Snap to objects
+الالتقاط على العناصر
+Axes
+المحاور
+Control points
+نقط التحكم
+Component dimensions
+أبعاد الأجزاء
+Rear side
+الضهر
+Tables
+الجداول
+Dark colours
+ألوان غامقة
+Select touched objects
+تحديد أي حاجة ملموسة
+Select inside only
+تحديد اللي جوه بس
+Select outside
+تحديد اللي بره
+Lasso
+تحديد حر
+Select
+تحديد
+Point
+نقطة
+Line
+خط
+Connected lines
+خطوط متصلة
+Tangent line
+خط مماس
+Line tangent to two arcs
+خط مماس لقوسين
+Axis
+محور
+Arc by edges
+قوس بتلات نقط
+Arc by begin, end and height
+قوس ببداية ونهاية وارتفاع
+Arc by center
+قوس بالمركز
+Tangent arc
+قوس مماس
+Fillet
+تدوير الركن
+Chamfer
+شطف الركن
+Circle by center
+دايرة بالمركز
+Circle by two points
+دايرة بنقطتين
+Circle by three points
+دايرة بتلات نقط
+Ellipse
+بيضاوي
+Elliptic arc
+قوس بيضاوي
+Parallel line
+خط موازي
+Rectangle
+مستطيل
+Rectangle by center
+مستطيل من المركز
+Polygon
+مضلع
+Spline
+منحنى حر
+Contour around selection
+حد حوالين المحدد
+Text
+نص
+Hatch
+تهشير
+Image...
+صورة...
+Hole
+خرم
+Hanging hole
+خرم تعليق
+Grain direction
+اتجاه الألياف
+Barcode
+باركود
+QR code
+QR كود
+Measure
+قياس
+Translate
+نقل
+Rotate
+لف
+Mirror
+عكس مراية
+Scale
+تغيير الحجم
+Rectangular array
+تكرار صفوف وعواميد
+Polar array
+تكرار دائري
+Extend
+مد
+Trim
+قص الزيادة
+Break
+كسر
+Join corner
+قفل الركن
+Join lines
+ضم الخطوط
+Change style
+تغيير النوع
+Align left
+محاذاة شمال
+Align centers
+محاذاة النص بالعرض
+Align right
+محاذاة يمين
+Align top
+محاذاة فوق
+Align middles
+محاذاة النص بالطول
+Align bottom
+محاذاة تحت
+Break component into lines
+فك الجزء لخطوط
+Linear dimension
+بُعد أفقي أو رأسي
+Aligned dimension
+بُعد مايل
+Radius
+نصف القطر
+Diameter
+القطر
+Angle
+الزاوية
+Overall dimensions
+المقاس الكلي
+Coincident
+نقطة واحدة
+Horizontal
+أفقي
+Vertical
+رأسي
+Parallel
+متوازي
+Perpendicular
+متعامد
+Equal
+متساوي
+Tangent
+مماس
+Concentric
+نفس المركز
+Fix in place
+تثبيت المكان
+Length or radius
+طول أو نصف قطر
+Distance
+المسافة
+Angle between lines
+الزاوية بين خطين
+New 3D drawing
+رسمة 3D جديدة
+Add 3D product...
+إضافة منتج 3D...
+Fold
+طي
+Set base panel
+تحديد وش الأساس
+Generate folding steps
+عمل خطوات الطي
+Measure in 3D
+قياس في الـ 3D
+Isometric
+منظور مايل
+Front
+قدام
+Back
+ورا
+Top
+فوق
+Bottom
+تحت
+Left
+شمال
+Right
+يمين
+Solid
+مصمت
+Solid wired
+مصمت بخطوط
+Transparent
+شفاف
+Wireframe
+خطوط بس
+Show images
+إظهار الصور
+Perspective
+منظور
+To the start
+للأول
+Step back
+خطوة لورا
+Play backwards
+تشغيل بالعكس
+Play
+تشغيل
+Pause
+وقفة
+Step forward
+خطوة لقدام
+To the end
+للآخر
+Export animation...
+تصدير الحركة...
+New layout...
+توزيع جديد...
+Automatic layout...
+توزيع تلقائي...
+Nesting...
+توزيع حر...
+Plan a run...
+تخطيط الكمية...
+Turn 180 degrees
+لف 180 درجة
+New dieboard
+فورمة جديدة
+Add or remove bridges
+إضافة أو شيل كباري
+Add or remove nicks
+إضافة أو شيل نيكات
+New stripping dies
+فورمة تنضيف جديدة
+New varnish plate
+لوح ورنيش جديد
+New counterplate
+كاونتر جديد
+New tool path
+مسار قص جديد
+Generate NC file...
+عمل ملف الماكينة...
+New print drawing
+لوحة طباعة جديدة
+Export PDF...
+تصدير PDF...
+Check design
+مراجعة التصميم
+Component editor...
+محرر الأجزاء...
+Cost estimator
+حساب التكلفة
+Preferences...
+الإعدادات...
+Keyboard shortcuts
+اختصارات الكيبورد
+About
+عن البرنامج
+Starts a box from a resizable design, a file or an empty drawing.
+بيبدأ علبة من تصميم جاهز بيتغير مقاسه، أو من ملف، أو من رسمة فاضية.
+Shows every ready design with its flat drawing and sizes.
+كل التصميمات الجاهزة برسمتها ومقاساتها.
+Opens a project or an imported format.
+بيفتح مشروع أو ملف من برنامج تاني.
+Saves the whole project in one file.
+بيحفظ المشروع كله في ملف واحد.
+Keeps this box as a resizable design of your own.
+بيحفظ العلبة دي كتصميم بتاعك بيتغير مقاسه.
+Prints the open drawing.
+بيطبع الرسمة المفتوحة.
+Writes the open drawing for another program or a machine.
+بيطلع الرسمة المفتوحة لبرنامج تاني أو لماكينة.
+Works everything out again.
+بيحسب كل حاجة من الأول.
+Shows the whole drawing.
+بيعرض الرسمة كلها.
+Shows only what is selected.
+بيعرض المحدد بس.
+Goes back to the view before.
+بيرجع للعرض اللي قبله.
+Shows or hides the tables on the right.
+بيظهر الجداول اللي على اليمين أو يخبيها.
+Clicks catch ends, middles, centers and crossings.
+الدوسة بتلقط النهايات والنص والمراكز والتقاطعات.
+Takes back the last change.
+بيرجع في آخر تغيير.
+Does the last change again.
+بيعمل آخر تغيير تاني.
+Areas select everything they touch.
+المنطقة بتحدد أي حاجة بتلمسها.
+Areas select only what is fully inside.
+المنطقة بتحدد اللي جواها بالكامل بس.
+Areas select what is outside.
+المنطقة بتحدد اللي براها.
+Draw a free outline around the objects.
+ارسم حد حر حوالين العناصر.
+Draws a line around the selected objects at a distance.
+بيرسم خط حوالين المحدد على مسافة.
+Puts a picture on the box. It shows in 3D too.
+بيحط صورة على العلبة، وبتبان في الـ 3D كمان.
+Writes a text. Arabic works too.
+بيكتب نص، والعربي شغال كمان.
+Adds an EAN barcode.
+بيضيف باركود EAN.
+Adds a QR code.
+بيضيف QR كود.
+Cuts a round hole.
+بيقص خرم مدور.
+Cuts the standard hole for a shop hook.
+بيقص الخرم القياسي لخطاف العرض.
+Marks the direction of the grain or flute.
+بيعلّم اتجاه الألياف أو الموجة.
+Measures between two points.
+بيقيس بين نقطتين.
+Makes one line of selected lines that continue each other.
+بيخلي الخطوط المحددة اللي بتكمل بعض خط واحد.
+Lines the selected objects up with the last one picked.
+بيساوي المحدد مع آخر عنصر اخترته.
+Turns components into plain lines. They stop following the parameters.
+بيحول الأجزاء لخطوط عادية، ومش هتمشي مع المقاسات بعد كده.
+Adds the overall width and height.
+بيضيف العرض والارتفاع الكلي.
+Shows or hides the dimensions of components.
+بيظهر أبعاد الأجزاء أو يخبيها.
+Two ends stay on the same point.
+نهايتين يفضلوا على نفس النقطة.
+The selected lines stay horizontal.
+الخطوط المحددة تفضل أفقية.
+The selected lines stay vertical.
+الخطوط المحددة تفضل رأسية.
+Two lines keep the same direction.
+خطين يفضلوا في نفس الاتجاه.
+Two lines stay at 90 degrees.
+خطين يفضلوا على زاوية 90.
+Two objects keep the same length or radius.
+عنصرين يفضلوا بنفس الطول أو نصف القطر.
+A line and an arc keep touching smoothly.
+خط وقوس يفضلوا متلامسين بنعومة.
+Two arcs keep the same center.
+قوسين يفضلوا بنفس المركز.
+The object can't move.
+العنصر ما يتحركش.
+Ties a length or radius to a value or parameter.
+بيربط طول أو نصف قطر بقيمة أو مقاس.
+Ties a distance to a value or parameter.
+بيربط مسافة بقيمة أو مقاس.
+Ties the angle between two lines to a value or parameter.
+بيربط الزاوية بين خطين بقيمة أو مقاس.
+Puts a 3D model of the product in the box. Opens STEP, IGES, STL, OBJ, GLB, PLY and 3MF.
+بيحط موديل 3D للمنتج جوه العلبة. بيفتح STEP و IGES و STL و OBJ و GLB و PLY و 3MF.
+Folds the flat drawing in 3D.
+بيطوي الرسمة في الـ 3D.
+Saves the folding as a moving picture.
+بيحفظ الطي كفيديو.
+Makes the folding order from the creases again.
+بيعمل ترتيب الطي من الريجا من الأول.
+Turns the model to this side.
+بيلف الموديل للناحية دي.
+Far things look smaller. Off keeps edges parallel.
+البعيد بيبان أصغر. لو قفلته الحروف تفضل متوازية.
+Shows the artwork on the box.
+بيظهر التصميم المطبوع على العلبة.
+Shows faces only.
+الأوش بس.
+Shows faces with their edges.
+الأوش وحروفها.
+Lets you see inside the box.
+بيخليك تشوف جوه العلبة.
+Shows edges only.
+الحروف بس.
+Back to the flat box.
+بيرجع للعلبة المفرودة.
+One folding step back.
+خطوة طي لورا.
+Unfolds the box.
+بيفرد العلبة.
+Folds the box step by step.
+بيطوي العلبة خطوة خطوة.
+Stops where it is.
+بيقف في مكانه.
+One folding step forward.
+خطوة طي لقدام.
+To the finished box.
+للعلبة وهي مقفولة.
+Repeats the box on a sheet in rows.
+بيكرر العلبة على الفرخ في صفوف.
+Tries every sheet and pattern and puts the least waste first.
+بيجرب كل الأفرخ والترتيبات، والأقل هالك الأول.
+Fits different boxes freely on one sheet.
+بيوزع علب مختلفة بحرية على فرخ واحد.
+Puts several boxes on shared sheets and compares what every way costs.
+بيحط كذا علبة على أفرخ مشتركة ويقارن تكلفة كل طريقة.
+Turns the selected blanks upside down.
+بيقلب العلب المحددة.
+Removes what is selected.
+بيشيل المحدد.
+Shows what the job costs.
+بيوريك الشغلانة هتتكلف كام.
+Makes the dieboard with rules, bridges and rubber.
+بيعمل الفورمة بالسكاكين والكباري والكاوتش.
+Makes the upper and lower stripping boards.
+بيعمل لوح التنضيف الفوقاني والتحتاني.
+Shows where varnish goes, and keeps glued places free.
+بيوريك مكان الورنيش، وبيسيب أماكن اللزق فاضية.
+Makes the counterplate with its crease channels.
+بيعمل الكاونتر بمجاري الريجا.
+Plans the way of the knife or laser.
+بيخطط مشوار السكينة أو الليزر.
+Writes the tool path as HPGL or G-code.
+بيكتب مسار القص بصيغة HPGL أو G-code.
+Puts the drawing on paper with a title block and sizes.
+بيحط الرسمة على ورق ببيانات ومقاسات.
+Saves the open drawing as a PDF.
+بيحفظ الرسمة المفتوحة PDF.
+Length
+الطول
+Height
+الارتفاع
+Sweep
+الفتحة
+Radius X
+نصف القطر X
+Radius Y
+نصف القطر Y
+Width
+العرض
+Sides
+الأضلاع
+Distance 1
+المسافة 1
+Distance 2
+المسافة 2
+Whole contour
+الحد كله
+Number
+الرقم
+Content
+المحتوى
+Size
+المقاس
+Spacing
+المسافات
+Back side
+ناحية الضهر
+Copies
+النسخ
+Rotation
+اللف
+Factor
+النسبة
+Columns
+العواميد
+Rows
+الصفوف
+Total angle
+الزاوية الكلية
+Turn copies
+لف النسخ
+By length
+بالطول
+Label
+المكتوب
+Click an object to select it. Hold Ctrl to select several. Drag to select an area.
+دوس على عنصر عشان تحدده. Ctrl لأكتر من واحد، واسحب عشان تحدد منطقة.
+Drag to move the view.
+اسحب عشان تحرك العرض.
+Drag around the area to see.
+اسحب حوالين المنطقة اللي عاوز تشوفها.
+Click the place, or type X and Y and press Enter.
+دوس على المكان، أو اكتب X و Y ودوس Enter.
+Click the first point.
+دوس على أول نقطة.
+Click the next point. Esc ends the lines. Hold Shift to keep to 15 degrees.
+دوس على النقطة اللي بعدها. Esc بينهي الخطوط، و Shift بيمشي على 15 درجة.
+Click the second point, or type a length. Hold Shift to keep to 15 degrees.
+دوس على تاني نقطة أو اكتب الطول. Shift بيمشي على 15 درجة.
+Click the point where the line starts.
+دوس على بداية الخط.
+Click the arc or circle to touch.
+دوس على القوس أو الدايرة اللي هيلمسها.
+Click two arcs or circles.
+دوس على قوسين أو دايرتين.
+Click where the arc begins.
+دوس على بداية القوس.
+Click where the arc ends.
+دوس على نهاية القوس.
+Click a point on the arc.
+دوس على نقطة على القوس.
+Move to set the height, then click.
+حرك الماوس عشان تحدد الارتفاع وبعدين دوس.
+Click the center.
+دوس على المركز.
+Click the end of a line or arc to continue from.
+دوس على نهاية خط أو قوس عشان تكمل منها.
+Click a point on the circle, or type the radius.
+دوس على نقطة على الدايرة، أو اكتب نصف القطر.
+Click points on the circle.
+دوس على نقط على الدايرة.
+Click the end of the first axis.
+دوس على نهاية المحور الأول.
+Click the end of the second axis.
+دوس على نهاية المحور التاني.
+Click where the arc begins and ends.
+دوس على بداية القوس ونهايته.
+Click a corner.
+دوس على ركن.
+Click the first corner.
+دوس على أول ركن.
+Click the opposite corner, or type the size.
+دوس على الركن المقابل، أو اكتب المقاس.
+Click the points of the curve. Enter finishes it.
+دوس على نقط المنحنى، و Enter بينهيه.
+Click inside a closed area.
+دوس جوه مساحة مقفولة.
+Click the two objects that meet at the corner.
+دوس على العنصرين اللي بيتقابلوا في الركن.
+Click the object to repeat.
+دوس على العنصر اللي هيتكرر.
+Move to the side, or type the distance, then click.
+روح للناحية أو اكتب المسافة، وبعدين دوس.
+Click a base point.
+دوس على نقطة أساس.
+Click the new place, or type the distances.
+دوس على المكان الجديد، أو اكتب المسافات.
+Click the center of rotation.
+دوس على مركز اللف.
+Click a reference direction, or type the angle.
+دوس على اتجاه البداية، أو اكتب الزاوية.
+Click the new direction.
+دوس على الاتجاه الجديد.
+Click two points of the mirror line.
+دوس على نقطتين لخط المراية.
+Click the point that stays in place.
+دوس على النقطة اللي تفضل مكانها.
+Click a reference distance, or type the factor.
+دوس على مسافة البداية، أو اكتب النسبة.
+Click the new distance.
+دوس على المسافة الجديدة.
+Set the numbers and distances, then press Enter.
+حدد الأعداد والمسافات وبعدين دوس Enter.
+Click the center of the array.
+دوس على مركز التكرار.
+Click near the end to extend. It goes to the next object, or by the typed length.
+دوس جنب النهاية عشان تمدها لحد أقرب عنصر، أو بالطول اللي تكتبه.
+Click the part to remove.
+دوس على الحتة اللي عاوز تشيلها.
+Click the place to break the object.
+دوس على مكان الكسر.
+Click objects to give them the current style.
+دوس على العناصر عشان تاخد النوع الحالي.
+Click the two points to measure.
+دوس على النقطتين اللي هتقيس بينهم.
+Click an arc or circle.
+دوس على قوس أو دايرة.
+Click two lines.
+دوس على خطين.
+Click the place of the dimension.
+دوس على مكان البُعد.
+Click the control points one by one. Tab mirrors the component. Esc leaves.
+دوس على نقط التحكم واحدة واحدة. Tab بيعكس الجزء، و Esc بيخرج.
+Click a panel, then set its angle in the bar above.
+دوس على وش، وبعدين حدد زاويته من الشريط اللي فوق.
+Click the panel that stays still.
+دوس على الوش اللي هيفضل ثابت.
+Click two corners of the model.
+دوس على ركنين في الموديل.
+Click a rule to add a bridge. Click a bridge to remove it.
+دوس على سكينة عشان تضيف كوبري، ودوس على الكوبري عشان تشيله.
+Click a cutting rule to add a nick. Click a nick to remove it.
+دوس على سكينة قص عشان تضيف نيك، ودوس على النيك عشان تشيله.
+{} is attached to another part. Change its parameters, or break the component into lines first.
+{} راكب على جزء تاني. غيّر مقاساته، أو فك الجزء لخطوط الأول.
+Click on an object.
+دوس على عنصر.
+Select objects first.
+حدد عناصر الأول.
+Length {}, dX {}, dY {}, angle {}°
+الطول {}، dX {}، dY {}، الزاوية {}°
+These points don't make a shape.
+النقط دي ما بتعملش شكل.
+This works on lines, arcs and splines.
+ده شغال على الخطوط والأقواس والمنحنيات.
+Click two different objects.
+دوس على عنصرين مختلفين.
+These objects can't be joined this way. Try a smaller size.
+العناصر دي ما تتضمش كده. جرب مقاس أصغر.
+Click between the ends of the object.
+دوس بين نهايات العنصر.
+There is nothing to extend to. Type a length instead.
+مفيش حاجة يتمد لحدها. اكتب طول بدالها.
+Click an arc or circle, from outside of it.
+دوس على قوس أو دايرة، من براها.
+Click a line, arc or spline.
+دوس على خط أو قوس أو منحنى.
+There is no parallel at this distance.
+مفيش خط موازي على المسافة دي.
+Dimension
+بُعد
+Click a straight line.
+دوس على خط مستقيم.
+These lines are parallel.
+الخطين دول متوازيين.
+The control points are in the same place.
+نقط التحكم في نفس المكان.
+Add {}
+إضافة {}
+Select a line of a component first.
+حدد خط من جزء الأول.
+{} other parts are attached to this one. Delete them first.
+فيه {} أجزاء راكبة على ده. امسحهم الأول.
+Delete component
+مسح الجزء
+Select at least two lines or arcs that touch.
+حدد خطين أو قوسين على الأقل بيلمسوا بعض.
+These objects don't continue each other.
+العناصر دي ما بتكملش بعض.
+Select the objects to draw around first.
+حدد العناصر اللي هترسم حواليها الأول.
+The selection doesn't close an area.
+المحدد مش قافل مساحة.
+Contour
+حد
+Select two or more objects to align.
+حدد عنصرين أو أكتر عشان تساويهم.
+Lines of a component follow their parameters. Break the component into lines first.
+خطوط الجزء بتمشي مع مقاساته. فك الجزء لخطوط الأول.
+Align
+محاذاة
+There is nothing to measure.
+مفيش حاجة تتقاس.
+Select one or two objects first.
+حدد عنصر أو اتنين الأول.
+Relations are for lines you drew. Components already follow their parameters.
+العلاقات للخطوط اللي رسمتها. الأجزاء ماشية مع مقاساتها لوحدها.
+Select two objects.
+حدد عنصرين.
+This relation doesn't fit these two objects.
+العلاقة دي مش نافعة للعنصرين دول.
+This relation doesn't fit the selection.
+العلاقة دي مش نافعة للمحدد.
+Remove bridge
+شيل الكوبري
+Add bridge
+إضافة كوبري
+Nick
+نيك
+Projects and drawings
+المشاريع والرسومات
+Saved {}
+اتحفظ {}
+Drawings
+الرسومات
+Open a 3D drawing first, then add the model
+افتح رسمة 3D الأول وبعدين ضيف الموديل
+Open a box first, then add the model to its 3D drawing
+افتح علبة الأول وبعدين ضيف الموديل للـ 3D بتاعها
+Files that end in .{} can't be opened
+الملفات اللي آخرها .{} ما بتتفتحش
+This picture can't be read
+الصورة دي مش مقروءة
+Open a flat drawing first, then add the image
+افتح رسمة مفرودة الأول وبعدين ضيف الصورة
+Components go on a flat drawing
+الأجزاء بتتحط على رسمة مفرودة
+Undone
+رجعنا فيه
+Done again
+اتعمل تاني
+Images
+صور
+3D models
+موديلات 3D
+Turn blanks
+لف العلب
+Delete blanks
+مسح العلب
+Drawing
+رسمة
+Die
+فورمة
+Strip
+تنضيف
+Varnish
+ورنيش
+Plate
+كاونتر
+Print
+طباعة
+{} is in My designs now
+{} بقى في تصميماتي
+The page is open in your PDF viewer. Print it from there at 100%.
+الصفحة اتفتحت في برنامج الـ PDF. اطبعها من هناك على 100%.
+Draw with the tools above, or drag a component in from the right
+ارسم بالأدوات اللي فوق، أو اسحب جزء من اليمين
+Image
+صورة
+Move
+تحريك
+Change shape
+تغيير الشكل
+Copy blanks
+نسخ العلب
+Move blanks
+تحريك العلب
+Rear
+الضهر
+Flat size: {} × {} mm
+المقاس مفرود: {} × {} مم
+Thickness: {} mm, {} g/m²{}
+السمك: {} مم، {} جم/م²{}
+Click to see the other side
+دوس عشان تشوف الناحية التانية
+Component parameters...
+مقاسات الجزء...
+Component parameters
+مقاسات الجزء
+Component parameters: {}
+مقاسات الجزء: {}
+Mirrored
+معكوس
+Show helper values
+إظهار القيم المساعدة
+Apply
+تطبيق
+Cancel
+إلغاء
+Name
+الاسم
+Expression
+المعادلة
+Value
+القيمة
+Description
+الوصف
+Give this part its own formula
+ادي الجزء ده معادلة لوحده
+part formula
+معادلة الجزء
+From the project
+من المشروع
+Error
+خطأ
+My components
+أجزائي
+Component editor
+محرر الأجزاء
+Start from another component
+ابدأ من جزء تاني
+Empty
+فاضي
+Save component
+حفظ الجزء
+{} is a built-in component. Give yours another name in the first line.
+{} جزء أصلي في البرنامج. ادي بتاعك اسم تاني في أول سطر.
+Component text
+نص الجزء
+{} is in the component library now
+{} بقى في مكتبة الأجزاء
+Distances between the points where it is attached. In formulas they are W, W1, W2.
+المسافات بين النقط اللي بيركب عليها. في المعادلات اسمها W و W1 و W2.
+A size that people can change.
+مقاس الناس تقدر تغيره.
+A helper value.
+قيمة مساعدة.
+The style of a path.
+نوع الخط.
+Move, line, level line, upright line, close. Small letters count from the last point.
+تحريك، خط، خط أفقي، خط رأسي، قفل. الحروف الصغيرة بتتحسب من آخر نقطة.
+After a line: rounds the corner that follows.
+بعد الخط: بيدور الركن اللي بعده.
+How it folds in 3D: angle, order, and thicknesses to move inwards.
+بيتطوي إزاي في الـ 3D: الزاوية والترتيب وعدد السمك اللي يدخله لجوه.
+A control point for other components.
+نقطة تحكم لأجزاء تانية.
+Parts of the shape that depend on a parameter.
+حتت من الشكل بتعتمد على مقاس.
+Repeats a part of the shape.
+بيكرر حتة من الشكل.
+NC file for the cutting table
+ملف الماكينة لترابيزة القص
+PNG picture
+صورة PNG
+Web page
+صفحة ويب
+Animated GIF
+صورة GIF متحركة
+PNG pictures, one for each frame
+صور PNG، واحدة لكل كادر
+GLB with the folding animation
+ملف GLB بحركة الطي
+OBJ model
+موديل OBJ
+STL model
+موديل STL
+Export
+تصدير
+1 image
+صورة واحدة
+{} images
+{} صور
+This format can't hold pictures, so {} will be missing.
+الصيغة دي ما بتشيلش صور، فهينقص {}.
+Dimensions
+الأبعاد
+Artwork: pictures, text and codes
+التصميم المطبوع: صور ونصوص وأكواد
+In inches
+بالبوصة
+Resolution
+الدقة
+Pages
+الصفحات
+One, as big as the drawing
+صفحة واحدة بحجم الرسمة
+Print them in real size, cut along the thin lines and glue them together.
+اطبعهم بالمقاس الحقيقي، وقص على الخطوط الرفيعة والزقهم في بعض.
+Uses the tools and the format set in the tool path drawing.
+بيستخدم الأدوات والصيغة اللي في رسمة مسار القص.
+See-through background
+خلفية شفافة
+Frames a second
+كادر في الثانية
+For video programs. They turn the pictures into a film.
+لبرامج الفيديو، بتحول الصور لفيلم.
+One file to send to a customer. The box turns and folds in the browser, also on a phone.
+ملف واحد تبعته للعميل. العلبة بتتلف وتتطوي في المتصفح، وعلى الموبايل كمان.
+For web pages, phones and 3D programs. Opens with the folding.
+لصفحات الويب والموبايل وبرامج الـ 3D. بيتفتح بالطي.
+The box as it stands now, with the board thickness.
+العلبة زي ما هي واقفة دلوقتي بسمك الكرتون.
+Exporting
+جاري التصدير
+This needs {} pages. Take a bigger paper or a smaller scale.
+ده محتاج {} صفحة. خد ورق أكبر أو نسبة أصغر.
+Export a picture of the 3D view to print it
+صدّر صورة من الـ 3D عشان تطبعها
+This isn't a tool path
+ده مش مسار قص
+No tool has anything to cut
+مفيش أداة عندها حاجة تقصها
+The project is empty
+المشروع فاضي
+The drawing is empty
+الرسمة فاضية
+Nothing to fold
+مفيش حاجة تتطوي
+Import {}
+استيراد {}
+Join small pieces into lines and arcs
+ضم الحتت الصغيرة لخطوط وأقواس
+Import
+استيراد
+Box
+علبة
+New layout
+توزيع جديد
+Sheet
+الفرخ
+Gaps and number
+المسافات والعدد
+Gap across, up
+المسافة بالعرض، بالطول
+Fill
+الملء
+As many as fit
+أكبر عدد ممكن
+Columns, rows
+العواميد، الصفوف
+Boxes to make
+عدد العلب المطلوب
+Pattern
+الترتيب
+Turned
+ملفوف
+Boxes
+علب
+Waste
+الهالك
+Create layout
+عمل التوزيع
+The box doesn't fit on this sheet
+العلبة أكبر من الفرخ ده
+Automatic layout
+توزيع تلقائي
+Gaps
+المسافات
+Allow turning by 90°
+السماح باللف 90°
+Sheets
+الأفرخ
+The box doesn't fit on any of these sheets.
+العلبة أكبر من كل الأفرخ دي.
+Nesting
+توزيع حر
+How many of each
+كام من كل واحدة
+Add more flat drawings to the project to nest different boxes together.
+ضيف رسومات مفرودة تانية للمشروع عشان توزع علب مختلفة مع بعض.
+Gap
+المسافة
+Board needed
+الكرتون المطلوب
+Nest
+توزيع
+None of the boxes fits on this sheet
+مفيش علبة تنفع على الفرخ ده
+{} sheets, {}% waste on average
+{} فرخ، {}% هالك في المتوسط
+{} sheets, {}% waste on average. {} boxes are bigger than the sheet and were left out
+{} فرخ، {}% هالك في المتوسط. {} علب أكبر من الفرخ واتسابت
+Total
+الإجمالي
+Plan a run
+تخطيط الكمية
+Placing
+الرص
+Plan
+الخطة
+Extra boxes
+علب زيادة
+Cost
+التكلفة
+{} separate dies
+{} فورم منفصلة
+Looking for the cheapest way...
+بدور على أرخص طريقة...
+Type how many boxes you need.
+اكتب محتاج كام علبة.
+The boxes don't fit on any of these sheets.
+العلب أكبر من كل الأفرخ دي.
+Costs come from the cost table of this project.
+التكلفة جاية من جدول تكلفة المشروع.
+Create layouts
+عمل التوزيعات
+{} sheets, {} extra boxes
+{} فرخ، {} علبة زيادة
+Preferences
+الإعدادات
+General
+عام
+My boards
+خاماتي
+My sheets
+أفرخي
+Shortcuts
+الاختصارات
+Close
+قفل
+Appearance
+الشكل
+Language
+اللغة
+Colours
+الألوان
+Light
+فاتح
+Dark
+غامق
+Size of the interface
+حجم الواجهة
+Safety
+الأمان
+Automatic save every
+حفظ تلقائي كل
+minutes, 0 turns it off
+دقيقة، و 0 بيقفله
+Steps to undo
+عدد خطوات التراجع
+For new projects
+للمشاريع الجديدة
+Company
+الشركة
+Author
+المصمم
+Grid and snapping
+الشبكة والالتقاط
+Snap to ends, middles, centers and crossings
+التقاط النهايات والنص والمراكز والتقاطعات
+Show the grid
+إظهار الشبكة
+Snap to the grid
+الالتقاط على الشبكة
+Grid step
+خطوة الشبكة
+Shown on flat drawings
+اللي بيظهر على الرسومات المفرودة
+Control points of components
+نقط تحكم الأجزاء
+Layouts
+التوزيعات
+Usual gap between boxes
+المسافة المعتادة بين العلب
+Boards added here come before the built-in ones. Open Material in the File menu to add the board of a project.
+الخامات اللي هنا بتيجي قبل الأصلية. افتح الخامة من قايمة ملف عشان تضيف خامة المشروع.
+Remove
+شيل
+Add sheet
+إضافة فرخ
+My sheet {}
+فرخي {}
+mm, gripper
+مم، الجريبر
+Search
+بحث
+Back to the original ones
+رجوع للأصل
+Write a shortcut like Ctrl+D L
+اكتب الاختصار زي Ctrl+D L
+{} belongs to {}
+{} بتاع {}
+Object properties
+بيانات العنصر
+Properties of {} objects
+بيانات {} عناصر
+Style
+النوع
+Several
+كذا نوع
+Layer
+الطبقة
+Lines of a component get their size from its parameters.
+خطوط الجزء بتاخد مقاسها من مقاسات الجزء.
+Start
+البداية
+End
+النهاية
+Center
+المركز
+Start angle
+زاوية البداية
+Control 1
+تحكم 1
+Control 2
+تحكم 2
+Place
+المكان
+File
+ملف
+Pixels
+البكسل
+Side
+الناحية
+On the back of the board
+على ضهر الكرتون
+A parameter name is shown with the value.
+اسم المقاس بيظهر مع قيمته.
+Fold angle
+زاوية الطي
+Folding step
+خطوة الطي
+Moved inwards
+داخل لجوه
+board thicknesses
+مرات السمك
+Fold settings
+إعدادات الطي
+Project properties
+بيانات المشروع
+Title
+العنوان
+Customer
+العميل
+Keywords
+كلمات البحث
+Material
+الخامة
+Cost and library
+التكلفة والمكتبة
+Price
+السعر
+per kg
+للكيلو
+Save as
+حفظ باسم
+Add to my boards
+إضافة لخاماتي
+{} is in your boards now
+{} بقى في خاماتك
+Save changes?
+تحفظ التغييرات؟
+{} has changes that aren't saved.
+{} فيه تغييرات ما اتحفظتش.
+Don't save
+من غير حفظ
+Projects from last time
+مشاريع من المرة اللي فاتت
+The program closed before these projects were saved:
+البرنامج اتقفل قبل ما المشاريع دي تتحفظ:
+Open them
+افتحهم
+Discard
+ارميهم
+Structural design for boxes, cartons and displays.
+تصميم إنشائي للعلب والكرتون والاستاندات.
+Settings and own designs: {}
+الإعدادات والتصميمات بتاعتك: {}
+Source code
+الكود
+mm, outwards
+مم لبره
+Draw contour
+ارسم الحد
+Bleed of the whole box
+بليد للعلبة كلها
+Keeps following the box when its size changes
+بيفضل ماشي مع العلبة لما مقاسها يتغير
+Bleed
+بليد
+The drawing has no cutting or creasing lines yet
+الرسمة لسه مفيهاش خطوط قص أو ريجا
+{} lines are shorter than 0.5 mm
+{} خطوط أقصر من 0.5 مم
+{} lines lie on top of another one
+{} خطوط فوق خط تاني
+{} cuts have an end that touches nothing. That is fine for slits.
+{} خطوط قص نهايتها مش لامسة حاجة. ده عادي في الشقوق.
+The outline isn't closed, so the box can't be cut out or folded
+الحد الخارجي مش مقفول، فالعلبة مش هتتقص ولا تتطوي
+Design check
+مراجعة التصميم
+No problems found.
+مفيش مشاكل.
+New project
+مشروع جديد
+Blank drawing
+رسمة فاضية
+Resizable design
+تصميم بيتغير مقاسه
+Import a file
+استيراد ملف
+Next
+التالي
+Create
+عمل
+File name
+اسم الملف
+Open in 3D first
+افتح الـ 3D الأول
+Base type
+نوع الخامة
+Calc. thickness
+السمك المحسوب
+Real thickness
+السمك الحقيقي
+Grammage
+الجراماج
+Flute direction
+اتجاه الموجة
+Across
+بالعرض
+Up
+بالطول
+Front and back
+وش وضهر
+Male die
+اللوح الفوقاني
+Female die
+اللوح التحتاني
+My designs
+تصميماتي
+Popular
+الأكتر استخدام
+All designs
+كل التصميمات
+My design
+تصميمي
+Search by code or name
+دور بالكود أو الاسم
+Use Save to my designs in the File menu to keep a box here.
+استخدم حفظ في تصميماتي من قايمة ملف عشان تحتفظ بعلبة هنا.
+Nothing matches the search.
+مفيش نتيجة للبحث.
+Pick a design to see its drawing and sizes.
+اختار تصميم عشان تشوف رسمته ومقاساته.
+Main
+أساسي
+Flat size
+المقاس مفرود
+{} stopped unexpectedly
+{} وقف فجأة
+Cancelled
+اتلغى
+Exported {}
+اتصدّر {}
+Can't open the PDF viewer: {}
+برنامج الـ PDF مش راضي يفتح: {}
+{}, page {} of {}
+{}، صفحة {} من {}
+Yes
+أيوه
+No
+لأ
+Job
+الشغلانة
+Remarks
+ملاحظات
+Time
+الوقت
+Repeat
+تكرار
+Click a panel to set its angle
+دوس على وش عشان تحدد زاويته
+Base panel, stays in place
+وش الأساس، ثابت مكانه
+Lost fold
+طية ضاعت
+Add step
+إضافة خطوة
+Delete step
+مسح الخطوة
+Earlier
+أبدري
+Later
+بعدين
+Keep this view for the step
+احفظ العرض ده للخطوة
+Made from the creases
+معمول من الريجا
+Back to automatic
+رجوع للتلقائي
+Automatic steps
+خطوات تلقائية
+Folding order
+ترتيب الطي
+Seconds
+ثواني
+Folds
+الطيات
+Flat
+مفرود
+Change step
+تغيير الخطوة
+Folding steps
+خطوات الطي
+Usage
+الاستخدام
+Step {}
+خطوة {}
+Panel
+وش
+Fold to
+يتطوي لحد
+Pick a step to see its folds.
+اختار خطوة عشان تشوف طياتها.
+Take out of this step
+شيله من الخطوة دي
+Add {} to this step
+ضيف {} للخطوة دي
+Base
+الأساس
+Show panel
+إظهار الوش
+Rename panel
+تغيير اسم الوش
+Set as base panel
+خليه وش الأساس
+All components
+كل الأجزاء
+In this drawing
+في الرسمة دي
+From {}: {} on a sheet, {} boxes
+من {}: {} على الفرخ، {} علبة
+One box on its own sheet. Make a layout for real numbers.
+علبة واحدة على فرخ لوحدها. اعمل توزيع عشان تطلع أرقام حقيقية.
+Estimate
+تقدير
+Formulas
+المعادلات
+Delete row
+مسح الصف
+Add row
+إضافة صف
+Add cost row
+إضافة صف تكلفة
+Functions for cost formulas
+دوال معادلات التكلفة
+Parameter
+المقاس
+Formula
+المعادلة
+Unit
+الوحدة
+Change cost
+تغيير التكلفة
+Selling price of one box
+سعر بيع العلبة
+Boxes on a sheet
+علب على الفرخ
+Sheets for the job
+أفرخ الشغلانة
+Rule
+السكينة
+Bridges
+الكباري
+Nicks
+النيكات
+Waste pieces
+حتت الهالك
+Varnished
+عليه ورنيش
+Free for glue
+فاضي للزق
+Channels
+المجاري
+Channel width
+عرض المجرى
+Cutting
+القص
+Moving
+التحرك
+Paper
+الورق
+{}, {} x {} mm
+{}، {} × {} مم
+{} min {} s
+{} دقيقة {} ثانية
+To check
+محتاج مراجعة
+Gripper margin
+هامش الجريبر
+Left margin
+هامش الشمال
+Top margin
+هامش فوق
+Right margin
+هامش اليمين
+Result
+النتيجة
+Cutting on a sheet
+القص في الفرخ
+Creasing on a sheet
+الريجا في الفرخ
+Print marks
+علامات الطباعة
+Gap across
+المسافة بالعرض
+Gap up
+المسافة بالطول
+Array
+تكرار
+Direction
+الاتجاه
+Turned by 90°
+ملفوف 90°
+Placed freely, by hand or by nesting.
+مرصوص بحرية، بالإيد أو بالتوزيع الحر.
+Arrange again
+رص من تاني
+Placed by nesting. Moving a blank by hand keeps the others where they are.
+مرصوص بالتوزيع الحر. لو حركت علبة بإيدك الباقي بيفضل مكانه.
+Rules to order
+السكاكين المطلوبة
+Pieces
+القطع
+Curved
+متني
+Rubber
+الكاوتش
+Board
+اللوح
+Rotary
+روتاري
+Board size
+مقاس اللوح
+Stripping knives
+سكاكين تنضيف
+Ejection rubber
+كاوتش الطرد
+Chase holes
+خروم التثبيت
+Centre line
+خط النص
+Rubber width
+عرض الكاوتش
+Bridge width
+عرض الكوبري
+Longer rules
+سكاكين أطول
+Up to {} mm
+لحد {} مم
+Undo changes by hand
+رجوع في تعديلات الإيد
+Rotary die
+فورمة روتاري
+Cylinder
+السلندر
+Wood
+الخشب
+mm thick
+مم سمك
+One turn
+اللفة الواحدة
+mm of board
+مم كرتون
+Size on the wood
+المقاس على الخشب
+Sheet runs
+الفرخ ماشي
+Sideways
+بالعرض
+Shells
+القشر
+Joint at
+الفاصل عند
+Best place
+أحسن مكان
+Bolts
+المسامير
+mm apart,
+مم بينهم،
+Bolt hole
+خرم المسمار
+By hand only
+بالإيد بس
+Few
+قليل
+Normal
+عادي
+Many
+كتير
+On every knife
+على كل سكينة
+Own
+بتاعي
+One in
+واحد كل
+Gap around the waste
+المسافة حوالين الهالك
+mm smaller
+مم أصغر
+mm bigger
+مم أكبر
+Past the edge
+بره الحرف
+Free around glue
+فاضي حوالين اللزق
+Fill the areas
+املا المساحات
+Thickness
+السمك
+Plate thickness
+سمك اللوح
+Off works it out from the board and the rule
+لو مقفول بيتحسب من الكرتون والسكينة
+{} mm, automatic
+{} مم، تلقائي
+Edge distance
+المسافة من الحرف
+Tools
+أدوات
+Tool
+الأداة
+Speed
+السرعة
+Tool speed
+سرعة الأداة
+Depth
+العمق
+Tool depth
+عمق الأداة
+No styles
+من غير أنواع
+Format
+الصيغة
+Passes
+عدد المرات
+times over each line
+مرة على كل خط
+Origin
+نقطة الصفر
+Page
+الصفحة
+Landscape
+بالعرض
+Fit to page
+على قد الصفحة
+Parameter table
+جدول المقاسات
+Line legend
+دليل الخطوط
+Title block
+خانة البيانات
+Linear
+أفقي أو رأسي
+Aligned
+مايل
+Dimension label
+كلام البُعد
+Dimensions you add are listed here.
+الأبعاد اللي بتضيفها بتظهر هنا.
+Relations
+علاقات
+Select lines and use the Relations tools to tie them together.
+حدد خطوط واستخدم أدوات العلاقات عشان تربطهم ببعض.
+Delete relation
+مسح العلاقة
+Change relation
+تغيير العلاقة
+Outside size
+المقاس من بره
+Show on the model
+إظهار على الموديل
+Show size
+إظهار المقاس
+Measured distances
+المسافات المقاسة
+Use Measure in 3D and click two corners.
+استخدم قياس في الـ 3D ودوس على ركنين.
+The panel is gone
+الوش ده مبقاش موجود
+Distance {}
+مسافة {}
+Delete distance
+مسح المسافة
+New drawing
+رسمة جديدة
+Layers
+الطبقات
+Show
+إظهار
+Hide
+إخفاء
+Show layer
+إظهار الطبقة
+Unlock
+فتح القفل
+Lock, so it can't be selected
+قفل عشان ما يتحددش
+Lock layer
+قفل الطبقة
+Add product
+إضافة منتج
+Block
+بلوك
+Can
+كانز
+Bottle
+زجاجة
+3D model from a file...
+موديل 3D من ملف...
+Delete product
+مسح المنتج
+See your product in the box, and let the box take its size.
+شوف منتجك جوه العلبة، وخلي العلبة تاخد مقاسه.
+Change product
+تغيير المنتج
+The products need {} x {} x {} mm
+المنتجات محتاجة {} × {} × {} مم
+Fit box to products
+خلي العلبة على قد المنتجات
+This box has no length, width and height to change
+العلبة دي مفيهاش طول وعرض وارتفاع يتغيروا
+Product
+المنتج
+Neck
+الرقبة
+Turn
+اللف
+How many
+العدد
+Show in the box
+إظهار جوه العلبة
+Add parameter
+إضافة مقاس
+Delete parameter
+مسح المقاس
+Move up
+لفوق
+Move parameter
+تحريك المقاس
+Move down
+لتحت
+Functions for formulas
+دوال المعادلات
+All
+الكل
+{} can't be used as a name
+{} ما ينفعش اسم
+Rename parameter
+تغيير اسم المقاس
+Change parameter
+تغيير المقاس
+Group
+المجموعة
+Smallest
+الأصغر
+Largest
+الأكبر
+Hide in the short list
+إخفاء من القايمة القصيرة
+{} is used in another formula
+{} مستخدم في معادلة تانية
+{} is needed by a component
+{} محتاجه جزء
+New style from this one
+نوع جديد من ده
+{} copy
+نسخة {}
+New style
+نوع جديد
+Delete style
+مسح النوع
+Show or hide
+إظهار أو إخفاء
+Show style
+إظهار النوع
+Rename style
+تغيير اسم النوع
+Colour
+اللون
+Style colour
+لون النوع
+Width on screen
+العرض على الشاشة
+Style width
+عرض النوع
+Dashed
+متقطع
+Short dashes
+شرط قصيرة
+Dash dot
+شرطة ونقطة
+Dotted
+نقط
+Style line
+خط النوع
+Made with
+بيتعمل بـ
+Style tool
+أداة النوع
+Rule thickness
+سمك السكينة
+Style rule
+سكينة النوع
+pt, {} mm
+pt، {} مم
+Cut length
+طول القص
+Style cut length
+طول قص النوع
+Gap length
+طول الفراغ
+Style gap length
+طول فراغ النوع
+Open recent
+فتح آخر مشاريع
+Edit
+تعديل
+View
+عرض
+Objects
+عناصر
+Lines
+خطوط
+Arcs
+أقواس
+Circles and ellipses
+دواير وبيضاوي
+Transformations
+تحويلات
+Layout
+توزيع
+Window
+نافذة
+No open projects
+مفيش مشاريع مفتوحة
+Help
+مساعدة
+Areas select only this style
+المنطقة بتحدد النوع ده بس
+All styles
+كل الأنواع
+Finish
+إنهاء
+Component
+جزء
+Change
+تغيير
+   part of {}
+   جزء من {}
+Line   length {}   angle {}°
+خط   الطول {}   الزاوية {}°
+Circle   radius {}
+دايرة   نصف القطر {}
+Arc   radius {}   sweep {}°   length {}
+قوس   نصف القطر {}   الفتحة {}°   الطول {}
+Curve   length {}
+منحنى   الطول {}
+Point   {}, {}
+نقطة   {}، {}
+Image   {}
+صورة   {}
+Code
+كود
+{} objects   {} × {}   total length {}
+{} عناصر   {} × {}   الطول الكلي {}
+Flat drawing
+رسمة مفرودة
+Dieboard
+فورمة
+Stripping dies
+فورمة تنضيف
+Varnish plate
+لوح ورنيش
+Counterplate
+كاونتر
+Tool path
+مسار القص
+Print drawing
+لوحة طباعة
+Components
+الأجزاء
+Parameters
+المقاسات
+Styles
+الأنواع
+Animation
+الحركة
+Panels
+الأوش
+Contents
+المحتوى
+Hide the tables
+إخفاء الجداول
+Show the tables
+إظهار الجداول
+All drawings
+كل الرسومات
+Rename drawing
+تغيير اسم الرسمة
+Delete drawing
+مسح الرسمة
+A project keeps at least one flat drawing
+المشروع لازم يفضل فيه رسمة مفرودة واحدة على الأقل
+Drag to turn the box. Hold the right button to move it. Space plays the folding.
+اسحب عشان تلف العلبة، وبالزرار اليمين عشان تحركها. المسطرة بتشغل الطي.
+Click a blank to select it, and drag it to move it. Alt copies while dragging.
+دوس على علبة عشان تحددها، واسحبها عشان تحركها. Alt وانت بتسحب بينسخها.
+Ready
+جاهز
+1 problem
+مشكلة واحدة
+{} problems
+{} مشاكل
+Recent projects
+آخر المشـاريع
+Remove from the list
+شيله من القايمة
+1 {} ago
+من {}
+{} {}s ago
+من {} {}
+Just now
+دلوقتي
+Start from a design
+ابدأ من تصميم
+Diemaking
+الفورمة
+Curves
+منحنيات
+Shapes
+أشكال
+Corners
+الأركان
+Holes
+خروم
+Artwork
+تصميم الطباعة
+Marks
+علامات
+Edges
+الحروف
+Position
+الوضع
+Shading
+الإظهار
+Blanks
+العلب
+Continue
+كمّل
+Output
+الملفات
+The drawing has no closed outline to fold yet
+الرسمة لسه مفيهاش حد مقفول يتطوي
+Cutting knife
+سكينة قص
+Half cut
+نص قص
+Creasing wheel
+عجلة ريجا
+Perforating knife
+سكينة تخريم
+Cut-crease rule
+سكينة قص وريجا
+Stripping knife
+سكينة تنضيف
+Plotting pen
+قلم رسم
+Bleed contour
+حد البليد
+Glue area contour
+حد اللزق
+Auxiliary
+مساعد
+Plotting
+رسم
+Nick 0.7 mm
+نيك 0.7 مم
+Half Cutting
+نص قص
+Stripping
+تنضيف
+Compensating
+تعويض
+Creasing
+ريجا
+Reverse Creasing
+ريجا عكسية
+Perforating
+تخريم
+Cut-Crease
+قص وريجا
+Glue area
+مكان اللزق
+Annotation
+ملاحظة
+Structural
+إنشائي
+End point
+نهاية
+Middle
+النص
+Quadrant
+ربع الدايرة
+Intersection
+تقاطع
+On object
+على العنصر
+Corrugated
+مضلع
+Folding Carton Cardboard
+كرتون دوبلكس
+Coated white back
+مغطى بضهر أبيض
+{} has lost the place it was attached to
+{} ضاع منه المكان اللي كان راكب عليه
+This isn't a readable project file ({})
+ده مش ملف مشروع سليم ({})
+This project was saved by a newer version of the program
+المشروع ده اتحفظ بنسخة أحدث من البرنامج
+The component {} is missing from this file
+الجزء {} ناقص من الملف ده
+Drawing 1
+رسمة 1
+{} cut-outs are too narrow for a pusher or a pin. They need air or a nick
+{} فتحات أضيق من إنها تتزق ببنش أو مسمار. محتاجة هوا أو نيك
+There are no cutting or creasing lines to make a die from
+مفيش خطوط قص أو ريجا تتعمل منها فورمة
+The layout is {} mm across, and the cylinder has room for {} mm
+التوزيع عرضه {} مم، والسلندر بيشيل {} مم
+The layout is {} mm long, and one turn of the cylinder is {} mm
+التوزيع طوله {} مم، ولفة السلندر {} مم
+{} rules lie along the joint between two shells, and have no wood to stand in
+{} سكاكين واقعة على الفاصل بين القشرتين، ومفيش خشب تقف فيه
+{} bolt holes are left out, because a rule stands there
+{} خروم مسامير اتسابت عشان فيه سكينة مكانها
+A bridge was taken away at {}, {}, but there is none near that place any more
+كوبري كان متشال عند {}، {}، ومبقاش فيه كوبري قريب من هناك
+The added bridge at {}, {} is not near any rule
+الكوبري المضاف عند {}، {} مش قريب من أي سكينة
+The rule at {}, {} is too short for a bridge
+السكينة عند {}، {} أقصر من إن يتعمل فيها كوبري
+The nick at {}, {} is not near a cutting rule
+النيك عند {}، {} مش قريب من سكينة قص
+The board is too small. With its margins it must be at least {} x {} mm
+اللوح صغير. بالهوامش لازم يكون على الأقل {} × {} مم
+There is no room for the chase hole at {}, {}
+مفيش مكان لخرم التثبيت عند {}، {}
+Pen
+قلم
+Half-cut knife
+سكينة نص قص
+Area of one sheet in m²
+مساحة الفرخ بالمتر المربع
+Board weight in g/m²
+وزن الكرتون جم/م²
+Cutting rule in one box, in mm
+سكاكين القص في العلبة بالمم
+Creasing rule in one box, in mm
+سكاكين الريجا في العلبة بالمم
+Board in one box, in m²
+الكرتون في العلبة بالمتر المربع
+{} depends on itself
+{} معتمد على نفسه
+the result is not a number
+الناتج مش رقم
+The box of this layout is missing
+العلبة بتاعة التوزيع ده ناقصة
+The box ({} x {} mm) doesn't fit on this sheet
+العلبة ({} × {} مم) أكبر من الفرخ ده
+{} of {} boxes are too big for this sheet or have no drawing
+{} من {} علب أكبر من الفرخ أو مالهاش رسمة
+All the boxes need {} sheets. This one holds {}
+كل العلب محتاجة {} أفرخ. ده شايل {}
+{} x {} boxes need {} x {} mm, but the sheet has room for {}
+{} × {} علب محتاجين {} × {} مم، والفرخ فيه مكان لـ {}
+Box {} has no drawing
+العلبة {} مالهاش رسمة
+Box {} is outside the printable area
+العلبة {} بره منطقة الطباعة
+Boxes {} and {} overlap
+العلب {} و {} فوق بعض
+Gripper
+الجريبر
+There is no closed box to make a counterplate for
+مفيش علبة مقفولة يتعمل لها كاونتر
+A {} mm plate is too thin for {} mm board. The channel should be about as deep as the board is thick
+لوح {} مم رفيع على كرتون {} مم. المجرى المفروض عمقه قريب من سمك الكرتون
+{} pairs of channels leave a rib of less than {} mm between them
+{} مجاري جنب بعض سايبين بينهم أقل من {} مم
+{} reverse creases get no channel: they need a raised rule in the plate
+{} ريجا عكسية من غير مجرى: محتاجة سكينة بارزة في اللوح
+{} plates have no room for two pin holes
+{} ألواح مفيهاش مكان لخرمين تثبيت
+Plate {} mm, edges chamfered {} mm x 45°, channels {} mm
+لوح {} مم، الحروف مشطوفة {} مم × 45°، المجاري {} مم
+No glued places were found, so all of the box gets varnish
+مفيش أماكن لزق، فالعلبة كلها هتاخد ورنيش
+Base,
+الأساس،
+A curved fold line turns back on itself, so it folds as a straight one.
+خط طي منحني بيرجع على نفسه، فهيتطوي كأنه مستقيم.
+The drawing has no closed contour, so there is nothing to fold. Close the gaps between the cut lines.
+الرسمة مفيهاش حد مقفول، فمفيش حاجة تتطوي. اقفل الفراغات بين خطوط القص.
+Flap
+لسان
+Production
+الإنتاج
+Step {}: {}
+خطوة {}: {}
+Number of boxes
+عدد العلب
+Boxes on one sheet
+علب على الفرخ الواحد
+Extra sheets for setting up
+أفرخ زيادة للضبط
+Sheets to buy
+الأفرخ اللي هتتشترى
+Weight of one sheet
+وزن الفرخ الواحد
+Board price for one kilogram
+سعر كيلو الكرتون
+Board cost
+تكلفة الكرتون
+Number of colours
+عدد الألوان
+Price of one printing plate
+سعر زنكة الطباعة
+Setting up the press
+ضبط ماكينة الطباعة
+per 1000
+لكل 1000
+Printing 1000 sheets
+طباعة 1000 فرخ
+Printing cost
+تكلفة الطباعة
+Varnish the whole sheet
+ورنيش على الفرخ كله
+Varnishing 1000 sheets
+ورنيش 1000 فرخ
+Varnishing cost
+تكلفة الورنيش
+per m
+للمتر
+One metre of rule, bent and fitted
+متر السكينة متني ومتركب
+Cutting die cost
+تكلفة الفورمة
+Setting up the die cutter
+ضبط ماكينة التكسير
+Cutting 1000 sheets
+تكسير 1000 فرخ
+Die cutting cost
+تكلفة التكسير
+Folding and gluing 1000 boxes
+طي ولزق 1000 علبة
+Folding and gluing cost
+تكلفة الطي واللزق
+Total production cost
+إجمالي تكلفة الإنتاج
+Cost of one box
+تكلفة العلبة الواحدة
+Profit margin
+هامش الربح
+Folding boxboard, white back
+كرتون بريستول، ضهر أبيض
+Folding boxboard, cream back
+كرتون بريستول، ضهر كريمي
+Duplex, grey back
+دوبلكس، ضهر رمادي
+Solid bleached board
+كرتون أبيض بالكامل
+Unbleached kraft board
+كرافت بني
+Corrugated Board
+كرتون مضلع
+Grey Board
+كرتون رمادي
+Other
+تاني
+Rigid box board
+كرتون العلب الهارد
+Clear polypropylene
+بولي بروبلين شفاف
+Display foam board
+فوم للاستاندات
+{} mm single wall
+{} مم طبقة واحدة
+{} mm double wall
+{} مم طبقتين
+Skipped {}
+اتسابت {}
+There are no lines to import in this file{}
+مفيش خطوط تتستورد من الملف ده{}
+There is nothing to export
+مفيش حاجة تتصدّر
+HPGL plotter file
+ملف بلوتر HPGL
+Windows picture (EMF)
+صورة Windows (EMF)
+G-code machine file
+ملف ماكينة G-code
+JPEG picture
+صورة JPEG
+The file is damaged
+الملف تالف
+The file is empty
+الملف فاضي
+The scale has to be more than zero
+النسبة لازم تكون أكبر من صفر
+Make a tool path drawing first, and export the machine file from there
+اعمل رسمة مسار قص الأول، وصدّر ملف الماكينة منها
+A picture has no lines to import. Place it as a picture instead.
+الصورة مفيهاش خطوط تتستورد. حطها كصورة بدالها.
+The file doesn't say its unit. Millimetres were assumed.
+الملف مش كاتب الوحدة، فاتحسب بالمللي.
+{} had no known layer or colour and became Plotting
+{} مالهمش طبقة أو لون معروف فبقوا رسم
+
+# Designs and their parts
+Four panels
+أربع أوش
+Bases
+الأساسات
+Width of the glued panel
+عرض وش اللزق
+Body
+الجسم
+Main panel 1
+الوش الأساسي 1
+Side panel 2
+الجنب 2
+Main panel 3
+الوش الأساسي 3
+Side panel 4
+الجنب 4
+Four panels, corrugated
+أربع أوش، مضلع
+Inside length
+الطول من جوه
+Inside width
+العرض من جوه
+Inside height
+الارتفاع من جوه
+Added to each side panel
+زيادة لكل جنب
+Allowances
+السماحات
+Added to the height
+زيادة للارتفاع
+Taken off the glued panel
+بيتشال من وش اللزق
+Level when parts are stacked, -1 for side by side
+الدور لما الأجزاء تترص، و -1 جنب بعض
+One panel
+وش واحد
+Panel length with allowances
+طول الوش بالسماحات
+Panel width with allowances
+عرض الوش بالسماحات
+Hangs upside down, as a lid
+متعلق مقلوب زي الغطا
+Height above its level
+الارتفاع فوق دوره
+Lid
+الغطا
+Panels in a row
+أوش في صف
+Number of panels
+عدد الأوش
+Panel width
+عرض الوش
+Number of sides
+عدد الأضلاع
+Side length
+طول الضلع
+Sloping sides
+جوانب مايلة
+Bottom side
+ضلع تحت
+Top side
+ضلع فوق
+Slope of the sides
+ميل الجوانب
+Four panels, seam in the middle
+أربع أوش، اللحام في النص
+The seam is in the long side
+اللحام في الضلع الطويل
+Half panel
+نص وش
+Side panel 1
+الجنب 1
+Two panels with curved ends
+وشين بنهايات منحنية
+Depth of the curve
+عمق الانحناء
+Ends
+النهايات
+End flap beyond the straight line
+لسان النهاية بعد الخط المستقيم
+Glue flap
+لسان اللزق
+Ends: 0 both, 1 bottom only
+النهايات: 0 الاتنين، 1 تحت بس
+Opening angle at the ends: 0 is closed flat
+زاوية الفتح عند النهايات: 0 مقفول مفرود
+End flap
+لسان النهاية
+Scoop with a curved bottom
+علبة مغرفة بقاع منحني
+Height at the back
+الارتفاع من ورا
+Height at the front
+الارتفاع من قدام
+Depth of the curved bottom
+عمق القاع المنحني
+Curve of the top edges
+انحناء الحروف اللي فوق
+Individual Components
+أجزاء منفردة
+Flaps
+ألسنة
+Glue flap width
+عرض لسان اللزق
+Glue flap angle
+زاوية لسان اللزق
+Glue flap angle at the other end
+زاوية لسان اللزق من الناحية التانية
+Tuck end
+قفلة لسان
+Compound Components
+أجزاء مركبة
+Tops and Bottoms
+أغطية وقيعان
+Tucks
+قفلات اللسان
+Panel with the lid, 1 or 3
+الوش اللي عليه الغطا، 1 أو 3
+Lid depth
+عمق الغطا
+Tuck height
+ارتفاع اللسان
+Tuck corner radius
+دوران ركن اللسان
+Slit beside the tuck
+الشق جنب اللسان
+Dust flap height
+ارتفاع لسان التراب
+Tuck flap
+لسان القفل
+Dust flap
+لسان التراب
+Tuck end with hang tab
+قفلة لسان بشماعة
+Hang tab height
+ارتفاع الشماعة
+Hanging
+التعليق
+Hole distance from the top
+بُعد الخرم من فوق
+Full overlap seal end
+قفلة لزق بتغطية كاملة
+Seal ends
+قفلات اللزق
+Outer panel, 1 or 3
+الوش الخارجي، 1 أو 3
+Seal flap depth
+عمق لسان اللزق
+Inner seal flap depth
+عمق لسان اللزق الداخلي
+Dust flap depth
+عمق لسان التراب
+Outer seal flap
+لسان اللزق الخارجي
+Inner seal flap
+لسان اللزق الداخلي
+Snap-lock bottom
+قاع عاشق
+Snap locks
+القيعان العاشقة
+Panel that locks last, 1 or 3
+الوش اللي بيقفل آخر واحد، 1 أو 3
+Shoulder depth
+عمق الكتف
+Full depth
+العمق الكامل
+Shoulder width
+عرض الكتف
+Locking flap
+لسان التعشيق
+Bottom flap
+لسان القاع
+Side bottom flap
+لسان القاع الجانبي
+Crash-lock bottom
+قاع أوتوماتيك
+Crash locks
+القيعان الأوتوماتيك
+Lock line depth
+عمق خط التعشيق
+Glue zone width
+عرض مكان اللزق
+One flap covers the whole bottom
+لسان واحد بيغطي القاع كله
+Glue corner
+ركن اللزق
+Claw lock
+قفلة خطاف
+Claw locks
+قفلات الخطاف
+Panel with the tongue, 1 or 3
+الوش اللي عليه الخطاف، 1 أو 3
+Tongue neck distance
+بُعد رقبة الخطاف
+Slit panel depth
+عمق وش الشق
+Tongue width
+عرض الخطاف
+Tongue flap
+لسان الخطاف
+Slit flap
+لسان الشق
+Gable top with handle
+سقف جمالون بإيد
+Gable tops
+أسقف الجمالون
+Roof length
+طول السقف
+Handle height
+ارتفاع الإيد
+Handle hole width
+عرض خرم الإيد
+Handle hole height
+ارتفاع خرم الإيد
+Roof panel
+وش السقف
+Handle
+الإيد
+Gable end
+جنب الجمالون
+Gusset
+الكسرة الجانبية
+Handle side
+جنب الإيد
+Slotted flaps
+ألسنة مشقوقة
+Outer flap depth
+عمق اللسان الخارجي
+Inner flap depth
+عمق اللسان الداخلي
+Slot width
+عرض الشق
+Outer flap
+اللسان الخارجي
+Inner flap
+اللسان الداخلي
+Tuck end with slit lock
+قفلة لسان بشق تعشيق
+Locking slit length
+طول شق التعشيق
+Seal end with header
+قفلة لزق بهيدر
+Glued lid depth
+عمق الغطا الملزوق
+Glue strip height
+ارتفاع شريط اللزق
+Glue strip
+شريط اللزق
+Lid with wings
+غطا بجناحات
+Winged lids
+أغطية بجناحات
+0 no dust flaps, 1 dust flaps, 2 dustproof flap
+0 من غير ألسنة تراب، 1 ألسنة تراب، 2 لسان مانع للتراب
+Wing width
+عرض الجناح
+Wing
+جناح
+Dustproof flap
+لسان مانع للتراب
+Sealed webbed end
+قفلة كسرة ملزوقة
+Sealing fin height
+ارتفاع شريط القفل
+Closing panel
+وش القفل
+Fin
+شريط
+End triangle
+مثلث النهاية
+Side fin
+شريط جانبي
+Recessed tuck end
+قفلة لسان غاطسة
+Depth below the edge
+العمق تحت الحرف
+Recessed lid depth
+عمق الغطا الغاطس
+Lid riser
+رافعة الغطا
+Side riser
+رافعة الجنب
+Rosette petal
+ورقة وردة
+Rosettes
+قفلات الوردة
+Distance from the panel to the centre
+المسافة من الوش للمركز
+Petal length past the centre
+طول الورقة بعد المركز
+Petal
+ورقة
+Slotted flaps, folded twice
+ألسنة مشقوقة بطيتين
+Depth of the second fold
+عمق الطية التانية
+Closing flap
+لسان القفل النهائي
+Inner frame
+إطار داخلي
+Folded rim
+حرف مطوي
+Rim height
+ارتفاع الحرف
+Rim
+الحرف
+Slotted flaps for a seam in the middle
+ألسنة مشقوقة للحام في النص
+Bag hem
+تنية الشنطة
+Bags
+شنط
+Hem height
+ارتفاع التنية
+Bag
+شنطة
+Cord hole diameter, 0 for none
+قطر خرم الحبل، و 0 من غير
+Distance between the cord holes
+المسافة بين خروم الحبل
+Hem
+التنية
+Side hem
+تنية الجنب
+Bag side fold
+كسرة جنب الشنطة
+Length of the crease
+طول الريجا
+Side half
+نص الجنب
+Flap height
+ارتفاع اللسان
+Slant on each side
+الميل من كل ناحية
+Flap corner radius
+دوران ركن اللسان
+Wall
+جدار
+Added to the wall height
+زيادة لارتفاع الجدار
+Walls
+الجدران
+Step in which the wall goes up
+الخطوة اللي الجدار بيطلع فيها
+Slanted wall
+جدار مايل
+Low side
+الناحية الواطية
+High side
+الناحية العالية
+Length of the high part
+طول الجزء العالي
+High part on the left
+الجزء العالي على الشمال
+Side wall
+الجدار الجانبي
+Corner glue tab
+لسان لزق الركن
+Corner tab width
+عرض لسان الركن
+Corner tab angle
+زاوية لسان الركن
+Slit for the opposite tab: 0 none, 1 from the left, 2 from the right
+شق للسان المقابل: 0 مفيش، 1 من الشمال، 2 من اليمين
+Corner tab
+لسان الركن
+Double wall
+جدار دوبل
+Top strip width
+عرض الشريط اللي فوق
+Locking tabs on each wall
+ألسنة التعشيق على كل جدار
+Locking tab length
+طول لسان التعشيق
+0 locking tabs, 1 spreading ends, 2 strip on the floor, 3 glued
+0 ألسنة تعشيق، 1 نهايات مفرودة، 2 شريط على الأرضية، 3 ملزوق
+Floor strip
+شريط الأرضية
+Outer wall
+الجدار الخارجي
+Wall top
+وش الجدار
+Inner wall
+الجدار الداخلي
+Board thicknesses that the flap sits inside the box
+مرات السمك اللي اللسان بيدخلها جوه العلبة
+Lid front with ears
+واجهة غطا بودان
+Ear length
+طول الودن
+Lid front
+واجهة الغطا
+Lid ear
+ودن الغطا
+Side flap
+لسان جانبي
+Side flap height
+ارتفاع اللسان الجانبي
+Header card
+لوحة هيدر
+Back height
+ارتفاع الضهر
+Header corner radius
+دوران ركن الهيدر
+Header
+الهيدر
+Webbed corner
+ركن بكسرة
+The bottom corner is on the right
+الركن اللي تحت على اليمين
+Angle between the two walls on the sheet
+الزاوية بين الجدارين على الفرخ
+Lies inside the wall
+بيقف جوه الجدار
+Corner web
+كسرة الركن
+Diagonal crease
+ريجا قطرية
+Cuts
+قصات
+Wall corner
+ركن الجدار
+Corner tab with hook
+لسان ركن بخطاف
+Locking tab
+لسان التعشيق
+Slit for a hook
+شق لخطاف
+Hollow wall
+جدار مفرغ
+Wall thickness
+سمك الجدار
+Strip under the wall
+شريط تحت الجدار
+Bottom strip
+الشريط اللي تحت
+Polygon lid
+غطا مضلع
+Step in which the lid closes
+الخطوة اللي الغطا بيقفل فيها
+Lid flap
+لسان الغطا
+Lid flap height
+ارتفاع لسان الغطا
+Slant of the ends
+ميل النهايات
+Step in which the flap folds
+الخطوة اللي اللسان بيتطوي فيها
+Double lid front
+واجهة غطا دوبل
+Tuck lining
+بطانة اللسان
+Lid tongue
+خطاف الغطا
+Tongue length
+طول الخطاف
+Front flap height
+ارتفاع اللسان الأمامي
+Tongue
+الخطاف
+Slit for a tongue
+شق للخطاف
+Glued bottom flap
+لسان قاع ملزوق
+Angle between the walls
+الزاوية بين الجدران
+Hang tab
+شماعة تعليق
+Panel in a row
+وش في صف
+Panel depth
+عمق الوش
+Step in which it folds
+الخطوة اللي بيتطوي فيها
+Narrower on each side
+أضيق من كل ناحية
+Panel corner radius
+دوران ركن الوش
+Name: 0 wall, 1 lid, 2 tuck, 3 side flap, 4 dust flap, 5 inner wall, 6 cover, 7 glue flap, 8 pad
+الاسم: 0 جدار، 1 غطا، 2 لسان قفل، 3 لسان جانبي، 4 لسان تراب، 5 جدار داخلي، 6 غلاف، 7 لسان لزق، 8 حشو
+Lies below (+) or above (-) its neighbours, in board thicknesses
+تحت جيرانه (+) أو فوقهم (-) بعدد السمك
+Cover
+الغلاف
+Pad
+حشو
+Upright panel
+وش واقف
+Panel length
+طول الوش
+Panel height
+ارتفاع الوش
+Shown from its back
+باين من ضهره
+Wall with high corners
+جدار بأركان عالية
+Height in the middle
+الارتفاع في النص
+Width of the corner posts
+عرض أعمدة الأركان
+Flap with locking heads
+لسان برؤوس تعشيق
+Locks side by side
+تعشيقات جنب بعض
+Lock
+التعشيق
+Lock width
+عرض التعشيق
+Flap with locking slots
+لسان بشقوق تعشيق
+Holes for necks
+خروم للرقاب
+Goods
+المنتجات
+Goods in a row
+المنتجات في الصف
+Hole diameter
+قطر الخرم
+Openings for cans
+فتحات للكانز
+Opening depth
+عمق الفتحة
+Slits for a shelf
+شقوق للرف
+Slit distance from the edge
+بُعد الشق من الحرف
+Shelves
+الرفوف
+Slits in a row
+الشقوق في الصف
+Slit length
+طول الشق
+Easel back
+ضهر بسنادة
+Leg height
+ارتفاع الرجل
+Easel
+السنادة
+Foot length
+طول القدم
+Opening angle
+زاوية الفتح
+Leg
+الرجل
+Thumb cut
+قصة صباع
+Thumb cut radius
+نصف قطر قصة الصباع
+Euro hole
+خرم يورو
+Hole distance from the edge
+بُعد الخرم من الحرف
+Hand hole
+خرم إيد
+Hand hole width
+عرض خرم الإيد
+Hand hole height
+ارتفاع خرم الإيد
+Hand hole distance from the edge
+بُعد خرم الإيد من الحرف
+Window width
+عرض الشباك
+Window height
+ارتفاع الشباك
+Window distance from the edge
+بُعد الشباك من الحرف
+Window corner radius
+دوران ركن الشباك
+Tear strip
+شريط قطع
+Tear strip width
+عرض شريط القطع
+Tear strip distance from the edge
+بُعد شريط القطع من الحرف
+Divider comb
+فاصل بشقوق
+Inserts
+حشوات
+Strip length
+طول الشريط
+Strip height
+ارتفاع الشريط
+Number of slots
+عدد الشقوق
+Slots from the bottom
+الشقوق من تحت
+Fifth panel lock
+تعشيق الوش الخامس
+Fifth panel height
+ارتفاع الوش الخامس
+Fifth panel
+الوش الخامس
+Place for another part
+مكان لجزء تاني
+Helpers
+مساعدات
+Distance to the next part
+المسافة للجزء اللي بعده
+Counter displays
+استاندات كاونتر
+Crash-lock
+قاع أوتوماتيك
+Crash-lock with cover flap
+قاع أوتوماتيك بلسان تغطية
+Curved boxes
+علب منحنية
+Displays
+استاندات
+ECMA A, long seam
+ECMA A، لحام طولي
+ECMA B, trays
+ECMA B، صواني
+ECMA C, prisms, pyramids
+ECMA C، منشور وهرم
+ECMA D, polygon trays
+ECMA D، صواني مضلعة
+ECMA E, wraps
+ECMA E، أغلفة
+ECMA F, other boxes
+ECMA F، علب تانية
+Eight sides
+تمن أضلاع
+Envelopes
+أظرف
+FEFCO 02, slotted boxes
+FEFCO 02، علب مشقوقة
+FEFCO 03, telescope boxes
+FEFCO 03، علب بغطا وقاعدة
+FEFCO 04, folders and trays
+FEFCO 04، فولدرات وصواني
+FEFCO 05, slide boxes
+FEFCO 05، علب درج
+FEFCO 06, rigid boxes
+FEFCO 06، علب صلبة
+FEFCO 07, ready-glued
+FEFCO 07، ملزوقة جاهزة
+FEFCO 09, inserts
+FEFCO 09، حشوات
+Five sides
+خمس أضلاع
+Floor displays
+استاندات أرضية
+Folders and cards
+فولدرات وكروت
+Folding carton
+علب دوبلكس
+Four double walls
+أربع جدران دوبل
+Four hollow walls
+أربع جدران مفرغة
+Four pre-glued double walls
+أربع جدران دوبل ملزوقة
+Four sides
+أربع أضلاع
+Full flap with claw lock
+لسان كامل بقفلة خطاف
+One double wall
+جدار دوبل واحد
+Open top
+مفتوحة من فوق
+Pallet displays
+استاندات باليتة
+Rigid boxes
+علب هارد
+Rosette
+قفلة وردة
+Seal end with a short inner flap
+قفلة لزق بلسان داخلي قصير
+Seal end with four short flaps
+قفلة لزق بأربع ألسنة قصيرة
+Signs and stands
+لوحات وحوامل
+Single walls
+جدران مفردة
+Six sides
+ست أضلاع
+Snap-lock
+قاع عاشق
+Three double walls
+تلات جدران دوبل
+Three sides
+تلات أضلاع
+Two double walls
+جدارين دوبل
+Winged lid
+غطا بجناحات
+Winged lid with dust flaps
+غطا بجناحات وألسنة تراب
+Winged lid with dustproof flap
+غطا بجناحات ولسان مانع للتراب
+A4 folder with a spine and a pocket
+فولدر A4 بكعب وجيب
+A4 folder with one pocket
+فولدر A4 بجيب واحد
+A4 folder with two pockets
+فولدر A4 بجيبين
+A5 folder with one pocket
+فولدر A5 بجيب واحد
+All flaps meet
+كل الألسنة بتتقابل
+Bar folder with tuck and dust flaps
+فولدر شوكولاتة بلسان قفل وألسنة تراب
+Bar folder
+فولدر شوكولاتة
+locked
+معشق
+Bar sleeve
+سليف شوكولاتة
+glued
+ملزوق
+Bar wrap
+غلاف شوكولاتة
+folded
+مطوي
+Base with a low lid
+قاعدة بغطا واطي
+Block of layers
+بلوك طبقات
+Board mailer with a spine
+علبة شحن بكعب
+Body with a lid
+جسم بغطا
+flat ends
+نهايات مفرودة
+Body with a tuck lid
+جسم بغطا لسان
+Body with flanges
+جسم بشفايف
+lids that meet
+أغطية بتتقابل
+Book box: case and tray
+علبة كتاب: غلاف وصينية
+Bottle bag with cord handles
+شنطة زجاجة بحبل
+Bottles in one row
+زجاجات في صف واحد
+covered caps
+الأغطية متغطية
+necks outside
+الرقاب بره
+closed ends
+نهايات مقفولة
+Bottles in two rows
+زجاجات في صفين
+with a handle
+بإيد
+Box with a lid on the short side
+علبة بغطا على الضلع القصير
+Box with long dust flaps and tuck lid
+علبة بألسنة تراب طويلة وغطا لسان
+Box with round-eared lid
+علبة بغطا بودان مدورة
+Box with tuck lid
+علبة بغطا لسان
+folded long walls
+جدران طويلة مطوية
+Box with two round-eared lids
+علبة بغطائين بودان مدورة
+Boxes in one row
+علب في صف واحد
+Boxes in two rows
+علب في صفين
+Burger box
+علبة برجر
+Cans in one row
+كانز في صف واحد
+open ends
+نهايات مفتوحة
+sunken top
+سقف غاطس
+Cans in two rows
+كانز في صفين
+Card folded in three
+كارت مطوي تلاتة
+Card for a disc
+كارت لأسطوانة
+two panels
+وشين
+Carrier bag with cord handles
+شنطة بحبل
+Carrier bag with cut-out handles
+شنطة بإيد مقصوصة
+Carrying box with gable top
+علبة شيل بسقف جمالون
+Case for a disc
+غلاف أسطوانة
+three panels
+تلات أوش
+Channel
+مجرى
+Channel with short ends
+مجرى بنهايات قصيرة
+Claw lock top
+قفلة خطاف من فوق
+slotted bottom
+قاع مشقوق
+crash-lock
+قاع أوتوماتيك
+crash-lock with cover flap
+قاع أوتوماتيك بلسان تغطية
+full flap with claw lock
+لسان كامل بقفلة خطاف
+full overlap seal end
+قفلة لزق بتغطية كاملة
+open bottom
+مفتوحة من تحت
+recessed tuck end
+قفلة لسان غاطسة
+rosette
+قفلة وردة
+seal end with a short inner flap
+قفلة لزق بلسان داخلي قصير
+seal end with four short flaps
+قفلة لزق بأربع ألسنة قصيرة
+sealed webbed end
+قفلة كسرة ملزوقة
+snap-lock
+قاع عاشق
+tuck end
+قفلة لسان
+tuck end with slit lock
+قفلة لسان بشق تعشيق
+winged lid
+غطا بجناحات
+winged lid with dust flaps
+غطا بجناحات وألسنة تراب
+winged lid with dustproof flap
+غطا بجناحات ولسان مانع للتراب
+Column with four sides
+عمود بأربع أضلاع
+Column with six sides
+عمود بست أضلاع
+Column with three sides
+عمود بتلات أضلاع
+Counter card with easel back
+كارت كاونتر بسنادة
+Counter display with three steps
+استاند كاونتر بتلات درجات
+Counter display with two steps
+استاند كاونتر بدرجتين
+Counter display
+استاند كاونتر
+round header
+هيدر مدور
+slanted sides
+جوانب مايلة
+double front
+واجهة دوبل
+square header
+هيدر مربع
+straight sides
+جوانب مستقيمة
+long inner flaps
+ألسنة داخلية طويلة
+slotted top
+ألسنة مشقوقة من فوق
+tuck top
+لسان من فوق
+Crash-lock tray
+صينية بقاع أوتوماتيك
+open top
+مفتوحة من فوق
+claw lock
+قفلة خطاف
+full overlap top
+تغطية كاملة من فوق
+Crate with hand holes
+قفص بخروم إيد
+Cross divider
+فاصل متقاطع
+four cells
+أربع خانات
+Cross folder with hollow ends
+فولدر صليب بنهايات مفرغة
+Cross folder
+فولدر صليب
+full cover
+تغطية كاملة
+Divider across
+فاصل بالعرض
+Divider along
+فاصل بالطول
+Divider with folded ends
+فاصل بنهايات مطوية
+Divider
+فاصل
+nine cells
+تسع خانات
+thirty-five cells
+خمسة وتلاتين خانة
+twelve cells
+اتناشر خانة
+uneven cells
+خانات مش متساوية
+Double sleeve
+سليف دوبل
+Drawer box: sleeve and tray
+علبة درج: سليف وصينية
+Edge protector
+حماية حروف
+double inside
+دوبل من جوه
+double on both sides
+دوبل من الناحيتين
+double outside
+دوبل من بره
+glued corners
+أركان ملزوقة
+flat lid
+غطا مسطح
+lid with tongue lock
+غطا بقفلة خطاف
+spreading ends
+نهايات مفرودة لبره
+lid with two wings
+غطا بجناحين
+webbed corners
+أركان بكسرة
+Eight-sided cut-off pyramid
+هرم مقطوع بتمن أضلاع
+seal end with short flaps
+قفلة لزق بألسنة قصيرة
+Eight-sided drum with lid and base
+برميل بتمن أضلاع بغطا وقاعدة
+Eight-sided prism
+منشور بتمن أضلاع
+Eight-sided pyramid
+هرم بتمن أضلاع
+full overlap seal end base
+قاعدة بقفلة لزق وتغطية كاملة
+rosette base
+قاعدة بقفلة وردة
+seal end with short flaps base
+قاعدة بقفلة لزق وألسنة قصيرة
+Envelope C4
+ظرف C4
+opens on the short side
+بيتفتح من الضلع القصير
+Envelope C5
+ظرف C5
+Envelope C6
+ظرف C6
+Envelope DL
+ظرف DL
+Five-panel folder
+فولدر بخمس أوش
+short side flaps
+ألسنة جانبية قصيرة
+Five-sided cut-off pyramid
+هرم مقطوع بخمس أضلاع
+Five-sided prism
+منشور بخمس أضلاع
+tuck end with hang tab
+قفلة لسان بشماعة
+Five-sided pyramid
+هرم بخمس أضلاع
+tuck end base
+قاعدة بقفلة لسان
+Flaps folded in twice
+ألسنة مطوية مرتين لجوه
+Flat inlay
+حشو مسطح
+Flat wallet with a deep flap
+محفظة مفرودة بلسان عميق
+Flat wallet with tuck flap
+محفظة مفرودة بلسان قفل
+Flat-bottom bag
+كيس بقاع مسطح
+plain top
+من فوق سادة
+Floor display with 3 shelves
+استاند أرضي بـ 3 رفوف
+Floor display with 4 shelves
+استاند أرضي بـ 4 رفوف
+Floor display with 5 shelves
+استاند أرضي بـ 5 رفوف
+Folded card
+كارت مطوي
+Folder with a hinged lid and small ears
+فولدر بغطا مفصلي وودان صغيرة
+Folder with end flap
+فولدر بلسان نهاية
+Folder with long side tabs
+فولدر بألسنة جانبية طويلة
+full lid
+غطا كامل
+lids meet
+الأغطية بتتقابل
+Folder without end flap
+فولدر من غير لسان نهاية
+Food bag
+كيس أكل
+Food tray with sloping walls
+صينية أكل بجدران مايلة
+folds flat
+بتتطبق مفرودة
+glued webbed corners
+أركان بكسرة ملزوقة
+locking tabs
+ألسنة تعشيق
+tuck lid with double front
+غطا لسان بواجهة دوبل
+tuck lid
+غطا لسان
+open corners
+أركان مفتوحة
+Four-sided cut-off pyramid
+هرم مقطوع بأربع أضلاع
+Four-sided pyramid
+هرم بأربع أضلاع
+Frame and a strip across it
+إطار وشريط بعرضه
+Frame open at one corner
+إطار مفتوح من ركن
+Frame that closes in the middle
+إطار بيقفل في النص
+Frame with a gap
+إطار بفراغ
+Frame with a short last side
+إطار بآخر ضلع قصير
+Full lid
+غطا كامل
+ends with flanges
+نهايات بشفايف
+Full overlap slotted box
+علبة مشقوقة بتغطية كاملة
+Full overlap
+تغطية كاملة
+inner flaps meet
+الألسنة الداخلية بتتقابل
+Glued tray that folds flat inwards
+صينية ملزوقة بتتطبق لجوه
+Glued tray that folds flat
+صينية ملزوقة بتتطبق مفرودة
+separate corners
+أركان منفصلة
+tabs on the long walls
+ألسنة على الجدران الطويلة
+Greeting card
+كارت معايدة
+gate fold
+طي بوابة
+Half pallet tray
+صينية نص باليتة
+Half slotted box with a lid
+علبة نص مشقوقة بغطا
+Half slotted box
+علبة نص مشقوقة
+Hinged lid pack
+علبة بغطا مفصلي
+Hollow edge protector with middle walls
+حماية حروف مفرغة بجدران في النص
+Inlay with four side panels
+حشو بأربع أوش جانبية
+Inlay with two side panels
+حشو بوشين جانبيين
+Inner flaps meet
+الألسنة الداخلية بتتقابل
+Layer pad
+فاصل طبقات
+Leaflet holder A4
+حامل فلاير A4
+Leaflet holder A5
+حامل فلاير A5
+Leaflet holder DL
+حامل فلاير DL
+Leaflet with three panels
+فلاير بتلات أوش
+folded in
+مطوي لجوه
+zigzag
+زجزاج
+Lid and base
+غطا وقاعدة
+corners fold flat
+الأركان بتتطبق مفرودة
+corners fold flat inwards
+الأركان بتتطبق لجوه
+double end walls
+جدران نهاية دوبل
+full depth
+عمق كامل
+full depth lid
+غطا بعمق كامل
+hook corners
+أركان بخطاف
+low lid
+غطا واطي
+stitched or taped corners
+أركان متدبسة أو بشريط
+tabs on different walls
+ألسنة على جدران مختلفة
+webbed corners outside
+أركان بكسرة من بره
+Lids that meet
+أغطية بتتقابل
+Liner
+بطانة
+gap in the lid
+فراغ في الغطا
+gap in the long lid
+فراغ في الغطا الطويل
+Loose tray insert
+حشو صينية منفصل
+Mailer with a deep lid
+علبة شحن بغطا عميق
+Mailer with locking lid
+علبة شحن بغطا بيعشق
+One-piece folder
+فولدر قطعة واحدة
+double bottom
+قاع دوبل
+tuck front
+لسان من قدام
+Open sleeve for display
+سليف مفتوح للعرض
+Open top with a folded rim
+مفتوحة من فوق بحرف مطوي
+Oval column
+عمود بيضاوي
+Overlap slotted box
+علبة مشقوقة بتغطية
+Overlapping lids
+أغطية فوق بعض
+Pad for the top and bottom
+فاصل لفوق وتحت
+Pad with braced hollow feet
+فاصل برجول مفرغة مدعمة
+Pad with ends folded twice
+فاصل بنهايات مطوية مرتين
+Pad with folded ends
+فاصل بنهايات مطوية
+Pad with hollow feet
+فاصل برجول مفرغة
+Pad with stepped ends
+فاصل بنهايات مدرجة
+Pad with triangular feet
+فاصل برجول مثلثة
+Pad with triangular folds
+فاصل بطيات مثلثة
+Pad with zigzag ends
+فاصل بنهايات زجزاج
+Pallet hood
+غطا باليتة
+Pallet skirt
+جوانب باليتة
+three sides
+تلات جوانب
+Pillow pack
+علبة بيلو
+long and flat
+طويل ومسطح
+small and deep
+صغير وغويط
+Platform for five bottles
+قاعدة لخمس زجاجات
+Platform for three bottles
+قاعدة لتلات زجاجات
+Produce tray that folds flat
+صينية خضار بتتطبق مفرودة
+Produce tray with corner posts
+صينية خضار بأعمدة أركان
+Produce tray with webbed corner posts
+صينية خضار بأعمدة أركان بكسرة
+Quarter pallet tray
+صينية ربع باليتة
+Raised pad with hollow feet outside
+فاصل مرفوع برجول مفرغة من بره
+Raised pad with spiral feet
+فاصل مرفوع برجول حلزونية
+Ready-glued box with a cap lid
+علبة ملزوقة جاهزة بغطا كاب
+Ready-glued box with tuck lid
+علبة ملزوقة جاهزة بغطا لسان
+Ready-glued box with tuck lid and ears
+علبة ملزوقة جاهزة بغطا لسان وودان
+Ready-glued box
+علبة ملزوقة جاهزة
+lid as deep as the base
+غطا بعمق القاعدة
+Ready-glued tray with folded long walls
+صينية ملزوقة جاهزة بجدران طويلة مطوية
+Regular slotted box
+علبة كرتونة عادية
+Reverse tuck end
+لسانين عكس بعض
+Scoop for fries
+علبة بطاطس
+Scoop for popcorn
+علبة فشار
+same height all around
+نفس الارتفاع من كل ناحية
+Seam in the middle of the long side
+اللحام في نص الضلع الطويل
+Seam in the middle of the short side
+اللحام في نص الضلع القصير
+Shelf-ready tray
+صينية جاهزة للرف
+low front
+واجهة واطية
+Short flaps with a gap
+ألسنة قصيرة بفراغ
+Shoulder box: base
+علبة بكتف: قاعدة
+neck and lid
+رقبة وغطا
+Single card
+كارت مفرد
+lid glued over three sides
+غطا ملزوق على تلات جوانب
+lid with three flaps
+غطا بتلات ألسنة
+lid glued over the front
+غطا ملزوق على الواجهة
+lid with webbed corners
+غطا بأركان كسرة
+hook lock
+قفلة شنكل
+hook lock with dust flaps
+قفلة شنكل بألسنة تراب
+no glue
+من غير لزق
+Six-sided bin
+سلة بست أضلاع
+Six-sided cut-off pyramid
+هرم مقطوع بست أضلاع
+Six-sided prism
+منشور بست أضلاع
+Six-sided pyramid
+هرم بست أضلاع
+Slanted compartments
+خانات مايلة
+Sleeve
+سليف
+Sleeve around the height
+سليف حوالين الارتفاع
+Sleeve around the length
+سليف حوالين الطول
+Sleeve around the width
+سليف حوالين العرض
+Sleeve with a base and a lid
+سليف بقاعدة وغطا
+Slipcase for books
+جراب كتب
+Slotted top
+ألسنة مشقوقة من فوق
+ends with top flaps
+نهايات بألسنة علوية
+Small gift bag with cord handles
+شنطة هدايا صغيرة بحبل
+Spacer with two hollow ends
+فاصل بنهايتين مفرغتين
+Square bin with header
+سلة مربعة بهيدر
+Square envelope
+ظرف مربع
+Square tube with a double side
+أنبوبة مربعة بضلع دوبل
+Standing figure with easel back
+مجسم واقف بسنادة
+Star edge protector
+حماية حروف نجمة
+Straight tuck end
+لسانين في نفس الناحية
+Table tent
+حامل ترابيزة
+Tall bag with cut-out handles
+شنطة طويلة بإيد مقصوصة
+Three compartments
+تلات خانات
+Three-panel table stand
+حامل ترابيزة بتلات أوش
+Three-sided cut-off pyramid
+هرم مقطوع بتلات أضلاع
+Three-sided prism
+منشور بتلات أضلاع
+seal end with header
+قفلة لزق بهيدر
+Three-sided pyramid
+هرم بتلات أضلاع
+Tray with a hinged glued cover
+صينية بغلاف مفصلي ملزوق
+Tray with a rim on four sides
+صينية بحرف على أربع جوانب
+Tray with double end walls
+صينية بجدران نهاية دوبل
+Tray with double long walls
+صينية بجدران طويلة دوبل
+floor strips
+شرايط أرضية
+Tray with end covers
+صينية بأغلفة نهاية
+Tray with end lids and ears
+صينية بأغطية نهاية وودان
+Tray with folded end walls
+صينية بجدران نهاية مطوية
+Tray with folded long wall and a flap
+صينية بجدار طويل مطوي ولسان
+Tray with four double walls
+صينية بأربع جدران دوبل
+Tray with four hollow walls
+صينية بأربع جدران مفرغة
+Tray with hook corners
+صينية بأركان خطاف
+Tray with lid and dust flaps
+صينية بغطا وألسنة تراب
+Tray with side covers
+صينية بأغلفة جانبية
+Tray with webbed corners
+صينية بأركان كسرة
+Tray
+صينية
+tabs on the short walls
+ألسنة على الجدران القصيرة
+Tuck lid tray
+صينية بغطا لسان
+double end walls and ears
+جدران نهاية دوبل وودان
+Tuck lid
+غطا لسان
+Tuck lids on one panel
+غطائين لسان على وش واحد
+Tuck lids on opposite panels
+غطائين لسان على وشين متقابلين
+Tuck top
+لسان من فوق
+Two boxes with snap-lock bottoms
+علبتين بقاع عاشق
+Two cells
+خانتين
+Two cells with a double middle wall
+خانتين بجدار دوبل في النص
+Two compartments
+خانتين
+Two crossed strips
+شريطين متقاطعين
+folded ends
+نهايات مطوية
+slit lock
+تعشيق بشق
+webs outside
+الكسرات بره
+Two half slotted boxes
+علبتين نص مشقوقة
+Two sleeves
+سليفين
+one inside the other
+واحدة جوه التانية
+rim and length
+الحرف والطول
+rim and width
+الحرف والعرض
+width and length
+العرض والطول
+Wallet with a spine
+محفظة بكعب
+Webbed box
+علبة بكسرات
+Webbed ends
+نهايات بكسرة
+no cuts
+من غير قصات
+Wide gift bag with cord handles
+شنطة هدايا عريضة بحبل
+Wrap with a ring
+غلاف بحلقة
+Wrap with a ring that has end flaps
+غلاف بحلقة وألسنة نهاية
+Wrap-around box
+علبة لف
+minute
+دقيقة
+hour
+ساعة
+day
+يوم
+week
+أسبوع
+month
+شهر
+top
+فوق
+bottom
+تحت
+minutes
+دقايق
+hours
+ساعات
+days
+أيام
+weeks
+أسابيع
+months
+شهور
+{} minutes ago
+من {} دقيقة
+{} hours ago
+من {} ساعة
+{} days ago
+من {} يوم
+{} weeks ago
+من {} أسبوع
+{} months ago
+من {} شهر
+mm
+مم
+{} mm
+{} مم
+g/m²
+جم/م²
+{} g/m²
+{} جم/م²
+{} m
+{} م
+{} cm²
+{} سم مربع
+around
+حوالين السلندر
+boxes
+علبة
+sheets
+فرخ
+kg
+كجم
+Dust flaps
+ألسنة التراب
+Tuck flaps
+ألسنة القفل
+Lids
+الأغطية
+Glue flaps
+ألسنة اللزق
+Side panels
+الجوانب
+Main panel
+الوش الأساسي
+Main panels
+الأوش الأساسية
+Side panel
+الجنب
+Side walls
+الجدران الجانبية
+Side flaps
+الألسنة الجانبية
+End flaps
+ألسنة النهاية
+Outer flaps
+الألسنة الخارجية
+Inner flaps
+الألسنة الداخلية
+Bottom flaps
+ألسنة القاع
+Side bottom flaps
+ألسنة القاع الجانبية
+Inner walls
+الجدران الداخلية
+Outer walls
+الجدران الخارجية
+Corner tabs
+ألسنة الأركان
+Lid flaps
+ألسنة الغطا
+Locking tabs
+ألسنة التعشيق
+Corner webs
+كسرات الأركان
+Inner seal flaps
+ألسنة اللزق الداخلية
+Outer seal flaps
+ألسنة اللزق الخارجية
+Petals
+ورق الوردة
+Wings
+الجناحات
+{} panels
+{} أوش
+Options
+اختيارات
+MP4 film
+فيديو MP4
+top left
+فوق شمال
+top right
+فوق يمين
+bottom left
+تحت شمال
+bottom right
+تحت يمين
+middle
+النص
+2 rows
+صفين
+2 columns
+عمودين
+{} m²
+{} متر مربع
+Ctrl+D L means: hold Ctrl and press D, then L. Click a shortcut to change it.
+معنى Ctrl+D L إنك تدوس Ctrl مع D وبعدها L. دوس على الاختصار عشان تغيره.
+2 minutes ago
+من دقيقتين
+3 minutes ago
+من 3 دقايق
+4 minutes ago
+من 4 دقايق
+5 minutes ago
+من 5 دقايق
+6 minutes ago
+من 6 دقايق
+7 minutes ago
+من 7 دقايق
+8 minutes ago
+من 8 دقايق
+9 minutes ago
+من 9 دقايق
+10 minutes ago
+من 10 دقايق
+2 hours ago
+من ساعتين
+3 hours ago
+من 3 ساعات
+4 hours ago
+من 4 ساعات
+5 hours ago
+من 5 ساعات
+6 hours ago
+من 6 ساعات
+7 hours ago
+من 7 ساعات
+8 hours ago
+من 8 ساعات
+9 hours ago
+من 9 ساعات
+10 hours ago
+من 10 ساعات
+2 days ago
+من يومين
+3 days ago
+من 3 أيام
+4 days ago
+من 4 أيام
+5 days ago
+من 5 أيام
+6 days ago
+من 6 أيام
+7 days ago
+من 7 أيام
+8 days ago
+من 8 أيام
+9 days ago
+من 9 أيام
+10 days ago
+من 10 أيام
+A cut in the shape of a J. Two flaps with it hook into each other.
+قطع على شكل حرف J. اللسانين بيشبكوا في بعض.
+A folding leg that holds up a card. The narrow strip is glued to the back of it.
+رجل بتتفتح وتسند الكارت. الشريط الرفيع بيتلزق في ضهره.
+A hooked tongue goes into two slits. Opens and closes many times.
+لسان بخطاف بيدخل في شقين. بيفتح ويقفل كتير.
+A plain panel that hangs on the one before it. Folders, trays and pads are rows of these.
+وش سادة متعلق في اللي قبله. الفولدرات والصواني والحشوات صفوف منه.
+A row of slits that the tabs of a shelf go into.
+صف شقوق بتدخل فيها ألسنة الرف.
+A single rectangle, for trays, sheets and lids.
+مستطيل واحد، للصواني والأفرخ والأغطية.
+A tube and two ends that are glued or stitched into it.
+ماسورة ونهايتين بيتلزقوا أو يتدبسوا جواها.
+An invisible line at a distance. Attach a second piece, such as a lid, to it.
+خط مخفي على مسافة. ركّب عليه قطعة تانية زي الغطا.
+Any number of equal panels side by side.
+أي عدد من الأوش المتساوية جنب بعض.
+Body of a glued carton: front, side, back, side.
+جسم علبة ملزوقة: وش، جنب، ضهر، جنب.
+Body with a lid, ends with a top flap
+جسم بغطا، ونهايات بلسان فوق
+Body with a tuck lid, ends with a top flap
+جسم بغطا لسان، ونهايات بلسان فوق
+Book wrap with tuck ends
+غلاف كتاب بنهايات لسان
+Both long flaps cover the whole end. The one that closes last has ears that go inside.
+اللسانين الطوال بيغطوا الفتحة كلها. اللي بيقفل في الآخر ليه ودان بتدخل جوه.
+Bottom flap of a wrap. Its heads go into the slots of the other flap, without glue.
+لسان قاع الغلاف. رءوسه بتدخل في شقوق اللسان التاني من غير لزق.
+Bottom flap of a wrap. The heads of the other flap go into its slots.
+لسان قاع الغلاف. رءوس اللسان التاني بتدخل في شقوقه.
+Bottom flap whose corner is glued to the next flap, so that the bottom opens by itself.
+لسان قاع ركنه ملزوق في اللي جنبه، فالقاع بيتفتح لوحده.
+Bottom flaps make six cells
+ألسنة القاع بتعمل ست خانات
+Bottom of a tray whose corners are cut off. Attach walls to its eight sides.
+قاع صينية أركانها مقطوعة. ركّب جدران على التمن أضلاع.
+Bottom with any number of equal sides, for trays with corners that aren't square.
+قاع بأي عدد أضلاع متساوية، للصواني اللي أركانها مش قايمة.
+Bottom with cells
+قاع بخانات
+Box with a divider in the middle
+علبة بفاصل في النص
+Box with folded corners, lids meet
+علبة بأركان مطوية، الغطيان بيتقابلوا
+CC is the size of the cut corners, LH0 the height of the lid and the base.
+CC مقاس الأركان المقطوعة، وLH0 ارتفاع الغطا والقاعدة.
+Can tray, closed, with holes
+صينية كانز مقفولة بخروم
+Can tray, holes in the lids
+صينية كانز، خروم في الغطيان
+Carrier strip with cups
+شريط شيل بأماكن للأكواب
+Cell wall
+جدار خانة
+Cell wall height
+ارتفاع جدار الخانة
+Cells
+الخانات
+Corner cut
+قطع الركن
+Corner post with double legs
+زاوية حماية برجلين دوبل
+Corrugated body whose seam is in the middle of a panel instead of on a corner. Inside dimensions.
+جسم مضلع اللزق فيه في نص الوش مش على الركن. المقاسات من جوه.
+Crash-lock bottom that makes six cells
+قاع أوتوماتيك بيعمل ست خانات
+Crash-lock bottom with a divider
+قاع أوتوماتيك بفاصل
+Crash-lock box that becomes a display
+علبة قاع أوتوماتيك بتتحول لاستاند
+Crate with round holes and hand holes
+قفص بخروم مدورة وفتحات إيد
+Crate with webbed ends and double long walls
+قفص بنهايات كسرة وجدران طويلة دوبل
+Crate with webbed ends, folded over
+قفص بنهايات كسرة مطوية
+Cross folder, lids on four sides
+فولدر صليب، غطيان على الأربع جهات
+Cross wall
+جدار عرضي
+Cross walls
+الجدران العرضية
+Cut {} of the long strip and {} of the short one.
+اقطع {} من الشريط الطويل و{} من القصير.
+Depth of the lip
+عمق الشفة
+Display
+استاند
+Dust flap beside a lid.
+لسان تراب جنب الغطا.
+Ear
+ودن
+Eight sides in a row
+تمن أضلاع في صف
+Eight-sided drum, corners locked without glue
+برميل بتمن أضلاع، أركانه بتقفل من غير لزق
+Ends on the front and back wall, deep tuck
+النهايات على الوش والضهر، لسان غويط
+Ends on the front and back wall, tuck lid
+النهايات على الوش والضهر، غطا لسان
+Ends set in, flanges outwards
+نهايات داخلة، شفايفها لبره
+Every flap has a second fold, which makes a frame inside the box.
+كل لسان ليه طية تانية بتعمل برواز جوه العلبة.
+Extra panel folded inwards behind a front.
+وش زيادة مطوي لجوه ورا الواجهة.
+First panel of a frame, a sleeve or a display that stands on its edge.
+أول وش في برواز أو سليف أو استاند واقف على حرفه.
+Five flaps: the first and the last one make one flap together.
+خمس ألسنة: الأول والأخير مع بعض بيعملوا لسان واحد.
+Flaps stand up inside as rails
+الألسنة بتقف جوه زي القضبان
+Folds over itself and locks into slots in the bottom.
+بيتطوي على نفسه ويقفل في شقوق القاع.
+Four flaps that are glued shut.
+أربع ألسنة بيتقفلوا باللزق.
+Four flaps with slots between them.
+أربع ألسنة بينهم شقوق.
+Front of a mailer lid. The two ears slide between the double walls.
+واجهة غطا علبة الشحن. الودنين بيدخلوا بين الجدران الدوبل.
+Full bottom with side liners
+قاع كامل ببطانة للجناب
+Full double bottom with liners
+قاع دوبل كامل ببطانة
+Full double lids, ears on the outer ones
+غطيان دوبل كاملة، اللي بره بودان
+Full flaps, one with ears
+ألسنة كاملة، واحد بودان
+GT is the grey board thickness. Every shell gets its own paper.
+GT سمك الكرتون الرمادي. كل قطعة ليها ورقها.
+Glued block of layers
+بلوك طبقات ملزوق
+Glued bottom that opens by itself when the box is squeezed.
+قاع ملزوق بيتفتح لوحده لما تضغط العلبة.
+Glued bottom that opens by itself. The long flaps go on and stand up as a divider, and the short ones can stand up too.
+قاع ملزوق بيتفتح لوحده. الألسنة الطويلة بتكمل وتقف كفاصل، والقصيرة ممكن تقف كمان.
+Glued to the neighbouring wall of a tray.
+بيتلزق في الجدار اللي جنبه في الصينية.
+Goes in the front wall, under its top edge.
+بيتحط في الجدار الأمامي تحت حرفه اللي فوق.
+Goes in the wall beside a corner tab with a hook.
+بيتحط في الجدار اللي جنب لسان الركن أبو خطاف.
+HH is the height of the body, HB of the base, SL of the shelf edges, HT of the header.
+HH ارتفاع الجسم، وHB القاعدة، وSL حروف الرفوف، وHT الهيدر.
+HT is the height of the header.
+HT ارتفاع الهيدر.
+Half circle cut out of an edge.
+نص دايرة مقطوعة من الحرف.
+Height that stays at the back
+الارتفاع اللي بيفضل ورا
+Height that stays at the front
+الارتفاع اللي بيفضل قدام
+Hinged cover.
+غطا بمفصلة.
+Hook cut
+قطع خطاف
+Hook distance from the edge
+بعد الخطاف عن الحرف
+Inner bottom
+القاع الداخلي
+Inner lid
+الغطا الداخلي
+Inside dimensions. The board thickness is added at each score.
+المقاسات من جوه. سمك الكرتون بيتضاف عند كل ريجا.
+Joins the first panel to the last one.
+بيوصل أول وش بآخر وش.
+Joins two walls of a tray without a cut. It folds in half and lies inside the wall.
+بيوصل جدارين في الصينية من غير قطع. بيتطوي نصين وينام جوه الجدار.
+LH0 is the height of the caps.
+LH0 ارتفاع الغطيان.
+LH0 is the height of the lid and the base.
+LH0 ارتفاع الغطا والقاعدة.
+LH0 is the height of the lid.
+LH0 ارتفاع الغطا.
+Lets a glued tray fold flat. It sits in the wall beside the corner.
+بيخلي الصينية الملزوقة تتطبق. مكانه في الجدار جنب الركن.
+Lid and base, double walls folded in
+غطا وقاعدة، جدران دوبل مطوية لجوه
+Lid and base, locked double walls
+غطا وقاعدة، جدران دوبل بتقفل
+Lid front that goes inside the box.
+واجهة الغطا اللي بتدخل جوه العلبة.
+Lid with a tuck and two dust flaps.
+غطا بلسان ولسانين تراب.
+Lid with any number of equal sides. More flaps can be attached to its free sides.
+غطا بأي عدد أضلاع متساوية. ممكن تركب ألسنة على أضلاعه الفاضية.
+Lid wrap and three walls with rims
+غلاف بغطا وتلات جدران بشفايف
+Lies over the goods, under the lid.
+بينام فوق البضاعة وتحت الغطا.
+Liner height
+ارتفاع البطانة
+Locks into a slit in the front wall.
+بيقفل في شق في الجدار الأمامي.
+Locks two walls of a tray without glue. The hook goes through a slit in the other wall.
+بيقفل جدارين في الصينية من غير لزق. الخطاف بيعدي من شق في الجدار التاني.
+Long drum with cut corners
+برميل طويل بأركان مقطوعة
+NC is the number of goods in a row, NR the rows, DM the size of one, HP its height.
+NC عدد القطع في الصف، وNR الصفوف، وDM مقاس القطعة، وHP ارتفاعها.
+No cuts at the corners, so nothing leaks. The fin is sealed and laid flat.
+مفيش قطع في الأركان، فمفيش تسريب. الزعنفة بتتلحم وتتفرد.
+One curved flap for each panel. They catch each other in the middle.
+لسان منحني لكل وش. بيشبكوا في بعض في النص.
+One strip of a partition, slotted half way.
+شريط واحد من الفاصل، مشقوق لحد النص.
+One-piece folder with hook locks
+فولدر قطعة واحدة بقفلات خطاف
+One-piece wrap with inner ends
+غلاف قطعة واحدة بنهايات جوه
+Open on the side where the books go in.
+مفتوح من الناحية اللي الكتب بتدخل منها.
+Openings for cups
+فتحات للأكواب
+Openings in a wall, from fold to fold. The curved lips above and below hold cups or bottles.
+فتحات في الجدار من ريجا لريجا. الشفايف المنحنية فوق وتحت بتمسك الأكواب أو الزجاجات.
+Openings on a fold for the rims of cans or jars, so that they can't slide out.
+فتحات على الريجا لحروف الكانز أو البرطمانات، عشان ما تتزحلقش بره.
+Outer bottom
+القاع الخارجي
+Oval grip. Attach it to the top edge of a panel.
+فتحة إيد بيضاوي. ركّبها على حرف الوش من فوق.
+PD is the depth of the curve: a deeper one makes a rounder column.
+PD عمق المنحنى: كل ما زاد العمود بقى مدور أكتر.
+Panel with cut corners
+وش بأركان مقطوعة
+Perforated line around a box. The part above it comes off, and the box becomes a display.
+خط تخريم حوالين العلبة. اللي فوقه بيتشال والعلبة تبقى استاند.
+Plain flap with slanted sides.
+لسان سادة بجوانب مايلة.
+Post
+قايم
+Pushing the curved ends in makes both panels bulge. Pillow packs and oval columns are made of it.
+لما تزق النهايات المنحنية لجوه الوشين بينفخوا. منه علب البيلو والأعمدة البيضاوي.
+Rolled block with a step
+بلوك ملفوف بدرجة
+Rounded window in a panel.
+شباك بأركان مدورة في الوش.
+Rows of round holes for bottle necks, with small cuts that let them grip.
+صفوف خروم مدورة لرقاب الزجاجات، بقطعات صغيرة تخليها تمسك.
+SH is the height of a step.
+SH ارتفاع الدرجة.
+SL is how far the walls lean out for each millimetre of height.
+SL ميل الجدران لبره مع كل مللي ارتفاع.
+Side liner
+بطانة جانبية
+Side wall that is higher at one end.
+جدار جانبي أعلى من طرف.
+Sides that lean in towards the top, for pyramids and cups. A top side of 0 makes a point.
+أضلاع بتميل لجوه من فوق، للأهرام والأكواب. لو الضلع اللي فوق 0 بيبقى سن.
+Six-sided liner with folded rims
+بطانة بست أضلاع وشفايف مطوية
+Sleeve around a panel with cut corners. The slanted sides stand between the straight ones.
+سليف حوالين وش أركانه مقطوعة. الأضلاع المايلة بين العدلة.
+Sleeve between two caps with double ends
+سليف بين غطيان بنهايات دوبل
+Sleeve hooked into two caps
+سليف شابك في غطيان
+Sloping roof with a carrying handle.
+سقف مايل بإيد للشيل.
+Slotted box between two caps
+علبة كرتونة بين غطيان
+Small flap on a side of a lid, with slanted ends so that neighbours don't meet.
+لسان صغير على ضلع الغطا، أطرافه مايلة عشان ما يخبطش في اللي جنبه.
+Stacking
+الرص
+Stacking notch
+تفريغة الرص
+Stacking tab
+لسان الرص
+Stacking tray with corner flaps
+صينية بتترص بألسنة أركان
+Stacking tray, double end walls
+صينية بتترص، نهاياتها دوبل
+Standard hanging hole for a shop hook.
+خرم تعليق قياسي لخطاف العرض.
+Stands up above the fold at the top of a double wall and goes into the notch of the tray above it.
+بيطلع فوق الريجا في أعلى الجدار الدوبل ويدخل في تفريغة الصينية اللي فوقه.
+Straight panel. More parts can be attached on its three free sides.
+وش عدل. ممكن تركب أجزاء على التلات حروف الفاضية.
+Strip between two openings
+الشريط بين فتحتين
+Strips along the top edge that are folded flat inside.
+شرايط على الحرف اللي فوق بتتطوي وتنام جوه.
+Tab height
+ارتفاع اللسان
+Tab width
+عرض اللسان
+Takes the stacking tab of the tray below it.
+بياخد لسان الرص بتاع الصينية اللي تحته.
+Tall back wall with a rounded header for a display.
+ضهر عالي بهيدر مدور للاستاند.
+Tear line for a display front
+خط نزع لواجهة الاستاند
+The 1-2-3 bottom: four flaps that lock without glue.
+قاع 1-2-3: أربع ألسنة بيقفلوا من غير لزق.
+The body and two ends that are glued or stitched to it.
+الجسم ونهايتين بيتلزقوا أو يتدبسوا فيه.
+The bottom flaps go in and stand up again. They slide into each other and make cells for bottles or jars.
+ألسنة القاع بتدخل وتقف تاني. بيتعشقوا في بعض ويعملوا خانات للزجاجات أو البرطمانات.
+The case closes with a flap on the front, usually with magnets.
+العلبة بتقفل بقلاب على الوش، وغالبًا بمغناطيس.
+The common shipping box. The outer flaps meet in the middle.
+كرتونة الشحن العادية. الألسنة اللي بره بيتقابلوا في النص.
+The corners are higher than the middle, so that trays can be stacked and air gets in.
+الأركان أعلى من النص، عشان الصواني تترص والهوا يدخل.
+The crease in the middle of a side that lets the bag fold flat. Attach it to the top edge.
+الريجا اللي في نص الجنب وبتخلي الشنطة تتطبق. ركّبها على الحرف اللي فوق.
+The diagonal creases are in the long walls.
+الريجا المايلة في الجدران الطويلة.
+The dust flaps are slit at the fold, so the lid clicks in and stays shut.
+ألسنة التراب مشقوقة عند الريجا، فالغطا بيتك ويفضل مقفول.
+The end pieces stand inside the wrap.
+قطع النهايات بتقف جوه الغلاف.
+The first flap covers the whole bottom and carries two liners that stand up inside the short sides.
+أول لسان بيغطي القاع كله وعليه بطانتين بيقفوا جوه الجناب القصيرة.
+The flaps meet in the middle and go down again, which makes a frame inside the box.
+الألسنة بتتقابل في النص وتنزل تاني، فبتعمل برواز جوه العلبة.
+The flaps stop short of the middle and stand up inside the box.
+الألسنة بتقف قبل النص وتقوم جوه العلبة.
+The fold angles can be changed one by one in 3D.
+زوايا الطي بتتغير واحدة واحدة في الـ 3D.
+The front of the lid is folded over itself, so its edge is smooth and strong.
+واجهة الغطا مطوية على نفسها، فحرفها ناعم وقوي.
+The lid has a wing on each side that goes inside the box together with the tuck.
+الغطا ليه جناح في كل ناحية بيدخل جوه العلبة مع اللسان.
+The lid sits below the edge and leaves a cushion of air above it.
+الغطا بينزل تحت الحرف ويسيب فراغ حماية فوقه.
+The panel across from the lid goes up as a header. The lid is glued to it with a strip.
+الوش اللي قصاد الغطا بيطلع هيدر. الغطا بيتلزق فيه بشريط.
+The panel across from the lid goes up into a tab with a euro hole.
+الوش اللي قصاد الغطا بيطلع لسان بخرم يورو.
+The panel goes on above the box, with a euro hole for a shop hook.
+الوش بيكمل فوق العلبة بخرم يورو لخطاف العرض.
+The part above the perforated line comes off, and the lid stands up behind the goods.
+اللي فوق خط التخريم بيتشال، والغطا بيقف ورا البضاعة.
+The rim is folded inside and makes the top edge strong.
+الشفة بتتطوي لجوه وتقوي الحرف اللي فوق.
+The rims of the caps go in behind the flaps of the sleeve. LH0 is the height of the caps.
+شفايف الغطيان بتدخل ورا ألسنة السليف. LH0 ارتفاع الغطيان.
+The seam goes on as a divider across the box and is glued to the other long side.
+وش اللزق بيكمل فاصل بعرض العلبة ويتلزق في الجنب الطويل التاني.
+The short flaps make cross walls
+الألسنة القصيرة بتعمل جدران عرضية
+The top edge is folded inside all around, with holes for a cord.
+الحرف اللي فوق مطوي لجوه من كل ناحية، بخروم للحبل.
+Thick wall with air inside, for gift boxes and trays that need to look solid.
+جدار تخين مفرغ من جوه، لعلب الهدايا والصواني اللي لازم شكلها يبان متين.
+Tray with a rim and folded rim corners
+صينية بشفة وأركان شفة مطوية
+Tray with a rim and wrapped ends
+صينية بشفة ونهايات ملفوفة
+Tray with cut corners
+صينية بأركان مقطوعة
+Tray with double long walls and inner tabs
+صينية بجدران طويلة دوبل وألسنة جوه
+Tray with hooked ends and tuck lid
+صينية بنهايات خطاف وغطا لسان
+Tray with lid and folded side flaps
+صينية بغطا وألسنة جانبية مطوية
+Tray with lids and ears
+صينية بغطيان وودان
+Tray with rims held by the ends
+صينية بشفايف النهايات بتمسكها
+Tube with ends set in
+ماسورة بنهايات داخلة
+Tube with ends set in, double flanges
+ماسورة بنهايات داخلة، شفايف دوبل
+Tuck lid tray with side flaps
+صينية بغطا لسان وألسنة جانبية
+Two crash-lock boxes, one over the other
+علبتين قاع أوتوماتيك، واحدة فوق التانية
+Two equal parts that face each other. PO is the width of the posts.
+قطعتين زي بعض قصاد بعض. PO عرض القوايم.
+Two halves with hollow posts at the ends
+نصين بقوايم مفرغة في النهايات
+Two panels on a curved bottom, for fries and popcorn. The sides are glued.
+وشين على قاع منحني، للبطاطس والفشار. الجناب بتتلزق.
+Two perforated lines with a thumb tab.
+خطين تخريم بلسان للصباع.
+Two shells of grey board and the paper for each. GT is the grey board thickness, TN the turn-in.
+قطعتين كرتون رمادي وورق لكل واحدة. GT سمك الكرتون، وTN التنية.
+Two slits in a wall for the hooks of the walls beside it.
+شقين في الجدار لخطاطيف الجدران اللي جنبه.
+Upright slits
+شقوق واقفة
+W0 is the width of the card. The strip of the leg is glued to its back.
+W0 عرض الكارت. شريط الرجل بيتلزق في ضهره.
+Wall height
+ارتفاع الجدار
+Webbed corners, locked double walls
+أركان كسرة، جدران دوبل بتقفل
+Webbed corners, walls folded in
+أركان كسرة، جدران مطوية لجوه
+Width of the top of the wall
+عرض أعلى الجدار
+Wrap with a lid on the short side
+غلاف بغطا على الجنب القصير
+Wrap with two end pieces
+غلاف بقطعتين للنهايات
+# The easy view
+First side, comes off
+الجنب الأول، بيتشال
+Front of the display
+وش الاستاند
+Second side, comes off
+الجنب التاني، بيتشال
+Board type
+نوع الكرتون
+{} g
+{} جم
+Box size
+مقاس العلبة
+Easy view
+الشاشة السهلة
+Five steps with only what they need.
+خمس خطوات، وفي كل خطوة اللي تحتاجه بس.
+All tools
+كل الأدوات
+Shows every drawing, die and machine tool
+يظهر كل أدوات الرسم والفورمة والماكينات
+Sheet and cost
+الفرخ والتكلفة
+Files
+الملفات
+Next: {}
+التالي: {}
+Back to the box
+ارجع للعلبة
+All boxes
+كل العلب
+Hook hole
+خرم تعليق
+Round
+تدوير الركن
+Done
+تم
+Click to change the name
+اضغط لتغيير الاسم
+Rename
+تغيير الاسم
+What do you want to make?
+عاوز تعمـل إيه؟
+Search: pizza, gift, bottle
+ابحث: بيتزا، هدية، زجاجة
+Another thickness...
+سُمك تاني...
+Choose another box
+اختار علبة تانية
+Flaps and other sizes
+الألسنة وباقي المقاسات
+Change size
+تغيير مقاس
+Change board
+تغيير الكرتون
+Back to the whole box
+ارجع للعلبة كلها
+This part follows the size of the box.
+الجزء ده ماشي مع مقاس العلبة.
+Change part
+تغيير جزء
+Back to the usual sizes
+ارجع للمقاسات العادية
+Crease
+ريجا
+Tear line
+خط تقطيع
+Circle
+دايرة
+Curve
+منحنى
+Picture
+صورة
+Selected objects
+العناصر المتحددة
+Change text
+تغيير النص
+Click a flap to change its sizes.
+اضغط على أي لسان لتغيير مقاساته.
+Drag a picture to move it. Drag its corners to change its size.
+اسحب الصورة لتحريكها، واسحب من أركانها لتغيير مقاسها.
+Add your artwork
+ضيف تصميمك
+Add another picture
+ضيف صورة تانية
+A PDF, AI, SVG, PNG or JPEG. It covers the whole box, and you can move it after that. You can also drop the file on the window.
+ملف PDF أو AI أو SVG أو PNG أو JPEG. بيغطي العلبة كلها، وتقدر تحركه بعد كده. وممكن ترمي الملف على الشاشة على طول.
+No artwork yet?
+لسه مفيش تصميم؟
+Take the flat box into your design program as a template, draw on it, save it as a PDF, and add it here.
+خد العلبة المفرودة كقالب في برنامج التصميم، صمم عليها، احفظها PDF، وبعدين ضيفها هنا.
+Save the template
+احفظ القالب
+Click the side of the box that it belongs on.
+اضغط على وش العلبة اللي الصورة تتحط عليه.
+Cover the whole box
+غطي العلبة كلها
+Cover one side...
+غطي وش واحد...
+Turn 90 degrees
+لف 90 درجة
+On the inside of the box
+جوه العلبة
+The picture is not in the same proportions as the flat box, so its edges fall outside. The template from Files has the right size.
+نسب الصورة مختلفة عن العلبة المفرودة، فأطرافها طالعة بره. القالب اللي في خطوة الملفات مقاسه مظبوط.
+Change picture
+تغيير الصورة
+Drag to turn it. Click to open it in 3D.
+اسحب للّف. اضغط لفتحها في 3D.
+Fold it
+اطويها
+Look at it from
+بص عليها من
+Corner
+ركن
+Show it as
+شكل العرض
+With edges
+بالحدود
+Plain
+سادة
+See-through
+شفاف
+Product inside
+المنتج جوه العلبة
+Put a bottle, a can or your own 3D model in the box, and let the box take its size.
+حط زجاجة أو علبة صفيح أو موديل 3D بتاعك جوه، والعلبة تاخد مقاسه.
+A 3D model from a file...
+موديل 3D من ملف...
+Fit the box to the product
+خلي العلبة على مقاس المنتج
+Take the product out
+شيل المنتج
+Show it to the customer
+وريها للعميل
+Save a picture
+احفظ صورة
+Save a film of the folding
+احفظ فيديو للطي
+Save a 3D page for the phone
+احفظ صفحة 3D للموبايل
+This box fits on none of the sheets. Add a bigger sheet in the preferences.
+العلبة مش داخلة في أي فرخ. ضيف فرخ أكبر من الإعدادات.
+Cost of the job
+تكلفة الشغلانة
+Prices
+الأسعار
+Gap and margins
+المسافة والهوامش
+More ways to fill a sheet
+طرق تانية للتوزيع
+Try every sheet and pattern, put different boxes on one sheet, or plan several jobs together.
+جرب كل الأفرخ والتوزيعات، أو حط علب مختلفة على فرخ واحد، أو خطط لكذا شغلانة مع بعض.
+All sheets and patterns
+كل الأفرخ والتوزيعات
+Fit boxes freely
+توزيع حر
+Plan several jobs
+خطط لكذا شغلانة
+{} on a sheet, {}% waste
+{} في الفرخ، هالك {}%
+Cheapest
+الأرخص
+Change sheet
+تغيير الفرخ
+Between boxes
+بين العلب
+Change gaps
+تغيير المسافات
+Type your own prices once. They stay for every next box.
+اكتب أسعارك مرة واحدة، وهتفضل موجودة لكل علبة بعد كده.
+Quantity
+الكمية
+For the printer
+للمطبعـة
+The whole sheet with the artwork
+الفرخ كله بالتصميم
+All boxes in their places, in real size.
+كل العلب في أماكنها بالمقاس الحقيقي.
+One box with the artwork
+علبة واحدة بالتصميم
+For printers who make their own sheet layout.
+للمطابع اللي بتوزع الفرخ بنفسها.
+For the die maker
+لورشـة الفورم
+Cutting and creasing lines of the sheet
+خطوط القص والريجا للفرخ
+Only the lines, each kind on its own layer.
+الخطوط بس، وكل نوع في لاير لوحده.
+Cutting and creasing lines of one box
+خطوط القص والريجا لعلبة واحدة
+Also for a sample on the cutting table.
+وتنفع كمان لعينة على ماكينة القص.
+For the customer
+للعميـل
+The box in 3D
+العلبة 3D
+The web page turns and folds, also on a phone.
+صفحة الويب بتتلف وتتطوي، وعلى الموبايل كمان.
+Drawing with sizes
+رسمة بالمقاسات
+On paper, with the board and the date.
+على ورقة، وعليها نوع الكرتون والتاريخ.
+For the designer
+للمصـمم
+Template for the artwork
+قالب للتصميم
+The flat box in real size, to draw on.
+العلبة المفرودة بالمقاس الحقيقي، تصمم عليها.
+Film
+فيديو
+Show in its folder
+افتح مكانه
+Look at it first
+بص عليه الأول
+Can't open the folder: {}
+الفولدر مش راضي يفتح: {}
+Products on a shelf
+منتجات على الرف
+medicine pharmacy cosmetics perfume cream soap tea electronics phone toy
+دوا أدوية صيدلية كوزمتكس مكياج برفان عطر كريم صابون شاي إلكترونيات موبايل لعبة
+Food and drinks
+أكل ومشروبات
+burger pizza fries popcorn chips cereal rice sugar cake sweets chocolate restaurant takeaway juice milk cans bottles
+برجر بيتزا بطاطس فشار شيبسي كورن فليكس رز سكر كيك تورتة حلويات شوكولاتة مطعم تيك اواي عصير لبن كانز زجاجة إزازة أزايز
+Shipping
+شحن
+online shop delivery post moving storage courier
+أونلاين متجر توصيل بريد نقل تخزين كرتونة
+Gifts and luxury
+هدايا وعلب فاخرة
+wedding favor party jewellery watch perfume chocolate ribbon luxury
+فرح سبوع حفلة مجوهرات دهب ساعة برفان عطر شوكولاتة هدية فخمة
+Trays and flat boxes
+صواني وعلب مفرطحة
+shoes shirt clothes sweets pastry fruit vegetables crate drawer
+جزمة كوتشي قميص هدوم حلويات جاتوه فاكهة خضار قفص درج صينية
+Display stands
+استاندات عرض
+shop counter shelf floor pallet exhibition leaflet poster
+محل كاونتر رف أرضي بالتة معرض فلاير بوستر استاند
+shopping carrier paper bag
+شنطة تسوق ورق كيس
+Envelopes, folders and cards
+أظرف وفولدرات وكروت
+letter post office paper invitation greeting leaflet brochure disc
+جواب بريد مكتب ورق دعوة تهنئة فلاير بروشور سي دي ظرف
+Dividers and inserts
+فواصل وحشو داخلي
+bottles glass cups protection inside partition padding
+زجاجة إزازة أزايز كوبايات حماية فاصل تقسيم
+Box with two tuck lids
+علبة بلسانين فوق وتحت
+Box with two tuck lids, opposite ways
+علبة بلسانين عكس بعض
+Box with a stronger bottom
+علبة بقاع أقوى
+Box with a quick bottom
+علبة بقاع أوتوماتيك
+Glued box, for machine filling
+علبة بتتلزق، للتعبئة بالماكينة
+Box with a carry handle
+علبة بيد
+Box with sunken ends
+علبة بأطراف داخلة
+Box that hangs on a hook
+علبة بتتعلق
+Hanging box with a stronger bottom
+علبة بتتعلق بقاع أقوى
+Flat box with a lid
+علبة مفرطحة بغطا
+Light flat box with a lid
+علبة مفرطحة خفيفة بغطا
+Tray without glue
+صينية من غير لزق
+Strong tray without glue
+صينية قوية من غير لزق
+Glued tray
+صينية بتتلزق
+Six-sided box
+علبة بست أضلاع
+Food tray, folded corners
+صينية أكل بأركان متطوية
+Pack with a hinged lid
+علبة بغطا بمفصلة
+Box with a separate lid
+علبة بغطا منفصل
+Pillow box
+علبة بيلو
+Shipping carton
+كرتونة شحن
+Mailer box for online shops
+كرتونة أونلاين
+Pizza box
+علبة بيتزا
+Shipping carton with a quick bottom
+كرتونة شحن بقاع أوتوماتيك
+Carton with a separate lid
+كرتونة بغطا منفصل
+Carton with a tuck lid
+كرتونة بغطا لسان
+Carton with a deep lid
+كرتونة بغطا عميق
+Rigid box with a low lid
+علبة هارد بغطا قصير
+Rigid box with a full lid
+علبة هارد بغطا كامل
+Worked out with example prices. Type yours under Prices.
+محسوبة بأسعار تجريبية. اكتب أسعارك تحت الأسعار.
+Hide {}
+إخفاء {}
+Hide others
+إخفاء الباقي
+Show all
+إظهار الكل
+This STEP file has no data in it
+ملف STEP ده مفيهوش بيانات.
+This IGES file has no shapes in it
+ملف IGES ده مفيهوش أشكال.
+This IGES file is saved in the short form. Save it in the normal text form and try again.
+ملف IGES ده محفوظ بالصيغة المختصرة. احفظه بالصيغة النصية العادية وجرب تاني.
+There is no 3D shape in this file
+الملف ده مفيهوش شكل 3D.
+3D files that end in .{} can't be opened. STEP, IGES, STL, OBJ, GLB, PLY and 3MF can.
+ملفات {} مش بتتفتح. اللي بيتفتح: STEP و IGES و STL و OBJ و GLB و PLY و 3MF.
+This model has more than 2 million triangles. Save a simpler one and try again.
+الموديل ده فيه أكتر من 2 مليون مثلث. احفظ نسخة أبسط وجرب تاني.
+PLY files with big-endian numbers can't be opened
+ملفات PLY اللي أرقامها big-endian مش بتتفتح.
+This is not a GLB file
+ده مش ملف GLB.
+This GLB file is compressed. Save it without Draco or Meshopt compression and try again.
+ملف GLB ده مضغوط. احفظه من غير ضغط Draco أو Meshopt وجرب تاني.
+There is no model in this 3MF file
+ملف 3MF ده مفيهوش موديل.
+Braille
+برايل
+Adds a text in braille, in English or Arabic letters.
+بيضيف كلام بطريقة برايل، بحروف إنجليزي أو عربي.
+Dot spacing
+المسافة بين النقط
+Change code
+تعديل الكود
+Braille dots of the sheet
+نقط البرايل للفرخ
+For the embossing tool, with the cutting lines to place it.
+لأكلاشيه البصمة، ومعاها خطوط القص عشان تتظبط عليها.
+The braille is {} mm from a cut or a crease. It needs {} mm.
+البرايل بعيد {} مم بس عن القص أو الريجا، ولازم {} مم.
+The braille dots should be {} mm apart
+نقط البرايل لازم يبقى بينها {} مم
+Type the text for the braille
+اكتب الكلام اللي هيبقى برايل
+Write % in letters. Braille on boxes has no fixed sign for it.
+اكتب % بالحروف، لأن مالهاش علامة ثابتة في برايل العلب.
+There is no braille sign for "{}" here
+مفيش علامة برايل لـ "{}" هنا
+Two panels with curved ends, narrower at the top
+وشين بنهايات منحنية، وأضيق من فوق
+Pushing the curved ends in makes both panels bulge. The sides slope, so each panel bends like a cone.
+لما تزق النهايات المنحنية لجوه الوشين بينفخوا. الجوانب مايلة، فكل وش بينحني زي القمع.
+Width at the bottom
+العرض من تحت
+Width at the top
+العرض من فوق
+Depth of the curve at the bottom
+عمق الانحناء من تحت
+Depth of the curve at the top
+عمق الانحناء من فوق
+wider at the top
+أوسع من فوق
+narrower at one end
+أضيق من ناحية
+The file has {} pages. The first one is used.
+الملف فيه {} صفحة. اللي هيتاخد هو أول صفحة.
+This file has no PDF inside. In Illustrator, save it again with "Create PDF Compatible File" on.
+الملف ده مفيهوش PDF جواه. احفظه تاني من Illustrator وخلي اختيار Create PDF Compatible File شغال.
+This page can't be shown. Save it as a new PDF and try again.
+الصفحة دي مش قادر أعرضها. احفظها PDF جديد وجرب تاني.
+This SVG can't be read
+ملف الـ SVG ده مش بيتقري
+This PDF has a page without a size
+ملف الـ PDF ده فيه صفحة من غير مقاس
+This PDF has no pages
+ملف الـ PDF ده مفيهوش صفحات
+Bending list for the steel
+كشف تني السكاكين
+Every knife and rule of the sheet: length, bends and bridges.
+كل سكينة وريجا في الفرخ: طولها وتنياتها وكباريها.
+Bending list on paper
+كشف التني على ورق
+Bending list for Excel
+كشف التني لبرنامج Excel
+Longest piece
+أطول حتة
+Every knife and creasing rule with its length, bends and bridges. Sizes are in the middle of the steel, so take off what your bender adds.
+كل سكينة وريجا بطولها وتنياتها وكباريها. المقاسات في نص سُمك الصلب، فانقص اللي ماكينة التني بتزوده.
+Rules of a rotary die are bent by its maker, from the drawing
+سكاكين الفورمة الروتاري بيتنيها اللي بيعملها، من الرسمة
+Thickness, pt
+السُمك، بوينت
+Length, mm
+الطول، مم
+Bends
+التنيات
+From start to end
+من الأول للآخر
+Bridges at, mm
+أماكن الكباري، مم
+Excel
+Excel
+
+# ---- Splash, welcome, guide, About ----
+Welcome
+أهلاً بيك
+From box size to print files in five steps.
+من مقاس العلبة لملفات المطبعة في 5 خطوات.
+Choose a box
+اختار علبة
+Afifi's website
+موقع عفيفي
+What's new
+الجديد
+What's new in {}
+الجديد في {}
+Fonts, icons and libraries
+حقوق الخطوط والأيقونات والمكتبات
+Version {}
+إصدار {}
+Copy details
+انسخ البيانات
+Copied
+اتنسخت
+Version and computer, for reporting a problem
+الإصدار ونوع الجهاز، عشان تبلّغ عن مشكلة
+Guide
+دليل الاستخدام
+The five steps
+الخطوات الخمسة
+Mouse and keys
+الماوس والكيبورد
+Artwork that fits
+تصميم مظبوط على العلبة
+Who gets which file
+كل ملف بيروح لمين
+Your own boxes
+علبك إنت
+If something goes wrong
+لو حصلت مشكلة
+All shortcuts
+كل الاختصارات
+Open the settings folder
+افتح فولدر الإعدادات
+Choose a box and type its length, width and height. The drawing follows while you type. Click a flap to change only that flap.
+اختار علبة واكتب الطول والعرض والارتفاع، والرسمة هتتغير وإنت بتكتب. اضغط على أي لسان عشان تغيّره لوحده.
+Drop your design on the window: PDF, Illustrator, SVG, PNG or JPEG. It covers the box, and you can move it or put it on one side.
+اسحب تصميمك على البرنامج: PDF أو Illustrator أو SVG أو PNG أو JPEG. هيغطي العلبة، وتقدر تحركه أو تحطه على وش واحد.
+Fold the box, turn it around, and put a product inside. Save a picture, a film or a web page for your customer.
+اطوي العلبة ولفها وحط المنتج جواها، واحفظ صورة أو فيديو أو صفحة ويب للعميل.
+Type how many boxes you need. Every sheet size shows how many fit, the waste and the cost. Put your own prices in first.
+اكتب محتاج كام علبة. كل مقاس فرخ هيقولك بيشيل كام علبة والهالك والتكلفة. حط أسعارك الأول.
+Save what each person needs: the printer, the die maker, the customer and the designer.
+احفظ اللي كل واحد محتاجه: المطبعة، وورشة الفورم، والعميل، والمصمم.
+Zoom
+تكبير وتصغير
+Turn the wheel, or pinch on a trackpad.
+لف عجلة الماوس، أو قرّب وبعّد بصباعين على التراك باد.
+Move the drawing
+تحريك الرسمة
+Hold the middle mouse button or Space and drag. On a trackpad, slide two fingers.
+دوس على زرار الماوس اللي في النص أو على Space واسحب. على التراك باد حرّك صباعين.
+Turn the box in 3D
+لف العلبة في الـ 3D
+Drag it. Space plays the folding.
+اسحبها. وزرار Space بيشغل الطي.
+Select several things
+تحديد أكتر من حاجة
+Hold Ctrl and click, or drag over an area.
+دوس Ctrl واضغط عليهم، أو اسحب على المنطقة كلها.
+Go back
+الرجوع خطوة
+Ctrl+Z undoes the last step. Esc stops the tool that you are using.
+Ctrl+Z بيرجع آخر خطوة، وEsc بيوقف الأداة اللي شغال بيها.
+1. Save the template
+1. احفظ القالب
+In Files, under For the designer, save the template as PDF, Illustrator or SVG.
+من خطوة الملفات، تحت للمصمم، احفظ القالب PDF أو Illustrator أو SVG.
+2. Draw on it
+2. صمم عليه
+Keep the page as big as it is. Let colours run about 3 mm over the cutting lines.
+سيب مقاس الصفحة زي ما هو، ومدّ الألوان حوالي 3 مم بره خطوط القص.
+3. Bring it back
+3. رجّعه للبرنامج
+Save as PDF and drop it on the window. It lands exactly where you drew it, and the text stays sharp for the printer.
+احفظه PDF واسحبه على البرنامج. هينزل في مكانه بالظبط، والكلام هيفضل حاد للمطبعة.
+The printer
+المطبعة
+The whole sheet with the artwork, in real size, as PDF or Illustrator.
+الفرخ كله بالتصميم بالمقاس الحقيقي، PDF أو Illustrator.
+The die maker
+ورشة الفورم
+Cutting and creasing lines as DXF, DWG, CF2 or PDF, and the bending list for the steel.
+خطوط القص والريجا DXF أو DWG أو CF2 أو PDF، وكشف تني السكاكين.
+The customer
+العميل
+A picture, a film, or a web page where the box turns and folds. It also opens on a phone.
+صورة أو فيديو أو صفحة ويب العلبة بتلف وتتطوي فيها، وبتفتح على الموبايل كمان.
+Before a large job
+قبل أي كمية كبيرة
+Cut and fold one sample first, and check its sizes with the real product.
+قص واطوي عينة واحدة الأول، وراجع مقاسها على المنتج نفسه.
+Keep a box for next time
+احفظ علبة للمرة الجاية
+File, then Save to my designs. It waits under My designs, and its sizes can still be changed.
+من ملف اختار حفظ في تصميماتي. هتلاقيها في تصميماتي ومقاساتها بتتغير عادي.
+Draw by yourself
+ارسم بنفسك
+All tools opens lines, curves, dimensions, dies and machine files. Easy view brings the five steps back.
+زرار كل الأدوات بيفتح الخطوط والمنحنيات والأبعاد والفورم وملفات الماكينات. والشاشة السهلة بترجعك للخطوات الخمسة.
+Build from parts
+ركّب من أجزاء
+Under All tools, put flaps, walls and locks together, or write a part of your own in the component editor.
+من كل الأدوات ركّب ألسنة وجدران وقفلات مع بعض، أو اعمل جزء بتاعك في محرر الأجزاء.
+A step went wrong
+خطوة طلعت غلط
+Undo it with Ctrl+Z. The program remembers many steps.
+ارجع فيها بـ Ctrl+Z. البرنامج فاكر خطوات كتير.
+The program closed suddenly
+البرنامج قفل فجأة
+Open it again. It offers the projects that it kept by itself.
+افتحه تاني، وهيعرض عليك المشاريع اللي حفظها لوحده.
+The box doesn't fold right
+العلبة مش بتتطوي صح
+Under All tools, Tools, then Check design. It lists what is open, double or crossing, and shows where.
+من كل الأدوات افتح أدوات وبعدها مراجعة التصميم. هيقولك على الخطوط المفتوحة والمتكررة والمتقاطعة ويوريك مكانها.
+Report a problem
+بلّغ عن مشكلة
+Open About and press Copy details. Send that together with your project file.
+افتح عن البرنامج ودوس انسخ البيانات، وابعتها مع ملف المشروع.
+Almost twice as many boxes
+العلب زادت تقريباً الضعف
+More than 600 new designs: boxes with windows and tear strips, takeaway food, bottle carriers, displays, rigid boxes, bags, cards and inserts.
+أكتر من 600 تصميم جديد: علب بشباك وشريط فتح، وعلب أكل، وحمالات زجاجات، واستاندات، وعلب هارد، وشنط، وكروت، وحشو داخلي.
+Artwork from PDF, Illustrator and SVG
+التصميم من PDF وIllustrator وSVG
+It lands in its place, and its text and inks stay as they are in the file for the printer.
+بينزل في مكانه، والكلام والأحبار بيفضلوا زي ما هم في ملف المطبعة.
+Every knife and rule with its length, bends and bridges, as PDF and Excel.
+كل سكينة وريجا بطولها وتنياتها وكباريها، PDF وExcel.
+In Arabic and English, with a warning when it is too close to a fold or an edge.
+بالعربي والإنجليزي، وبيحذرك لو قرب من تنية أو حرف.
+A new welcome, guide and About
+شاشة ترحيب ودليل وصفحة عن البرنامج جداد
+The guide is in the Help menu.
+الدليل في قايمة مساعدة.
+Can't save {}. {}
+معرفتش أحفظ {}. {}
+Can't open {}. {}
+معرفتش أفتح {}. {}
+It is open in another program. Close it there and try again.
+مفتوح في برنامج تاني. اقفله هناك وجرب تاني.
+It isn't there any more. It may have been moved, renamed or deleted.
+مش موجود في مكانه. ممكن يكون اتنقل أو اسمه اتغير أو اتمسح.
+This place is protected. Choose another folder.
+المكان ده محمي. اختار فولدر تاني.
+The disk is full. Make some room, or choose another disk.
+الهارد مليان. فضّي مكان أو اختار هارد تاني.
+This is a folder, not a file.
+ده فولدر مش ملف.

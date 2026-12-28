@@ -1,0 +1,406 @@
+component base4
+title Four panels
+folder Bases
+note Body of a glued carton: front, side, back, side.
+param A 80 min=5 group=Main "Length"
+param B 50 min=5 group=Main "Width"
+param H 120 min=5 group=Main "Height"
+param B1 B-d() hidden group=Body "Width of the glued panel"
+let x1 A
+let x2 A+B
+let x3 2*A+B
+let x4 2*A+B+B1
+crease fold=90 step=1: M x1 0 V H
+crease fold=90 step=1: M x2 0 V H
+crease fold=90 step=1: M x3 0 V H
+cut: M 0 0 H x1
+cut: M x1 0 H x2
+cut: M x2 0 H x3
+cut: M x3 0 H x4
+cut: M x4 0 V H
+cut: M x4 H H x3
+cut: M x3 H H x2
+cut: M x2 H H x1
+cut: M x1 H H 0
+cut: M 0 H V 0
+point b0 0 0
+point b1 x1 0
+point b2 x2 0
+point b3 x3 0
+point b4 x4 0
+point t0 0 H
+point t1 x1 H
+point t2 x2 H
+point t3 x3 H
+point t4 x4 H
+dim 0 H*0.3 A H*0.3 0 A
+dim x1 H*0.3 x2 H*0.3 0 B
+dim A*0.2 0 A*0.2 H 0 H
+panel x1*0.04 H*0.04 Main panel 1
+panel x1*0.96+x2*0.04 H*0.04 Side panel 2
+panel x2*0.96+x3*0.04 H*0.04 Main panel 3
+panel x3*0.96+x4*0.04 H*0.04 Side panel 4
+===
+component base4c
+title Four panels, corrugated
+folder Bases
+note Inside dimensions. The board thickness is added at each score.
+param L 300 min=20 group=Main "Inside length"
+param B 200 min=20 group=Main "Inside width"
+param H 200 min=10 group=Main "Inside height"
+param AS d() group=Allowances "Added to each side panel"
+param AH 2*d() group=Allowances "Added to the height"
+param AG d()/2 group=Allowances "Taken off the glued panel"
+param PV -1 "Level when parts are stacked, -1 for side by side"
+let x1 L+AS
+let x2 x1+B+AS
+let x3 x2+L+AS
+let x4 x3+B+AS-AG
+let h H+AH
+crease fold=90 step=1: M x1 0 V h
+crease fold=90 step=1: M x2 0 V h
+crease fold=90 step=1: M x3 0 V h
+cut: M 0 0 H x1
+cut: M x1 0 H x2
+cut: M x2 0 H x3
+cut: M x3 0 H x4
+cut: M x4 0 V h
+cut: M x4 h H x3
+cut: M x3 h H x2
+cut: M x2 h H x1
+cut: M x1 h H 0
+cut: M 0 h V 0
+point b0 0 0
+point b1 x1 0
+point b2 x2 0
+point b3 x3 0
+point b4 x4 0
+point t0 0 h
+point t1 x1 h
+point t2 x2 h
+point t3 x3 h
+point t4 x4 h
+stand x1*0.04 h*0.03 0 1 0 PV
+dim 0 h*0.3 x1 h*0.3 0 L=L
+dim x1 h*0.3 x2 h*0.3 0 B=B
+dim L*0.2 0 L*0.2 h 0 H=H
+panel x1*0.04 h*0.04 Main panel 1
+panel x1*0.96+x2*0.04 h*0.04 Side panel 2
+panel x2*0.96+x3*0.04 h*0.04 Main panel 3
+panel x3*0.96+x4*0.04 h*0.04 Side panel 4
+panel x1*0.04 h/2 Main panel 1
+panel x1*0.96+x2*0.04 h/2 Side panel 2
+panel x2*0.96+x3*0.04 h/2 Main panel 3
+panel x3*0.96+x4*0.04 h/2 Side panel 4
+===
+component panel
+title One panel
+folder Bases
+note A single rectangle, for trays, sheets and lids.
+param L 200 min=5 group=Main "Length"
+param B 120 min=5 group=Main "Width"
+param PL L hidden group=Body "Panel length with allowances"
+param PB B hidden group=Body "Panel width with allowances"
+param PV -1 "Level when parts are stacked, -1 for side by side"
+param PT No "Hangs upside down, as a lid"
+param PU 0 "Height above its level"
+cut: M 0 0 H PL
+cut: M PL 0 V PB
+cut: M PL PB H 0
+cut: M 0 PB V 0
+point bl 0 0
+point br PL 0
+point tr PL PB
+point tl 0 PB
+dim 0 PB*0.3 PL PB*0.3 0 L=L
+dim PL*0.2 0 PL*0.2 PB 0 B=B
+if PT
+stand PL*0.04 PB*0.04 0 1 90 PV PU
+panel PL*0.04 PB*0.04 Lid
+else
+stand PL*0.04 PB*0.04 0 -1 -90 PV PU
+panel PL*0.04 PB*0.04 Base
+end
+===
+component strip
+title Panels in a row
+folder Bases
+note Any number of equal panels side by side.
+param N 3 min=1 max=12 group=Main "Number of panels"
+param PW 80 min=5 group=Main "Panel width"
+param H 120 min=5 group=Main "Height"
+param FA 90 group=Main "Fold angle"
+param PV -1 "Level when parts are stacked, -1 for side by side"
+stand PW/2 H/2 0 1 0 PV
+for i 1 N
+cut: M (i-1)*PW 0 h PW
+cut: M (i-1)*PW H h PW
+point b (i-1)*PW 0
+point t (i-1)*PW H
+panel (i-0.5)*PW H/2 Side
+panel (i-0.5)*PW H*0.04 Side
+if i>1
+crease fold=FA step=1: M (i-1)*PW 0 V H
+end
+end
+cut: M 0 0 V H
+cut: M N*PW 0 V H
+point be N*PW 0
+point te N*PW H
+===
+component poly_base
+title Polygon
+folder Bases
+note Bottom with any number of equal sides, for trays with corners that aren't square.
+param N 6 min=3 max=12 group=Main "Number of sides"
+param S 70 min=10 group=Main "Side length"
+param PV -1 "Level when parts are stacked, -1 for side by side"
+param PT No "Hangs upside down, as a lid"
+param PU 0 "Height above its level"
+let r S/2/sin(180/N)
+for i 0 N-1
+let p 270-180/N-i*360/N
+let q p-360/N
+cut: M r*cos(p) r*sin(p) L r*cos(q) r*sin(q)
+point p r*cos(p) r*sin(p)
+end
+dim r*cos(270-180/N) r*sin(270-180/N) r*cos(270+180/N) r*sin(270+180/N) S*0.25 S=S
+if PT
+stand 0 0 0 1 90 PV PU
+panel 0 0 Lid
+else
+stand 0 0 0 -1 -90 PV PU
+panel 0 0 Base
+end
+===
+component pyramid
+title Sloping sides
+folder Bases
+note Sides that lean in towards the top, for pyramids and cups. A top side of 0 makes a point.
+param N 4 min=3 max=12 group=Main "Number of sides"
+param S1 90 min=10 group=Main "Bottom side"
+param S2 50 min=0 max=S1-1 group=Main "Top side"
+param H 110 min=5 group=Main "Height"
+param TB (S1-S2)/2/tan(180/N)/H hidden group=Body "Slope of the sides"
+param PYU No "Stands on its narrow end, as a cup"
+let sl H*sqrt(1+TB*TB)
+let lf sl*S1/(S1-S2)
+let eb sqrt(lf*lf+S1*S1/4)
+let et eb*S2/S1
+let u 2*atan(S1/2/lf)
+let c2 1/(1+TB*TB)
+let fa acos(c2*cos(360/N)+1-c2)
+let a0 270-N*u/2
+for i 0 N
+let a a0+i*u
+point b eb*cos(a) eb*sin(a)
+point t et*cos(a) et*sin(a)
+if i>0&&i<N
+crease fold=fa step=1: M eb*cos(a) eb*sin(a) L et*cos(a) et*sin(a)
+end
+if i<N
+let q a+u
+cut: M eb*cos(a) eb*sin(a) L eb*cos(q) eb*sin(q)
+if S2>0
+cut: M et*cos(a) et*sin(a) L et*cos(q) et*sin(q)
+end
+panel (eb+et)/2*cos(a+u/2) (eb+et)/2*sin(a+u/2) Side
+if i=1
+if PYU
+stand (eb+et)/2*cos(a+u/2) (eb+et)/2*sin(a+u/2) cos(a+u/2) sin(a+u/2) 0-atan(TB) -1
+else
+stand (eb+et)/2*cos(a+u/2) (eb+et)/2*sin(a+u/2) 0-cos(a+u/2) 0-sin(a+u/2) atan(TB) -1
+end
+end
+end
+end
+cut: M eb*cos(a0) eb*sin(a0) L et*cos(a0) et*sin(a0)
+cut: M eb*cos(a0+N*u) eb*sin(a0+N*u) L et*cos(a0+N*u) et*sin(a0+N*u)
+===
+component base5c
+title Four panels, seam in the middle
+folder Bases
+note Corrugated body whose seam is in the middle of a panel instead of on a corner. Inside dimensions.
+param L 300 min=20 group=Main "Inside length"
+param B 200 min=20 group=Main "Inside width"
+param H 200 min=10 group=Main "Inside height"
+param JL Yes "The seam is in the long side"
+param AS d() group=Allowances "Added to each side panel"
+param AH 2*d() group=Allowances "Added to the height"
+let p if(JL,L,B)+AS
+let q if(JL,B,L)+AS
+let x1 p/2
+let x2 x1+q
+let x3 x2+p
+let x4 x3+q
+let x5 x4+p/2
+let h H+AH
+stand (x2+x3)/2 h/2 0 1 0 -1
+crease fold=90 step=1: M x1 0 V h
+crease fold=90 step=1: M x2 0 V h
+crease fold=90 step=1: M x3 0 V h
+crease fold=90 step=1: M x4 0 V h
+cut: M 0 0 H x1
+cut: M x1 0 H x2
+cut: M x2 0 H x3
+cut: M x3 0 H x4
+cut: M x4 0 H x5
+cut: M x5 0 V h
+cut: M x5 h H x4
+cut: M x4 h H x3
+cut: M x3 h H x2
+cut: M x2 h H x1
+cut: M x1 h H 0
+cut: M 0 h V 0
+point b0 0 0
+point b1 x1 0
+point b2 x2 0
+point b3 x3 0
+point b4 x4 0
+point b5 x5 0
+point t0 0 h
+point t1 x1 h
+point t2 x2 h
+point t3 x3 h
+point t4 x4 h
+point t5 x5 h
+if JL
+dim x2 h*0.3 x3 h*0.3 0 L=L
+dim x1 h*0.3 x2 h*0.3 0 B=B
+else
+dim x2 h*0.3 x3 h*0.3 0 B=B
+dim x1 h*0.3 x2 h*0.3 0 L=L
+end
+dim x2+p*0.2 0 x2+p*0.2 h 0 H=H
+panel x1/2 h/2 Half panel
+panel (x1+x2)/2 h/2 Side panel 1
+panel (x2+x3)/2 h/2 Front
+panel (x3+x4)/2 h/2 Side panel 2
+panel (x4+x5)/2 h/2 Half panel
+===
+component pillow
+title Two panels with curved ends
+folder Bases
+note Pushing the curved ends in makes both panels bulge. Pillow packs and oval columns are made of it.
+param L 110 min=20 group=Main "Width"
+param H 160 min=20 group=Main "Length"
+param PD 18 min=2 group=Ends "Depth of the curve"
+param PE PD min=2 group=Ends "End flap beyond the straight line"
+param PG 14 min=5 group=Ends "Glue flap"
+param PT 0 "Ends: 0 both, 1 bottom only"
+param PC 0 "Opening angle at the ends: 0 is closed flat"
+param PV -1 "Level when parts are stacked, -1 for side by side"
+let x1 L
+let x2 2*L-d()
+crease fold=180-PC step=0: M x1 0 V H
+crease fold=180-PC step=0: M 0 0 V H
+cut: M 0 0 L 0-PG 6 V H-6 L 0 H
+cut: M x2 0 V H
+for i 1 2
+let a if(i=1,0,x1)
+let b if(i=1,x1,x2)
+let m (a+b)/2
+crease fold=90 step=2 inset=i-1: M a 0 T m PD b 0
+cut: M a 0 T m 0-PE b 0
+panel m 0 End flap
+if PT=0
+crease fold=90 step=2 inset=i-1: M a H T m H-PD b H
+cut: M a H T m H+PE b H
+panel m H End flap
+else
+cut: M a H H b
+end
+end
+panel L/2 H/2 Front
+panel L*0.04 H/2 Front
+panel L*0.04 H*0.9 Front
+panel L*0.04 H*0.35 Front
+panel L*1.5 H/2 Back
+panel L*1.96-d() H/2 Back
+panel L*1.96-d() H*0.9 Back
+panel L*1.96-d() H*0.35 Back
+panel 0-PG/2 H/2 Glue flap
+stand L*0.5 H*0.4 0 1 0 PV
+point c L/2 H/2
+point m0 0 H/2
+point m1 x1 H/2
+point m2 x2 H/2
+dim 0 H/2 L H/2 0 L=L
+dim L*0.3 0 L*0.3 H 0 L=H
+===
+component pillow_tapered
+title Two panels with curved ends, narrower at the top
+folder Bases
+note Pushing the curved ends in makes both panels bulge. The sides slope, so each panel bends like a cone.
+param L 110 min=20 group=Main "Width at the bottom"
+param LT L*0.6 min=20 max=L group=Main "Width at the top"
+param H 160 min=20 group=Main "Length"
+param PD L*0.16 min=2 group=Ends "Depth of the curve at the bottom"
+param PT PD*LT/L min=2 group=Ends "Depth of the curve at the top"
+param PG 14 min=5 group=Ends "Glue flap"
+let k (L-LT)/2
+let c (H^2-k^2)/(H^2+k^2)
+let s 2*k*H/(H^2+k^2)
+crease fold=180 step=0: M L 0 L L-k H
+crease fold=180 step=0: M 0 0 L k H
+cut: M 0 0 L 0-PG 6 L k-PG H-6 L k H
+let bx L*(1+c)-d()
+let by L*s
+let ux L-k
+let tx ux+LT*c-d()
+let ty H+LT*s
+cut: M bx by L tx ty
+crease fold=90 step=2: M 0 0 T L/2 PD L 0
+cut: M 0 0 T L/2 0-PD L 0
+crease fold=90 step=2: M k H T L/2 H-PT ux H
+cut: M k H T L/2 H+PT ux H
+let bm (L+bx)/2
+let bn by/2
+let tm (ux+tx)/2
+let tn (H+ty)/2
+crease fold=90 step=2 inset=1: M L 0 T bm-s*PD bn+c*PD bx by
+cut: M L 0 T bm+s*PD bn-c*PD bx by
+crease fold=90 step=2 inset=1: M ux H T tm+s*PT tn-c*PT tx ty
+cut: M ux H T tm-s*PT tn+c*PT tx ty
+panel L/2 0 End flap
+panel L/2 H End flap
+panel bm bn End flap
+panel tm tn End flap
+panel L/2 H/2 Front
+panel (bm+tm)/2 (bn+tn)/2 Back
+panel (k-PG)/2 H/2 Glue flap
+stand L*0.5 H*0.4 0 1 0 -1
+point c L/2 H/2
+dim 0 0 L 0 0-PD-10 L=L
+dim L*0.4 0 L*0.4 H 0 L=H
+===
+component scoop
+title Scoop with a curved bottom
+folder Bases
+note Two panels on a curved bottom, for fries and popcorn. The sides are glued.
+param L 110 min=30 group=Main "Width"
+param H 150 min=30 group=Main "Height at the back"
+param HF H*0.7 min=10 group=Main "Height at the front"
+param LT L min=30 group=Main "Width at the top"
+param PD L*0.14 min=2 group=Ends "Depth of the curved bottom"
+param PT PD group=Ends "Curve of the top edges"
+param PG 12 min=5 group=Ends "Glue flap"
+let hf 0-HF
+let kb (LT-L)/2
+let kf kb*HF/H
+crease fold=90 step=2: M 0 0 T L/2 PD L 0
+crease fold=90 step=2: M 0 0 T L/2 0-PD L 0
+cut: M 0 0 L 0-kb H T L/2 H+PT L+kb H L L 0
+crease fold=180 step=0: M 0 0 L 0-kf hf
+crease fold=180 step=0: M L 0 L L+kf hf
+cut: M 0-kf hf T L/2 hf+PT L+kf hf
+cut: M 0 0 L 0-PG 0-PG*0.5 L 0-PG-kf hf+4 L 0-kf hf
+cut: M L 0 L L+PG 0-PG*0.5 L L+PG+kf hf+4 L L+kf hf
+panel L/2 0 Base
+panel L/2 H*0.5 Back
+panel L/2 hf*0.5 Front
+panel 0-PG*0.5-kf*0.5 hf*0.5 Glue flap
+panel L+PG*0.5+kf*0.5 hf*0.5 Glue flap
+stand L/2 0 0 -1 -90 -1
+dim 0 H L H 12 L=L
+dim L/2 0 L/2 H 0 L=H

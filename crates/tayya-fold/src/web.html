@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAME_HERE</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #ececea; color: #111; font: 14px system-ui, sans-serif; overflow: hidden; }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  h1 { position: fixed; top: 18px; left: 22px; margin: 0; font-size: 17px; font-weight: 600; pointer-events: none; display: flex; align-items: center; gap: 12px; }
+  form { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 14px; align-items: center; width: min(420px, 86vw); }
+  button { border: 0; background: COLOR_HERE; color: #fff; border-radius: 8px; height: 38px; width: 84px; padding: 0; display: grid; place-items: center; font: inherit; cursor: pointer; }
+  svg { display: block; fill: currentColor; }
+  .on > :first-child, button:not(.on) > :last-child { display: none; }
+  input { flex: 1; accent-color: COLOR_HERE; }
+</style>
+<canvas></canvas>
+<h1 aria-label="NAME_HERE">LOGO_HERE TITLE_HERE</h1>
+<form onsubmit="return false"><button type="button">PLAY_HERE PAUSE_HERE</button><input type="range" min="0" max="1" step="any" value="1" aria-label="Folding"></form>
+<script>
+const box = DATA_HERE;
+const bytes = Uint8Array.from(atob(box.data), c => c.charCodeAt(0)).buffer;
+const canvas = document.querySelector("canvas"), gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+const slider = document.querySelector("input"), button = document.querySelector("button");
+if (!gl) document.querySelector("h1").textContent = "This browser can't show 3D";
+
+const camera = `
+  uniform vec3 low, span, middle; uniform vec2 turn, slide; uniform float zoom, wide, blend;
+  vec4 look(vec3 a, vec3 b, out vec3 world) {
+    world = low + mix(a, b, blend) * span - middle;
+    vec3 p = vec3(world.x * cos(turn.x) + world.y * sin(turn.x), -world.x * sin(turn.x) + world.y * cos(turn.x), world.z);
+    p = vec3(p.x, p.y * cos(turn.y) - p.z * sin(turn.y), p.y * sin(turn.y) + p.z * cos(turn.y));
+    float far = 5.0 + p.y;
+    return vec4((p.x * zoom + slide.x * far) / wide, p.z * zoom + slide.y * far, 1.25 * far - 2.25, far);
+  }`;
+function program(vertex, pixel) {
+  const p = gl.createProgram();
+  for (const [kind, text] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, pixel]]) {
+    const s = gl.createShader(kind);
+    gl.shaderSource(s, "#version 300 es\nprecision highp float;\n" + text);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s);
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  return p;
+}
+const board = program(`
+  layout(location=0) in vec3 now; layout(location=1) in vec3 next; layout(location=2) in vec2 uv; layout(location=3) in float side;
+  out vec3 world; out vec2 at; flat out int kind;
+  ${camera}
+  void main() { gl_Position = look(now, next, world); at = uv; kind = int(side); }`, `
+  uniform sampler2D front, back; uniform vec3 paper[2]; uniform vec3 eye; uniform vec3 colors[16];
+  in vec3 world; in vec2 at; flat in int kind; out vec4 color;
+  void main() {
+    vec3 n = normalize(cross(dFdx(world), dFdy(world)));
+    if (dot(n, eye) < 0.0) n = -n;
+    vec3 c = paper[kind == 0 ? 0 : 1];
+    vec4 ink = kind == 0 ? texture(front, at) : kind == 1 ? texture(back, at) : vec4(0);
+    c = kind > 2 ? colors[kind - 3] : c * (1.0 - ink.a) + ink.rgb;
+    if (kind == 2) c *= 0.93;
+    vec3 lamp = normalize(eye + vec3(0, 0, 1.1));
+    color = vec4(c * (0.62 + 0.38 * max(dot(n, lamp), 0.0)), 1);
+  }`);
+const lines = program(`layout(location=0) in vec3 now; layout(location=1) in vec3 next; ${camera}
+  void main() { vec3 w; gl_Position = look(now, next, w); gl_Position.z -= 0.0003 * gl_Position.w; }`,
+  `out vec4 color; void main() { color = vec4(0.1, 0.11, 0.13, 0.55); }`);
+
+function buffer(offset, length) {
+  const b = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(bytes, offset, length), gl.STATIC_DRAW);
+  return b;
+}
+const corners = buffer(box.uv, box.corners * 8), sides = buffer(box.sides, box.corners);
+for (const f of box.frames) { f.solid = buffer(f.at, f.corners * 6); f.wire = buffer(f.lines, f.ends * 6); }
+function picture(unit, url) {
+  const t = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0 + unit);
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  if (!url) return;
+  const i = new Image();
+  i.onload = () => {
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    draw();
+  };
+  i.src = url;
+}
+
+let turn = [box.turn[0], box.turn[1]], zoom = 3.4, slide = [0, 0.03], time = 1, playing = false, last = 0;
+function draw() {
+  const k = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth * k | 0, h = canvas.clientHeight * k | 0;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  gl.viewport(0, 0, w, h);
+  gl.clearColor(0.925, 0.925, 0.918, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  const at = time * (box.frames.length - 1), i = Math.floor(at), a = box.frames[i];
+  // Moments with the same shape blend into each other.
+  const b = box.frames[Math.min(i + 1, box.frames.length - 1)], same = a.corners === b.corners && a.ends === b.ends, n = same ? b : a;
+  const eye = [Math.sin(turn[0]) * Math.cos(turn[1]), -Math.cos(turn[0]) * Math.cos(turn[1]), Math.sin(turn[1])];
+  for (const p of [board, lines]) {
+    gl.useProgram(p);
+    const u = name => gl.getUniformLocation(p, name);
+    gl.uniform3fv(u("low"), box.low.map(v => v / box.size));
+    gl.uniform3fv(u("span"), box.span.map(v => v / box.size));
+    gl.uniform3fv(u("middle"), a.middle.map((v, j) => (v + (n.middle[j] - v) * (at - i)) / box.size));
+    gl.uniform2f(u("turn"), turn[0], turn[1]);
+    gl.uniform2fv(u("slide"), slide);
+    gl.uniform1f(u("zoom"), zoom * Math.min(1, w / h));
+    gl.uniform1f(u("wide"), w / h);
+    gl.uniform1f(u("blend"), same ? at - i : 0);
+    const attach = (place, buf, size, type, norm) => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(place);
+      gl.vertexAttribPointer(place, size, type, norm, 0, 0);
+    };
+    if (p === board) {
+      gl.uniform1i(u("front"), 0);
+      gl.uniform1i(u("back"), 1);
+      gl.uniform3fv(u("paper"), box.paper);
+      gl.uniform3fv(u("colors"), box.colors);
+      gl.uniform3fv(u("eye"), eye);
+      attach(0, a.solid, 3, gl.UNSIGNED_SHORT, true);
+      attach(1, n.solid, 3, gl.UNSIGNED_SHORT, true);
+      attach(2, corners, 2, gl.FLOAT, false);
+      attach(3, sides, 1, gl.UNSIGNED_BYTE, false);
+      gl.drawArrays(gl.TRIANGLES, 0, a.corners);
+    } else {
+      gl.disableVertexAttribArray(2);
+      gl.disableVertexAttribArray(3);
+      attach(0, a.wire, 3, gl.UNSIGNED_SHORT, true);
+      attach(1, n.wire, 3, gl.UNSIGNED_SHORT, true);
+      gl.drawArrays(gl.LINES, 0, a.ends);
+    }
+  }
+}
+function step(now) {
+  if (!playing) return;
+  time = Math.min(1, time + (now - last) / 1000 / box.seconds);
+  last = now;
+  slider.value = time;
+  if (time >= 1) play(false);
+  draw();
+  requestAnimationFrame(step);
+}
+function play(on) {
+  playing = on;
+  button.className = on ? "on" : "";
+  if (on) {
+    if (time >= 1) time = 0;
+    last = performance.now();
+    requestAnimationFrame(step);
+  }
+}
+button.onclick = () => play(!playing);
+slider.oninput = () => { play(false); time = +slider.value; draw(); };
+
+const fingers = new Map();
+canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); };
+canvas.onpointerup = canvas.onpointercancel = e => fingers.delete(e.pointerId);
+canvas.onpointermove = e => {
+  const old = fingers.get(e.pointerId);
+  if (!old) return;
+  const move = [e.clientX - old[0], e.clientY - old[1]];
+  if (fingers.size === 2) {
+    const other = [...fingers].find(f => f[0] !== e.pointerId)[1];
+    const gap = p => Math.hypot(p[0] - other[0], p[1] - other[1]);
+    zoom *= gap([e.clientX, e.clientY]) / Math.max(gap(old), 1);
+  } else if (e.buttons === 2 || e.shiftKey) {
+    slide[0] += 2 * move[0] / canvas.clientHeight;
+    slide[1] -= 2 * move[1] / canvas.clientHeight;
+  } else {
+    turn[0] -= move[0] * 0.008;
+    turn[1] = Math.max(-1.5, Math.min(1.5, turn[1] + move[1] * 0.008));
+  }
+  zoom = Math.max(0.4, Math.min(20, zoom));
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  draw();
+};
+canvas.oncontextmenu = e => e.preventDefault();
+canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(0.4, Math.min(20, zoom * Math.exp(-e.deltaY * 0.0012))); draw(); }, { passive: false });
+addEventListener("resize", draw);
+picture(0, box.front);
+picture(1, box.back);
+draw();
+</script>
+</html>

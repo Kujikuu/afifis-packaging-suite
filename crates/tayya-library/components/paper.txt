@@ -1,0 +1,156 @@
+component point_flap
+title Pointed flap
+folder Individual Components/Flaps
+note Flap of an envelope that comes to a rounded point.
+anchors 160
+param PFH W*0.55 min=5 group=Flaps "Flap height"
+param PFR 8 min=0 group=Flaps "Flap corner radius"
+param PFC 0 min=0 max=1 group=Flaps "Curve of the sides: 0 is straight, 1 is round"
+param LS 5 "Step in which it folds"
+param LO 0 "Lies below (+) or above (-) its neighbours, in board thicknesses"
+param PFN 0 "Name: 0 closing flap, 1 side flap, 2 back"
+let c W/2
+let k PFC*0.45
+crease fold=180 step=LS inset=LO: M 0 0 H W
+if PFC>0
+cut: M 0 0 C 0-W*0.02+k*W*0.1 PFH*(0.3+k) c-W*0.25-k*W*0.2 PFH c PFH
+cut: M c PFH C c+W*0.25+k*W*0.2 PFH W*1.02-k*W*0.1 PFH*(0.3+k) W 0
+else
+cut: M 0 0 L c PFH r=PFR L W 0
+end
+if PFN=0
+panel c PFH*0.1 Closing flap
+end
+if PFN=1
+panel c PFH*0.1 Side flap
+end
+if PFN=2
+panel c PFH*0.1 Back
+end
+===
+component card_slits
+title Slits for a business card
+folder Individual Components/Cuts
+note Four short slits that hold the corners of a card. Attach it to the edge of a pocket.
+anchors 200
+param BCW 90 min=20 group=Cuts "Card width"
+param BCH 55 min=10 group=Cuts "Card height"
+param BCY 12 min=2 group=Cuts "Card distance from the edge"
+let a W/2-BCW/2
+let b W/2+BCW/2
+let y 0-BCY
+let z y-BCH
+let s min(10,BCH*0.25)
+cut: M a-2 y-s L a+s y+2
+cut: M b+2 y-s L b-s y+2
+cut: M a-2 z+s L a+s z-2
+cut: M b+2 z+s L b-s z-2
+===
+component slant_pocket
+title Pocket with a slanted edge
+folder Individual Components/Panels
+note Pocket of a folder that is lower at one end.
+anchors 220
+param SPA2 90 min=5 group=Flaps "Pocket height at the high end"
+param SPB2 45 min=5 group=Flaps "Pocket height at the low end"
+param SPF No "High end on the left"
+param SPG 14 min=0 group=Flaps "Glue flap width"
+param LS 4 "Step in which it folds"
+crease fold=180 step=LS: M 0 0 H W
+let p if(SPF,SPA2,SPB2)
+let q if(SPF,SPB2,SPA2)
+cut: M 0 0 V p
+cut: M 0 p C W*0.35 p W*0.65 q W q
+cut: M W q V 0
+point l0 0 0
+point l1 0 p
+point r1 W q
+point r0 W 0
+panel W/2 min(p,q)*0.3 Pocket
+===
+component coil_holes
+title Holes for a wire spine
+folder Individual Components/Cuts
+note A row of small holes along an edge, for a calendar or a notebook.
+anchors 200
+param CLP 9.5 min=3 group=Cuts "Hole spacing"
+param CLD 4.5 min=1 group=Cuts "Hole diameter"
+param CLY 6 min=1 group=Cuts "Hole distance from the edge"
+let n floor((W-CLP)/CLP)
+for i 1 n
+cut: O W/2+(i-(n+1)/2)*CLP 0-CLY CLD/2
+end
+===
+component popup_box
+title Pop-up step
+folder Individual Components/Cuts
+note Cut across the fold of a card. It stands up as a box when the card is opened. Attach it to the fold.
+anchors 150
+param PUW W*0.4 min=5 group=Cuts "Step width"
+param PUD 30 min=3 group=Cuts "Step depth"
+param PUH 45 min=3 group=Cuts "Step height"
+param PUX W/2 min=0 group=Cuts "Middle of the step"
+param PUA 90 "Opening angle of the card"
+let a PUX-PUW/2
+let b PUX+PUW/2
+open: M a 0 H b
+back fold=0-PUA step=2: M a PUH-PUD H b
+cut: M a 0-PUD V PUH
+cut: M b 0-PUD V PUH
+crease fold=PUA step=2: M a 0-PUD H b
+crease fold=PUA step=2: M a PUH H b
+panel PUX (PUH-PUD-PUD)/2 Front of the step
+panel PUX PUH-PUD*0.5 Top of the step
+===
+component arc_sleeve
+title Curved band
+folder Bases
+note Band around a paper cup. It is a part of a ring, because the cup is narrower at the bottom.
+param DM 80 min=20 group=Main "Diameter"
+param DM2 68 min=10 max=DM-1 group=Main "Diameter at the bottom"
+param H 60 min=5 group=Main "Height"
+param GL 15 min=5 group=Flaps "Glue flap width"
+let s sqrt(H*H+((DM-DM2)/2)^2)
+let ra s*DM/(DM-DM2)
+let rb ra-s
+let v 90*DM/ra
+let oy rb*cos(v)
+let n 12
+for i 1 n
+let a 90+v-(i-1)*2*v/n
+let b a-2*v/n
+cut: M ra*cos(a) ra*sin(a)-oy A ra*cos(b) ra*sin(b)-oy 0-ra
+cut: M rb*cos(a) rb*sin(a)-oy A rb*cos(b) rb*sin(b)-oy 0-rb
+if i<n
+crease fold=2*acos(cos(180/n)/cos(v/n)) step=1: M ra*cos(b) ra*sin(b)-oy L rb*cos(b) rb*sin(b)-oy
+end
+panel (ra+rb)/2*cos((a+b)/2) (ra+rb)/2*sin((a+b)/2)-oy Side
+end
+cut: M ra*cos(90+v) ra*sin(90+v)-oy L rb*cos(90+v) rb*sin(90+v)-oy
+point t1 ra*cos(90-v) ra*sin(90-v)-oy
+point b1 rb*cos(90-v) rb*sin(90-v)-oy
+point t0 ra*cos(90+v) ra*sin(90+v)-oy
+point b0 rb*cos(90+v) rb*sin(90+v)-oy
+cut: M ra*cos(90-v) ra*sin(90-v)-oy L rb*cos(90-v) rb*sin(90-v)-oy
+let m 90+v/n
+stand (ra+rb)/2*cos(m) (ra+rb)/2*sin(m)-oy cos(m) sin(m) 0-atan((DM-DM2)/2/H) -1
+===
+component cord_holes
+title Holes for a cord
+folder Individual Components/Cuts
+note Two small holes near the top edge of a bag.
+anchors 200
+param CH 5 min=0 group=Bag "Cord hole diameter, 0 for none"
+param CX A*0.35 min=5 group=Bag "Distance between the cord holes"
+param CHY 25 min=3 group=Bag "Cord hole distance from the edge"
+cut: O W/2-CX/2 0-CHY CH/2
+cut: O W/2+CX/2 0-CHY CH/2
+===
+component half_slit
+title Curved slit
+folder Individual Components/Cuts
+note The tip of a flap goes in here and holds without glue.
+anchors 100
+param HSW W*0.5 min=5 group=Lock "Slit length"
+param HSY 30 min=2 group=Lock "Slit distance from the edge"
+cut: M W/2-HSW/2 0-HSY T W/2 0-HSY-HSW*0.2 W/2+HSW/2 0-HSY

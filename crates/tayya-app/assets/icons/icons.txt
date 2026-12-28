@@ -1,0 +1,205 @@
+# The icons of the program: our name for each, then the one from Phosphor (phosphoricons.com,
+# regular weight) that it shows. No two of ours may show the same one.
+#
+# Where Phosphor has nothing that fits, `draw` is followed by our own drawing: SVG paths on a grid of
+# 24, drawn with a line of 1.5 and round ends as in Phosphor. `|` separates parts, `.` in front of a
+# part fills it, and `o x y r` is a filled dot.
+#
+# The order here is the order in icons.ttf. After a change run packaging/fonts/icons.py.
+
+# Files and editing
+new             file-plus
+library         squares-four
+open            folder-open
+save            floppy-disk
+save-template   folder-star
+print           printer
+undo            arrow-u-up-left
+redo            arrow-u-up-right
+cut             scissors
+copy            copy
+paste           clipboard
+delete          trash
+import          download-simple
+export          export
+pdf             file-pdf
+project         file-text
+properties      sliders-horizontal
+material        stack-simple
+
+# Looking at a drawing
+zoom-in         magnifying-glass-plus
+zoom-out        magnifying-glass-minus
+zoom-window     draw M10.875 3A7.875 7.875 0 1 0 10.875 18.75A7.875 7.875 0 1 0 10.875 3Z M16.44 16.44L21 21 M7.9 9.8V7.9H9.8 M11.95 7.9H13.85V9.8 M13.85 11.95V13.85H11.95 M9.8 13.85H7.9V11.95
+zoom-fit        corners-out
+zoom-selected   draw M10.875 3A7.875 7.875 0 1 0 10.875 18.75A7.875 7.875 0 1 0 10.875 3Z M16.44 16.44L21 21|.M8.4 8.4H13.35V13.35H8.4Z
+zoom-previous   clock-counter-clockwise
+refresh         arrows-clockwise
+pan             hand
+tables          sidebar-simple
+grid            grid-four
+side            square-half
+dims            tag-simple
+points          polygon
+snap            magnet-straight
+
+# Selecting
+select          cursor
+select-crossing intersect-square
+select-inside   selection-all
+select-outside  selection-inverse
+select-lasso    lasso
+filter          funnel
+connected       link
+
+# Drawing
+point           draw o 12 12 3
+line            line-segment
+line-connected  line-segments
+line-tangent    draw M8.5 10A5.5 5.5 0 1 0 8.5 21A5.5 5.5 0 1 0 8.5 10Z M5.75 10.74L18.74 3.24|o 5.75 10.74 1.6|o 18.74 4 1.6
+line-tangent2   draw M7 12A4 4 0 1 0 7 20A4 4 0 1 0 7 12Z M18 5.5A2.5 2.5 0 1 0 18 10.5A2.5 2.5 0 1 0 18 5.5Z M5.02 12.53L16.76 5.83
+axis            draw M12 3V6.5 M12 10V14 M12 17.5V21 M3 12H6.5 M10 12H14 M17.5 12H21
+arc3            draw M4 16.5A8.1 8.1 0 0 1 20 16.5|o 4 16.5 1.75|o 20 16.5 1.75|o 12 9.7 1.75
+arc-height      draw M4 18A8.5 8.5 0 1 1 20 18 M12 18V10.5 M9.25 13.25L12 10.5L14.75 13.25|o 4 18 1.75|o 20 18 1.75
+arc-center      draw M19 18.5A13.5 13.5 0 0 0 5.5 5 M5.5 18.5L15.05 8.95|o 5.5 18.5 1.75
+arc-tangent     draw M3 19H7A13 13 0 0 0 20 6|o 7 19 1.75|o 20 5.5 1.75
+fillet          draw M5 4V11A8 8 0 0 0 13 19H20|o 5 15 .8|o 5 19 .8|o 9 19 .8
+chamfer         draw M5 4V11L13 19H20|o 5 15 .8|o 5 19 .8|o 9 19 .8
+circle          circle
+circle2         draw M12 4.5A7.5 7.5 0 1 0 12 19.5A7.5 7.5 0 1 0 12 4.5Z|o 4.5 12 1.75|o 19.5 12 1.75
+circle3         draw M12 4.5A7.5 7.5 0 1 0 12 19.5A7.5 7.5 0 1 0 12 4.5Z|o 12 4.5 1.75|o 5.5 15.75 1.75|o 18.5 15.75 1.75
+ellipse         draw M3 12A9 5.5 0 1 1 21 12A9 5.5 0 1 1 3 12Z
+ellipse-arc     draw M3.5 12A8.5 5.5 0 1 1 12 17.5|o 3.75 12 1.75|o 12 17.5 1.75
+parallel        draw M4 16L16 4 M8 20L20 8
+rectangle       rectangle
+rectangle-center draw M3.75 5.25H20.25V18.75H3.75Z|o 12 12 1.75
+polygon         pentagon
+spline          bezier-curve
+contour         draw M9 9H15V15H9Z M8 3.75H16A4.25 4.25 0 0 1 20.25 8V16A4.25 4.25 0 0 1 16 20.25H8A4.25 4.25 0 0 1 3.75 16V8A4.25 4.25 0 0 1 8 3.75Z
+text            text-t
+hatch           draw M4 4H20V20H4Z M4 12L12 4 M4 20L20 4 M12 20L20 12
+image           image
+hole            crosshair
+euro-hole       draw M5.5 10.5H8.4A3.6 3.6 0 0 1 15.6 10.5H18.5A2.5 2.5 0 0 1 18.5 15.5H14.6A3.6 3.6 0 0 1 9.4 15.5H5.5A2.5 2.5 0 0 1 5.5 10.5Z
+grain           draw M12 3V21 M9 6L12 3L15 6 M9 18L12 21L15 18 M5 8V16 M19 8V16
+barcode         barcode
+qr              qr-code
+braille         draw M8 2.75A2.25 2.25 0 1 0 8 7.25A2.25 2.25 0 1 0 8 2.75Z M16 9.75A2.25 2.25 0 1 0 16 14.25A2.25 2.25 0 1 0 16 9.75Z M8 16.75A2.25 2.25 0 1 0 8 21.25A2.25 2.25 0 1 0 8 16.75Z|o 16 5 3|o 8 12 3|o 16 19 3
+measure         ruler
+
+# Changing
+translate       arrows-out-cardinal
+rotate          arrow-clockwise
+mirror          flip-horizontal
+scale           resize
+array           dots-nine
+array-polar     circles-three
+extend          arrow-line-right
+trim            draw M12 3V21 M3 12H12 M15.75 9.25L21 14.75 M21 9.25L15.75 14.75
+break           arrows-out-line-horizontal
+join            arrows-in-line-horizontal
+corner          draw M5 4V19H20|o 5 19 2.25
+change-style    paint-brush
+explode         arrows-out
+align-left      align-left
+align-right     align-right
+align-top       align-top
+align-bottom    align-bottom
+align-center-h  align-center-horizontal
+align-center-v  align-center-vertical
+
+# Dimensions and relations
+dim-linear      draw M4 5V19 M20 5V19 M4 12H20 M7 9L4 12L7 15 M17 9L20 12L17 15
+dim-aligned     draw M3 15L9 21 M15 3L21 9 M6 18L18 6 M6 13.75V18H10.25 M13.75 6H18V10.25
+dim-radius      draw M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3Z M12 12L18.36 5.64|o 12 12 1.75
+dim-diameter    draw M12 5A7 7 0 1 0 12 19A7 7 0 1 0 12 5Z M3.75 20.25L20.25 3.75
+dim-angle       angle
+dim-auto        draw M8.25 3.75H20.25V15.75H8.25Z M4 3.75V15.75 M3 3.75H5 M3 15.75H5 M8.25 20H20.25 M8.25 19V21 M20.25 19V21
+rel-coincident  draw M4 7L12 14L20 7|o 12 14 2.5
+rel-horizontal  letter-circle-h
+rel-vertical    letter-circle-v
+rel-parallel    draw M6 20L11 4 M13 20L18 4
+rel-perpendicular draw M12 4V19 M4 19H20 M12 15H16V19
+rel-equal       equals
+rel-tangent     draw M3 5.5H21 M12 5.5A7.5 7.5 0 1 0 12 20.5A7.5 7.5 0 1 0 12 5.5Z|o 12 5.5 1.75
+rel-concentric  record
+rel-fix         push-pin
+rel-length      arrows-horizontal
+rel-distance    draw M8 12H16 M10 10L8 12L10 14 M14 10L16 12L14 14|o 4.5 12 1.75|o 19.5 12 1.75
+rel-angle       draw M20 19H4L14 5|.M4 19H12A8 8 0 0 0 8.65 12.5Z
+
+# 3D
+box3d           package
+fold            draw M3 19H12L18 8 M21 19A9 9 0 0 0 19 13.35 M19.25 16.6L19 13.35L22 14
+base            anchor-simple
+phase           list-numbers
+view-iso        cube-focus
+view-front      draw M12 3L20.25 7.5V16.5L12 21L3.75 16.5V7.5Z M3.75 7.5L12 12L20.25 7.5 M12 12V21|.M3.75 7.5L12 12V21L3.75 16.5Z
+view-back       draw M12 3L20.25 7.5V16.5L12 21L3.75 16.5V7.5Z M12 3V12 M3.75 16.5L12 12L20.25 16.5|.M12 3L20.25 7.5V16.5L12 12Z
+view-top        draw M12 3L20.25 7.5V16.5L12 21L3.75 16.5V7.5Z M3.75 7.5L12 12L20.25 7.5 M12 12V21|.M12 3L20.25 7.5L12 12L3.75 7.5Z
+view-bottom     draw M12 3L20.25 7.5V16.5L12 21L3.75 16.5V7.5Z M12 3V12 M3.75 16.5L12 12L20.25 16.5|.M12 12L20.25 16.5L12 21L3.75 16.5Z
+view-left       draw M12 3L20.25 7.5V16.5L12 21L3.75 16.5V7.5Z M12 3V12 M3.75 16.5L12 12L20.25 16.5|.M12 3V12L3.75 16.5V7.5Z
+view-right      draw M12 3L20.25 7.5V16.5L12 21L3.75 16.5V7.5Z M3.75 7.5L12 12L20.25 7.5 M12 12V21|.M20.25 7.5V16.5L12 21V12Z
+shade-solid     draw M12 3L20.25 7.5V16.5L12 21L3.75 16.5V7.5Z|.M12 3L20.25 7.5V16.5L12 21L3.75 16.5V7.5Z
+shade-wired     cube
+shade-transparent cube-transparent
+shade-wire      draw M12 3L20.25 7.5V16.5L12 21L3.75 16.5V7.5Z M3.75 7.5L20.25 16.5 M20.25 7.5L3.75 16.5 M12 3V21
+perspective     perspective
+start           skip-back
+back-step       caret-line-left
+reverse         rewind
+play            play
+pause           pause
+step            caret-line-right
+end             skip-forward
+product         jar-label
+video           film-strip
+camera          camera
+images          images
+
+# Sheets, dies and machines
+flat            draw M3.5 9H20.5V17.5H3.5Z M9 9V17.5 M15 9V17.5 M9 9V4H15V9
+layout          layout
+layout-auto     lightning
+nest            puzzle-piece
+plan            clipboard-text
+turn-180        arrows-down-up
+dieboard        draw M3 4.5H21V19.5H3Z M7 8.5H17V15.5H7Z M12 8.5V15.5
+bridge          draw M3 15.5H7.5A4.5 4.5 0 0 1 16.5 15.5H21 M7.5 15.5V18.5 M16.5 15.5V18.5
+nick            draw M3 12H9.25 M14.75 12H21 M9.25 8V16 M14.75 8V16
+strip           draw M3 8H8 M16 8H21 M12 3.5V10 M9.5 7.5L12 10L14.5 7.5 M8.75 13.5H15.25V20H8.75Z
+varnish         drop
+counterplate    draw M6 4.5H18A3 3 0 0 1 21 7.5V16.5A3 3 0 0 1 18 19.5H6A3 3 0 0 1 3 16.5V7.5A3 3 0 0 1 6 4.5Z M7.5 10H16.5 M7.5 14H16.5
+cam             path
+path            file-code
+cost            calculator
+page            article
+
+# General
+edit            pencil-simple
+check           check
+inspect         list-checks
+add             plus
+close           x
+up              caret-up
+down            caret-down
+left            caret-left
+right           caret-right
+folder          folder
+eye             eye
+eye-off         eye-slash
+lock            lock-simple
+unlock          lock-simple-open
+more            dots-three
+home            house
+components      shapes
+settings        gear-six
+warning         warning
+help            question
+search          magnifying-glass
+
+# Welcome and help
+globe           globe-simple
+news            megaphone-simple
+wave            hand-waving
+code            code

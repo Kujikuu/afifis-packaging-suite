@@ -1,0 +1,347 @@
+component glue_flap
+title Glue flap
+folder Individual Components/Flaps
+note Joins the first panel to the last one.
+anchors 120
+param GL 14 min=3 group=Flaps "Glue flap width"
+param GLA 15 min=0 max=60 group=Flaps "Glue flap angle"
+param GLB GLA min=0 max=85 group=Flaps "Glue flap angle at the other end"
+param FA 90 "Fold angle"
+let s GL*tan(GLA)
+crease fold=FA step=1 inset=1: M 0 0 L W 0
+cut: M 0 0 L s GL L W-GL*tan(GLB) GL L W 0
+panel W/2 GL/2 Glue flap
+===
+component tuck_top
+title Tuck end
+folder Compound Components/Tops and Bottoms/Tucks
+note Lid with a tuck and two dust flaps.
+anchors A B A B
+param LP 1 "Panel with the lid, 1 or 3"
+param LD B-d() min=3 group=Flaps "Lid depth"
+param TH max(8,min(18,B*0.32)) min=3 group=Flaps "Tuck height"
+param TR TH*0.6 min=0 group=Flaps "Tuck corner radius"
+param SL min(7,A*0.12) min=0 group=Flaps "Slit beside the tuck"
+param DH min(B*0.62,A*0.48) min=3 group=Flaps "Dust flap height"
+let x1 W1
+let x2 x1+W2
+let x3 x2+W3
+let x4 x3+W4
+let a if(LP<2,0,x2)
+let b if(LP<2,x1,x3)
+crease fold=90 step=5: M a 0 H b
+if SL>0
+cut: M a LD H a+SL
+cut: M b LD H b-SL
+end
+crease fold=90 step=4: M a+SL LD H b-SL
+cut: M a 0 V LD L a+0.3 LD+TH r=TR H b-0.3 r=TR L b LD V 0
+crease fold=90 step=3 inset=1: M x1 0 H x2
+crease fold=90 step=3 inset=1: M x3 0 H x4
+if LP<2
+cut: M x1 0 L x1+0.7 1.5 V DH r=4 H x2-DH*0.35 r=4 L x2 DH*0.28 V 0
+cut: M x3 0 V DH*0.28 L x3+DH*0.35 DH r=4 H x4-0.7 r=4 V 1.5 L x4 0
+else
+cut: M x1 0 V DH*0.28 L x1+DH*0.35 DH r=4 H x2-0.7 r=4 V 1.5 L x2 0
+cut: M x3 0 L x3+0.7 1.5 V DH r=4 H x4-DH*0.35 r=4 L x4 DH*0.28 V 0
+end
+point lid0 a 0
+point lid1 b 0
+dim a+(b-a)*0.7 0 a+(b-a)*0.7 LD 0 LD
+dim a+(b-a)*0.3 LD a+(b-a)*0.3 LD+TH 0 TH
+panel a+(b-a)*0.04 LD/2 Lid
+panel (a+b)/2 LD+TH/2 Tuck flap
+panel (x1+x2)/2 DH*0.3 Dust flap
+panel (x3+x4)/2 DH*0.3 Dust flap
+===
+component tuck_hang
+title Tuck end with hang tab
+folder Compound Components/Tops and Bottoms/Tucks
+note The panel across from the lid goes up into a tab with a euro hole.
+anchors A B A B
+param LP 1 "Panel with the lid, 1 or 3"
+param LD B-d() min=3 group=Flaps "Lid depth"
+param TH max(8,min(18,B*0.32)) min=3 group=Flaps "Tuck height"
+param TR TH*0.6 min=0 group=Flaps "Tuck corner radius"
+param SL min(7,A*0.12) min=0 group=Flaps "Slit beside the tuck"
+param DH min(B*0.62,A*0.48) min=3 group=Flaps "Dust flap height"
+param HT 32 min=18 group=Hanging "Hang tab height"
+param HY 12 min=8 group=Hanging "Hole distance from the top"
+let x1 W1
+let x2 x1+W2
+let x3 x2+W3
+let x4 x3+W4
+let a if(LP<2,0,x2)
+let b if(LP<2,x1,x3)
+let e if(LP<2,x2,0)
+let f if(LP<2,x3,x1)
+crease fold=90 step=5: M a 0 H b
+if SL>0
+cut: M a LD H a+SL
+cut: M b LD H b-SL
+end
+crease fold=90 step=4: M a+SL LD H b-SL
+cut: M a 0 V LD L a+0.3 LD+TH r=TR H b-0.3 r=TR L b LD V 0
+crease fold=90 step=3 inset=1: M x1 0 H x2
+crease fold=90 step=3 inset=1: M x3 0 H x4
+if LP<2
+cut: M x1 0 L x1+0.7 1.5 V DH r=4 H x2-DH*0.35 r=4 L x2 DH*0.28 V 0
+cut: M x3 0 V DH*0.28 L x3+DH*0.35 DH r=4 H x4-0.7 r=4 V 1.5 L x4 0
+else
+cut: M x1 0 V DH*0.28 L x1+DH*0.35 DH r=4 H x2-0.7 r=4 V 1.5 L x2 0
+cut: M x3 0 L x3+0.7 1.5 V DH r=4 H x4-DH*0.35 r=4 L x4 DH*0.28 V 0
+end
+open: M e 0 H f
+cut: M e 0 V HT r=8 H f r=8 V 0
+let c (e+f)/2
+let y HT-HY
+cut: M c-13 y+3 A c-13 y-3 3 H c+13 A c+13 y+3 3 H c+4 A c-4 y+3 5 H c-13
+panel (a+b)/2 LD/2 Lid
+panel (a+b)/2 LD+TH/2 Tuck flap
+panel (x1+x2)/2 DH*0.3 Dust flap
+panel (x3+x4)/2 DH*0.3 Dust flap
+===
+component seal_end
+title Full overlap seal end
+folder Compound Components/Tops and Bottoms/Seal ends
+note Four flaps that are glued shut.
+anchors A B A B
+param LP 1 "Outer panel, 1 or 3"
+param SD B-d() min=3 group=Flaps "Seal flap depth"
+param SN SD min=3 group=Flaps "Inner seal flap depth"
+param SI min(B*0.7,A*0.48) min=3 group=Flaps "Dust flap depth"
+let x1 W1
+let x2 x1+W2
+let x3 x2+W3
+let x4 x3+W4
+let da if(LP<2,SD,SN)
+let db if(LP<2,SN,SD)
+crease fold=90 step=if(LP<2,5,4) inset=if(LP<2,0,1): M 0 0 H x1
+crease fold=90 step=if(LP<2,4,5) inset=if(LP<2,1,0): M x2 0 H x3
+crease fold=90 step=3 inset=2: M x1 0 H x2
+crease fold=90 step=3 inset=2: M x3 0 H x4
+cut: M 0 0 L 0.8 2 V da r=2 H x1-0.8 r=2 V 2 L x1 0
+cut: M x2 0 L x2+0.8 2 V db r=2 H x3-0.8 r=2 V 2 L x3 0
+cut: M x1 0 L x1+1 2 L x1+3 SI r=3 H x2-3 r=3 L x2-1 2 L x2 0
+cut: M x3 0 L x3+1 2 L x3+3 SI r=3 H x4-3 r=3 L x4-1 2 L x4 0
+panel if(LP<2,x1/2,(x2+x3)/2) SD*0.3 Outer seal flap
+panel if(LP<2,(x2+x3)/2,x1/2) SN*0.3 Inner seal flap
+panel (x1+x2)/2 SI/2 Dust flap
+panel (x3+x4)/2 SI/2 Dust flap
+===
+component snap_lock
+title Snap-lock bottom
+folder Compound Components/Tops and Bottoms/Snap locks
+note The 1-2-3 bottom: four flaps that lock without glue.
+anchors A B A B
+param LP 1 "Panel that locks last, 1 or 3"
+param S1 B*0.5 min=3 group=Bottom "Shoulder depth"
+param S2 B*0.5+max(8,B*0.22) min=5 group=Bottom "Full depth"
+param SW A*0.2 min=2 group=Bottom "Shoulder width"
+let x1 W1
+let x2 x1+W2
+let x3 x2+W3
+let x4 x3+W4
+let a if(LP<2,0,x2)
+let b if(LP<2,x1,x3)
+let e if(LP<2,x2,0)
+let f if(LP<2,x3,x1)
+crease fold=90 step=4: M a 0 H b
+cut: M a 0 L a+SW S1 V S2 r=2 H b-SW r=2 V S1 L b 0
+crease fold=90 step=2 inset=2: M e 0 H f
+cut: M e 0 L e+0.8 1.5 V S2 r=3 H e+SW-0.5 r=2 V S1 r=2 H f-SW+0.5 r=2 V S2 r=2 H f-0.8 r=3 V 1.5 L f 0
+crease fold=90 step=3 inset=1: M x1 0 H x2
+crease fold=90 step=3 inset=1: M x3 0 H x4
+let k W2
+if LP<2
+cut: M x1 0 L x1+0.8 1.5 V S1*0.62 L x1+k*0.42 S1 L x1+k*0.36 S2 r=4 H x2-0.8 r=3 V 1.5 L x2 0
+let k W4
+cut: M x3 0 L x3+0.8 1.5 V S2 r=3 H x4-k*0.36 r=4 L x4-k*0.42 S1 L x4-0.8 S1*0.62 V 1.5 L x4 0
+else
+cut: M x1 0 L x1+0.8 1.5 V S2 r=3 H x2-k*0.36 r=4 L x2-k*0.42 S1 L x2-0.8 S1*0.62 V 1.5 L x2 0
+let k W4
+cut: M x3 0 L x3+0.8 1.5 V S1*0.62 L x3+k*0.42 S1 L x3+k*0.36 S2 r=4 H x4-0.8 r=3 V 1.5 L x4 0
+end
+panel (a+b)/2 S1*0.4 Locking flap
+panel (e+f)/2 S1*0.4 Bottom flap
+panel (x1+x2)/2 S1*0.3 Side bottom flap
+panel (x3+x4)/2 S1*0.3 Side bottom flap
+===
+component crash_lock
+title Crash-lock bottom
+folder Compound Components/Tops and Bottoms/Crash locks
+note Glued bottom that opens by itself when the box is squeezed.
+anchors A B A B
+param LP 1 "Panel that locks last, 1 or 3"
+param C1 B*0.5 min=3 group=Bottom "Lock line depth"
+param C2 B*0.5+max(6,B*0.2) min=5 group=Bottom "Full depth"
+param CG max(8,B*0.3) min=4 group=Bottom "Glue zone width"
+param CV No group=Bottom "One flap covers the whole bottom"
+let x1 W1
+let x2 x1+W2
+let x3 x2+W3
+let x4 x3+W4
+crease fold=90 step=3 inset=1: M 0 0 H x1
+crease fold=90 step=3 inset=1: M x2 0 H x3
+if CV
+cut: M 0 0 L 0.6 1.5 V B-d() r=4 H x1-2 r=4 L x1-1.5 1.5 L x1 0
+cut: M x2 0 L x2+0.6 1.5 V C2 r=4 H x3-3 r=5 L x3-1.5 1.5 L x3 0
+else
+let m W1*0.42
+cut: M 0 0 L 0.6 1.5 V C2 r=4 H m r=3 L m+2 C1 r=2 H x1-3 r=5 L x1-1.5 1.5 L x1 0
+let m W3*0.42
+cut: M x2 0 L x2+0.6 1.5 V C2 r=4 H x2+m r=3 L x2+m+2 C1 r=2 H x3-3 r=5 L x3-1.5 1.5 L x3 0
+end
+let q min(C1,W2*0.7)
+crease fold=90 step=3 inset=2: M x1 0 H x2
+back fold=0 step=3: M x2 0 L x2-q q
+cut: M x1 0 L x1+2 2 L x1+W2*0.12 q r=4 H x2-q
+cut: M x2-q q H x2-CG*0.1 r=4 L x2-0.8 2 L x2 0
+let q min(C1,W4*0.7)
+crease fold=90 step=3 inset=2: M x3 0 H x4
+back fold=0 step=3: M x4 0 L x4-q q
+cut: M x3 0 L x3+2 2 L x3+W4*0.12 q r=4 H x4-q
+cut: M x4-q q H x4-CG*0.1 r=4 L x4-0.8 2 L x4 0
+glue: M x2-q*0.72 q-2 L x2-2.5 q-2 L x2-2.5 q*0.3 Z
+glue: M x4-q*0.72 q-2 L x4-2.5 q-2 L x4-2.5 q*0.3 Z
+panel x1*0.3 C1*0.4 Bottom flap
+panel x2+W3*0.3 C1*0.4 Bottom flap
+panel x1+W2*0.4 min(C1,W2*0.7)*0.3 Side bottom flap
+panel x3+W4*0.4 min(C1,W4*0.7)*0.3 Side bottom flap
+panel x2-min(C1,W2*0.7)*0.4 min(C1,W2*0.7)*0.7 Glue corner
+panel x4-min(C1,W4*0.7)*0.4 min(C1,W4*0.7)*0.7 Glue corner
+===
+component claw_lock
+title Claw lock
+folder Compound Components/Tops and Bottoms/Claw locks
+note A hooked tongue goes into two slits. Opens and closes many times.
+anchors A B A B
+param LP 1 "Panel with the tongue, 1 or 3"
+param KY B*0.42 min=3 group=Flaps "Tongue neck distance"
+param KD B*0.82 min=6 group=Flaps "Slit panel depth"
+param KW A*0.42 min=6 group=Flaps "Tongue width"
+param DH min(B*0.62,A*0.48) min=3 group=Flaps "Dust flap height"
+let x1 W1
+let x2 x1+W2
+let x3 x2+W3
+let x4 x3+W4
+let a if(LP<2,0,x2)
+let b if(LP<2,x1,x3)
+let e if(LP<2,x2,0)
+let f if(LP<2,x3,x1)
+let c (a+b)/2
+let g (e+f)/2
+let y KY
+let t KW/2
+let hk max(2,KW*0.1)
+crease fold=90 step=5: M a 0 H b
+cut: M a 0 L a+0.8 2 V y*0.7 r=5 L c-t y r=3 L c-t y+hk*1.6 r=1 L c-t-hk y+hk*2.4 r=2 L c-t y+hk*4.5 r=5 H c+t r=5 L c+t+hk y+hk*2.4 r=2 L c+t y+hk*1.6 r=1 V y r=3 L b-0.8 y*0.7 r=5 V 2 L b 0
+crease fold=90 step=4 inset=1: M e 0 H f
+cut: M e 0 L e+0.8 2 V KD r=5 H f-0.8 r=5 V 2 L f 0
+cut: M g-t-hk*0.3 B-y-hk*0.6 L g-t+hk*0.9 B-y-hk*3.2
+cut: M g+t+hk*0.3 B-y-hk*0.6 L g+t-hk*0.9 B-y-hk*3.2
+crease fold=90 step=3 inset=2: M x1 0 H x2
+crease fold=90 step=3 inset=2: M x3 0 H x4
+cut: M x1 0 V DH*0.2 L x1+DH*0.2 DH r=4 H x2-DH*0.2 r=4 L x2 DH*0.2 V 0
+cut: M x3 0 V DH*0.2 L x3+DH*0.2 DH r=4 H x4-DH*0.2 r=4 L x4 DH*0.2 V 0
+panel c y*0.4 Tongue flap
+panel (e+f)/2 KD*0.2 Slit flap
+panel (x1+x2)/2 DH*0.3 Dust flap
+panel (x3+x4)/2 DH*0.3 Dust flap
+===
+component gable_top
+title Gable top with handle
+folder Compound Components/Tops and Bottoms/Gable tops
+note Sloping roof with a carrying handle.
+anchors A B A B
+param GD B*0.72 min=B*0.52 group=Top "Roof length"
+param GH 32 min=8 group=Top "Handle height"
+param GW min(80,A*0.5) min=20 group=Top "Handle hole width"
+param GT 16 min=8 group=Top "Handle hole height"
+param GO Yes group=Top "Holes in the handle"
+let x1 W1
+let x2 x1+W2
+let x3 x2+W3
+let x4 x3+W4
+let hz sqrt(GD^2-B^2/4)
+let t asin(B/2/GD)
+let aa B^2/4+GD^2
+let k1 (B^2/2)/aa
+let k2 GD^2/aa
+let dt (k1*B/2)*(k2*B/2)+(B-k1*B/2)*(B/2*(1-k2))-k1*hz*hz*(1-k2)
+let n1 sqrt((k1*B/2)^2+(B-k1*B/2)^2+(k1*hz)^2)
+let n2 sqrt((k2*B/2)^2+(B/2*(1-k2))^2+(hz*(1-k2))^2)
+let th 180-acos(max(-1,min(1,dt/(n1*n2))))
+let ty GD+GH
+crease fold=t step=4: M 0 0 H x1
+crease fold=t step=4: M x2 0 H x3
+back fold=-t step=4: M 0 GD H x1
+back fold=-t step=4: M x2 GD H x3
+crease fold=180 step=3 inset=1: M x1 0 V GD
+crease fold=180 step=3 inset=1: M x2 0 V GD
+crease fold=180 step=3 inset=1: M x3 0 V GD
+crease fold=180 step=3 inset=1: M x1 GD V ty
+crease fold=180 step=3 inset=1: M x2 GD V ty
+crease fold=180 step=3 inset=1: M x3 GD V ty
+crease fold=atan2(B/2,hz) step=3: M x1 0 H x2
+crease fold=atan2(B/2,hz) step=3: M x3 0 H x4
+let m (x1+x2)/2
+back fold=-th step=3: M x1 0 L m GD
+back fold=-th step=3: M x2 0 L m GD
+crease fold=t step=4: M x1 GD H m
+crease fold=t step=4: M m GD H x2
+back fold=-180 step=3: M m GD V ty
+let m (x3+x4)/2
+back fold=-th step=3: M x3 0 L m GD
+back fold=-th step=3: M x4 0 L m GD
+crease fold=t step=4: M x3 GD H m
+crease fold=t step=4: M m GD H x4
+back fold=-180 step=3: M m GD V ty
+cut: M 0 0 V ty
+cut: M 0 ty H x1
+cut: M x1 ty H x2
+cut: M x2 ty H x3
+cut: M x3 ty H x4
+cut: M x4 ty V 0
+let hy GD+(GH-GT)/2
+if GO
+cut: R W1/2-GW/2 hy GW GT GT/2-0.1
+cut: R x2+W3/2-GW/2 hy GW GT GT/2-0.1
+end
+panel x1/2 GD/2 Roof panel
+panel (x2+x3)/2 GD/2 Roof panel
+panel 2 GD+GH/2 Handle
+panel x2+2 GD+GH/2 Handle
+panel (x1+x2)/2 GD*0.3 Gable end
+panel (x3+x4)/2 GD*0.3 Gable end
+panel x1+1 GD*0.8 Gusset
+panel x2-1 GD*0.8 Gusset
+panel x3+1 GD*0.8 Gusset
+panel x4-1 GD*0.8 Gusset
+panel x1+2 GD+GH/2 Handle side
+panel x2-2 GD+GH/2 Handle side
+panel x3+2 GD+GH/2 Handle side
+panel x4-2 GD+GH/2 Handle side
+===
+component rsc_flaps
+title Slotted flaps
+folder Compound Components/Tops and Bottoms/Corrugated
+note Four flaps with slots between them.
+anchors L+d() B+d() L+d() B+d()/2
+param FO (B+AS)/2 min=5 group=Flaps "Outer flap depth"
+param FI (B+AS)/2 min=5 group=Flaps "Inner flap depth"
+param SW max(4,d()+2) min=0 group=Flaps "Slot width"
+let x1 W1
+let x2 x1+W2
+let x3 x2+W3
+let x4 x3+W4
+let s SW/2
+crease fold=90 step=5: M 0 0 H x1-s
+crease fold=90 step=3 inset=1: M x1+s 0 H x2-s
+crease fold=90 step=5: M x2+s 0 H x3-s
+crease fold=90 step=3 inset=1: M x3+s 0 H x4
+cut: M 0 0 V FO H x1-s V 0 H x1+s V FI H x2-s V 0 H x2+s V FO H x3-s V 0 H x3+s V FI H x4 V 0
+panel x1/2 FO/2 Outer flap
+panel (x2+x3)/2 FO/2 Outer flap
+panel (x1+x2)/2 FI/2 Inner flap
+panel (x3+x4)/2 FI/2 Inner flap

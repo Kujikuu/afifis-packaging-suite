@@ -1,0 +1,12 @@
+[package]
+name = "tayya-text"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ab_glyph = "0.2"
+harfrust = "0.15"
+unicode-bidi = "0.3"
+tayya-geom.workspace = true

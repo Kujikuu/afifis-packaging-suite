@@ -1,0 +1,22 @@
+[package]
+name = "tayya-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+image.workspace = true
+base64.workspace = true
+tayya-text.workspace = true
+flate2 = "1"
+serde_json.workspace = true
+tayya-geom.workspace = true
+tayya-model.workspace = true
+acadrust = { version = "0.7", default-features = false }
+spade = "2.15"
+hayro = "0.10.0"
+svg2pdf = "0.13.0"
+
+[dev-dependencies]
+tayya-library.workspace = true

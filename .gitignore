@@ -1,0 +1,14 @@
+target/
+dist/
+*.log
+__pycache__/
+
+# Fonts that can't be shared. See the README in that folder.
+/private-fonts/*
+!/private-fonts/README.md
+*Somar*.otf
+*Somar*.ttf
+*Somar*.woff*
+
+# Made by packaging/windows/pages.py
+/packaging/windows/pages/
