@@ -1,7 +1,7 @@
 //! Corrugated boxes that FEFCO has no number for: mailers, boxes that turn into shelf trays,
 //! moving and storage boxes, bottle shippers, produce trays and pallet boxes.
 
-use super::blank::{piece, tray, Piece, Reach};
+use super::blank::{between, piece, tray, tray_for, Piece, Reach};
 use super::{Board, Design};
 
 const TOP: &[&str] = &["t0", "t1", "t2", "t3", "t4"];
@@ -65,13 +65,13 @@ const MAILERS: &[(u32, &str, &str, [i32; 3])] = &[
     (
         106,
         "Suitcase box with a handle",
-        "T wall=H {tab=60} lid=B+d() {ear=H*0.5:r8:o2} tuck=H*0.8:r8 B wall=H {tab=60} pad=HA:a0:r14 hand=HA*0.45 L roll=H R roll=H",
+        "T wall=H {tab=60} lid=PB-d() {ear=H*0.5:r8:o2} tuck=H*0.8:r8 B wall=H {tab=60} pad=HA:a0:r14 hand=HA*0.45 L roll=H R roll=H",
         [360, 260, 80],
     ),
     (
         107,
         "Mailer with glued corners and dust flaps",
-        "T wall=H {tab=45} lid=B+d() {ear=H*0.8:r10:o2} tuck=H*0.8:r8 B wall=H {tab=45} L wall=H dust=50 R wall=H dust=50",
+        "T wall=H {tab=45} lid=PB-d() {ear=H*0.8:r10:o2} tuck=H*0.8:r8 B wall=H {tab=45} L wall=H dust=50 R wall=H dust=50",
         [260, 190, 80],
     ),
     (
@@ -95,13 +95,13 @@ const MAILERS: &[(u32, &str, &str, [i32; 3])] = &[
     (
         111,
         "Record mailer with a glued flap",
-        "T wall=H lid=B:s9 wall=H:s10 glue=45:s11:o-1 L wall=H:s3 dust=70:s4 R wall=H:s3 dust=70:s4",
+        "T wall=H lid=B+2*d():s9 wall=H:s10 glue=45:s11:o-1 L wall=H:s3 dust=70:s4 R wall=H:s3 dust=70:s4",
         [325, 325, 20],
     ),
     (
         112,
         "Wrap with cushioned ends",
-        "T wall=H lid=B:s9 wall=H:s10 glue=45:s11:o-1 L hollow=H-2*d() R hollow=H-2*d()",
+        "T wall=H lid=B+2*d():s9 wall=H:s10 glue=45:s11:o-1 L hollow=H-2*d() R hollow=H-2*d()",
         [310, 220, 40],
     ),
     (
@@ -113,7 +113,7 @@ const MAILERS: &[(u32, &str, &str, [i32; 3])] = &[
     (
         114,
         "Mailer with a second bottom",
-        "T wall=H {tab=60} lid=B+d() {ear=H*0.8:r10:o2} tuck=H+d():o1:s10:i1 cover=B-4*d():s11 B wall=H {tab=60} L roll=H R roll=H",
+        "T wall=H {tab=60} lid=PB-d() {ear=H*0.8:r10:o2} tuck=H+d():o1:s10:i1 cover=B-4*d():s11 B wall=H {tab=60} L roll=H R roll=H",
         [260, 190, 70],
     ),
 ];
@@ -122,8 +122,7 @@ fn mailers() -> Vec<Design> {
     let mut v = Vec::new();
     for (no, title, sides, size) in MAILERS {
         // Double walls take their thickness from the inside.
-        let wide = if sides.contains("L roll") { "L+4*d()" } else { "L+2*d()" };
-        let mut d = sized(tray(new(*no, title, "Mailers"), wide, "B+2*d()", sides), *size);
+        let mut d = sized(tray_for(new(*no, title, "Mailers"), sides), *size);
         if sides.contains("window") {
             d = d.set("WW", "L*0.65").set("WH", "B*0.55");
         }
@@ -165,15 +164,20 @@ fn shelf_ready() -> Vec<Design> {
         }
     }
     // One-piece trays with an open front, glued or locked.
-    for (i, (name, back, front, side, wide)) in [
-        ("glued corners", "wall=H {tab=60}", "wall=HF {tab=60}", "", "L+2*d()"),
-        ("glued corners, folds flat", "wall=H {tab=60}", "wall=HF {tab=60}", "flat", "L+2*d()"),
-        ("double front", "wall=H {tab=60}", "roll2=HF {tab=60}", "", "L+2*d()"),
+    for (i, (name, back, front, side)) in [
+        ("glued corners", "wall=H {tab=60}", "wall=HF {tab=60}", ""),
+        ("glued corners, folds flat", "wall=H {tab=60}", "wall=HF {tab=60}", "flat"),
+        ("double front", "wall=H {tab=60}", "roll2=HF {tab=60}", ""),
     ]
     .into_iter()
     .enumerate()
     {
-        let mut d = tray(new(240 + i as u32, &format!("Shelf tray with sloping sides, {name}"), PLACE), wide, "B+2*d()", &format!("T {back} B {front}"));
+        let mut d = tray(
+            new(240 + i as u32, &format!("Shelf tray with sloping sides, {name}"), PLACE),
+            "L+2*d()",
+            &between("B", &format!("T {back} B {front}"), ["T", "B"]),
+            &format!("T {back} B {front}"),
+        );
         for (ends, high_left) in [(["tr", "br"], true), (["bl", "tl"], false)] {
             d = d.on("wall_curve", 0, &ends).with("SF", if high_left { "Yes" } else { "No" });
             if side == "flat" {
@@ -237,14 +241,14 @@ fn storage() -> Vec<Design> {
         (322, "Storage box with a lid, folds flat", "wall=H {diag=1} hand=60", "flat"),
     ] {
         let tab = if flat.is_empty() { "tab=80" } else { "tab=90" };
-        let room = if ends.contains("roll") { 4 } else { 2 };
+        let room = if ends.contains("roll") { 5 } else { 2 };
         let base = format!("T wall=H {{{tab}}} B wall=H {{{tab}}} L {ends} R {ends}");
         let (d, r) = piece(
             new(no, title, PLACE),
             None,
-            &Piece { base: "panel", length: &format!("L+{room}*d()"), width: "B+2*d()", level: 0, upside_down: false, sides: &base },
+            &Piece { base: "panel", length: &format!("L+{room}*d()+1"), width: "B+2*d()", level: 0, upside_down: false, sides: &base },
         );
-        let lid = if room == 4 {
+        let lid = if room == 5 {
             "T wall=LH0 {tab=60} B wall=LH0 {tab=60} L roll=LH0 R roll=LH0"
         } else {
             "T wall=LH0 {tab=60} B wall=LH0 {tab=60} L wall=LH0 R wall=LH0"
@@ -254,7 +258,7 @@ fn storage() -> Vec<Design> {
             Some(&r),
             &Piece {
                 base: "panel",
-                length: &format!("L+{}*d()+2", if room == 4 { 9 } else { 5 }),
+                length: &format!("L+{}*d()+4", if room == 5 { 11 } else { 5 }),
                 width: "B+5*d()+2",
                 level: 1,
                 upside_down: true,
@@ -265,12 +269,10 @@ fn storage() -> Vec<Design> {
     }
     // Archive boxes for folders: the lid hangs on the back and tucks in at the front.
     // Archive boxes for folders: the lid hangs on the back and tucks in at the front.
-    for (no, title, wide, tab, ends) in
-        [(330, "Archive box with a tuck lid", 2, "B*0.48", "wall=H"), (331, "Archive box, double end walls", 4, "B*0.45", "roll=H")]
-    {
-        let sides = format!("T wall=H {{tab={tab}}} lid=B+d() {{ear=60:o2}} tuck=60:r12 B wall=H {{tab={tab}}} L {ends} R {ends}");
+    for (no, title, tab, ends) in [(330, "Archive box with a tuck lid", "B*0.48", "wall=H"), (331, "Archive box, double end walls", "B*0.45", "roll=H")] {
+        let sides = format!("T wall=H {{tab={tab}}} lid=PB-d() {{ear=60:o2}} tuck=60:r12 B wall=H {{tab={tab}}} L {ends} R {ends}");
         // The hole for a finger is in the back of the file, near its top.
-        let d = tray(new(no, title, PLACE), &format!("L+{wide}*d()"), "B+2*d()", &sides).on("round_hole", 0, &["br", "bl"]).with("RY", "H*0.6").with("RDM", 32);
+        let d = tray_for(new(no, title, PLACE), &sides).on("round_hole", 0, &["br", "bl"]).with("RY", "H*0.6").with("RDM", 32);
         v.push(sized(d, [325, 100, 260]));
     }
     // Files for magazines are open at the top and low at the front.
@@ -305,8 +307,8 @@ fn bottles() -> Vec<Design> {
         let mut before: Option<Reach> = None;
         for (level, hole, height) in [(1, "DM*0.94", "HB"), (2, "DM*0.42", "HN")] {
             let sides = format!("T pad={height} B pad={height} L pad={height} R pad={height}");
-            let (next, r) = piece(d, before.as_ref(), &Piece { base: "panel", length: "L-2", width: "B-2", level, upside_down: true, sides: &sides });
-            d = next.on("deck_holes", r.part, &["tl", "tr"]).with("DHR", hole).with("NR", rows).with("DPY", format!("(B-2)/{rows}"));
+            let (next, r) = piece(d, before.as_ref(), &Piece { base: "panel", length: "L-d()-1", width: "B-d()-1", level, upside_down: true, sides: &sides });
+            d = next.on("deck_holes", r.part, &["tl", "tr"]).with("DHR", hole).with("NR", rows).with("DPY", format!("(B-d()-1)/{rows}"));
             before = Some(r);
         }
         let r = before.expect("two platforms");
@@ -348,59 +350,41 @@ fn trays_and_pallets() -> Vec<Design> {
     let post = "{wall=PO:s1:o1|wall=PO*1.414:a135:s1|glue=PO*0.8:a135:s1:q4:o1}";
     let mut v = vec![
         sized(
-            tray(
-                new(500, "Tray with triangular corner posts", PLACE),
-                "L+2*d()",
-                "B+2*d()",
-                &format!("T wall=H {post} B wall=H {post} L wall=H*0.6 R wall=H*0.6"),
-            ),
+            tray_for(new(500, "Tray with triangular corner posts", PLACE), &format!("T wall=H {post} B wall=H {post} L wall=H*0.6 R wall=H*0.6")),
             [560, 360, 130],
         )
         .set("PO", 55),
         sized(
-            tray(
+            tray_for(
                 new(501, "Tray with triangular corner posts and end rims", PLACE),
-                "L+2*d()",
-                "B+2*d()",
                 &format!("T wall=H {post} B wall=H {post} L wall=H dust=45:q30:r0:o-1 R wall=H dust=45:q30:r0:o-1"),
             ),
             [560, 360, 130],
         )
         .set("PO", 55),
         sized(
-            tray(
+            tray_for(
                 new(502, "Tray with stacking tabs and double ends", PLACE),
-                "L+4*d()",
-                "B+2*d()",
                 "T wall=H*0.7 {tab=70} B wall=H*0.7 {tab=70} L roll=H lug=12 ^notch=12 R roll=H lug=12 ^notch=12",
             ),
             [560, 360, 130],
         ),
         sized(
-            tray(
+            tray_for(
                 new(503, "Crate with air holes", PLACE),
-                "L+4*d()",
-                "B+2*d()",
                 "T wall=H holes=70 {tab=70} B wall=H holes=70 {tab=70} L roll=H hand=35 ~hand=35 R roll=H hand=35 ~hand=35",
             ),
             [380, 280, 120],
         ),
         sized(
-            tray(
+            tray_for(
                 new(504, "Fruit punnet with a handle", PLACE),
-                "L+2*d()",
-                "B+2*d()",
                 "T wall=H {tab=40} B wall=H {tab=40} L wall=H pad=120:a0:q12:r16 hand=30 R wall=H pad=120:a0:q12:r16 hand=30",
             ),
             [220, 150, 90],
         ),
         sized(
-            tray(
-                new(505, "Tray with a rim on two sides", PLACE),
-                "L+2*d()",
-                "B+2*d()",
-                "T wall=H {tab=70} lid=40:q12 B wall=H {tab=70} lid=40:q12 L wall=H R wall=H",
-            ),
+            tray_for(new(505, "Tray with a rim on two sides", PLACE), "T wall=H {tab=70} lid=40:q12 B wall=H {tab=70} lid=40:q12 L wall=H R wall=H"),
             [380, 280, 90],
         ),
     ];

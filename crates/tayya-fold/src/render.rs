@@ -50,6 +50,11 @@ impl View {
         let dir = self.ahead * self.dist + self.right * ((q.x - self.mid.x) / self.scale) + self.up * ((self.mid.y - q.y) / self.scale);
         (eye, dir.unit())
     }
+    /// Size of a pixel at a place, in mm.
+    pub fn mm_per_pixel(&self, p: V3) -> f64 {
+        let k = self.dist / (self.dist + (p - self.center).dot(self.ahead)).max(self.dist * 0.05);
+        1.0 / (self.scale * k).max(1e-9)
+    }
     pub fn eye(&self) -> V3 {
         self.center - self.ahead * self.dist
     }
@@ -278,39 +283,8 @@ fn shade(s: &Scene, t: &Raster, w: [f64; 3], light: &Light, view: &View, shadows
         n = -n;
     }
     let uv = tri.uv[0] * k[0] + tri.uv[1] * k[1] + tri.uv[2] * k[2];
-    let rgb = |c: [u8; 3]| c.map(|v| f32::from(v) / 255.0);
-    let mut c = match tri.surface {
-        Surface::Front => rgb(s.front),
-        Surface::Back => rgb(s.back),
-        Surface::Goods => s.mesh.goods.get(tri.panel - s.mesh.places.len()).map_or([0.8; 3], |c| rgb(*c)),
-        Surface::Edge => {
-            let base = rgb(s.back).map(|v| v * 0.93);
-            match s.flute {
-                // Dark gaps between the waves of the middle layer.
-                Some(len) if view.scale * sum > 1.2 => {
-                    let wave = (uv.x / len * std::f64::consts::TAU).sin() * 0.5 + 0.5;
-                    let depth = tri.uv.iter().map(|p| p.y).fold(0.0, f64::max).max(1e-6);
-                    let v = uv.y / depth;
-                    let gap = if v < 0.12 || v > 0.88 { 0.0 } else { (1.0 - ((v - wave).abs() * 3.2).min(1.0)) * -1.0 + 1.0 };
-                    base.map(|b| b * (1.0 - 0.42 * gap as f32))
-                }
-                _ => base,
-            }
-        }
-    };
-    if let Some(art) = s.artwork {
-        let tex = match tri.surface {
-            Surface::Front => art.front.as_ref(),
-            Surface::Back => art.back.as_ref(),
-            Surface::Edge | Surface::Goods => None,
-        };
-        if let Some(tex) = tex {
-            let a = art.sample(tex, uv, 1.0 / (view.scale * sum).max(1e-6));
-            for i in 0..3 {
-                c[i] = c[i] * (1.0 - a[3]) + a[i];
-            }
-        }
-    }
+    let look = Look { front: s.front, back: s.back, flute: s.flute, artwork: s.artwork, goods: &s.mesh.goods, panels: s.mesh.places.len() };
+    let mut c = look.color(tri, uv, 1.0 / (view.scale * sum).max(1e-6));
     if s.highlight == Some(tri.panel) && tri.surface != Surface::Edge {
         for i in 0..3 {
             c[i] = c[i] * 0.55 + HIGHLIGHT[i] * 0.45;
@@ -322,6 +296,57 @@ fn shade(s: &Scene, t: &Raster, w: [f64; 3], light: &Light, view: &View, shadows
     let fill = n.dot(light.fill).max(0.0) as f32;
     let power = 0.65 + 0.10 * sky + 0.12 * fill + 0.27 * direct * lit;
     c.map(|v| (v * power).min(1.0))
+}
+
+/// What the board and the products look like before any light falls on them.
+pub(crate) struct Look<'a> {
+    pub front: [u8; 3],
+    pub back: [u8; 3],
+    pub flute: Option<f64>,
+    pub artwork: Option<&'a Artwork>,
+    pub goods: &'a [[u8; 3]],
+    /// Products have the panel numbers after this.
+    pub panels: usize,
+}
+
+impl Look<'_> {
+    /// Colour at a place on a triangle. `spread` is how many mm one pixel covers there.
+    pub fn color(&self, tri: &Tri, uv: P2, spread: f64) -> [f32; 3] {
+        let rgb = |c: [u8; 3]| c.map(|v| f32::from(v) / 255.0);
+        let mut c = match tri.surface {
+            Surface::Front => rgb(self.front),
+            Surface::Back => rgb(self.back),
+            Surface::Goods => self.goods.get(tri.panel - self.panels).map_or([0.8; 3], |c| rgb(*c)),
+            Surface::Edge => {
+                let base = rgb(self.back).map(|v| v * 0.93);
+                match self.flute {
+                    // Dark gaps between the waves of the middle layer.
+                    Some(len) if spread < 0.83 => {
+                        let wave = (uv.x / len * std::f64::consts::TAU).sin() * 0.5 + 0.5;
+                        let depth = tri.uv.iter().map(|p| p.y).fold(0.0, f64::max).max(1e-6);
+                        let v = uv.y / depth;
+                        let gap = if v < 0.12 || v > 0.88 { 0.0 } else { (1.0 - ((v - wave).abs() * 3.2).min(1.0)) * -1.0 + 1.0 };
+                        base.map(|b| b * (1.0 - 0.42 * gap as f32))
+                    }
+                    _ => base,
+                }
+            }
+        };
+        if let Some(art) = self.artwork {
+            let tex = match tri.surface {
+                Surface::Front => art.front.as_ref(),
+                Surface::Back => art.back.as_ref(),
+                Surface::Edge | Surface::Goods => None,
+            };
+            if let Some(tex) = tex {
+                let a = art.sample(tex, uv, spread);
+                for i in 0..3 {
+                    c[i] = c[i] * (1.0 - a[3]) + a[i];
+                }
+            }
+        }
+        c
+    }
 }
 
 /// One main lamp with shadows, one weak lamp from the other side, and a soft shadow on the floor.

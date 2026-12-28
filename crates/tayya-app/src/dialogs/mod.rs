@@ -9,6 +9,7 @@ mod plan;
 mod prefs;
 mod props;
 pub mod small;
+pub mod studio;
 mod wizard;
 
 pub use component::ComponentParams;
@@ -40,6 +41,7 @@ pub enum Dialog {
     Nest(Nesting),
     Plan(RunPlanner),
     Export(Export),
+    Studio(Box<studio::ClientPicture>),
     Imported(Imported),
     Preferences(Page),
     Editor(Box<Editor>),
@@ -66,6 +68,7 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
         Dialog::Nest(l) => l.show(app, ctx),
         Dialog::Plan(l) => l.show(app, ctx),
         Dialog::Export(e) => e.show(app, ctx),
+        Dialog::Studio(s) => s.show(app, ctx),
         Dialog::Imported(i) => i.show(app, ctx),
         Dialog::Preferences(p) => prefs::show(app, ctx, p),
         Dialog::Editor(e) => e.show(app, ctx),

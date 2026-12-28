@@ -53,7 +53,7 @@ pub fn all(simple: bool) -> Vec<(&'static str, Vec<Entry>)> {
             ChangeStyle Explode]),
         ("Dimensions", list![DimLinear DimAligned DimRadius DimDiameter DimAngle sep DimAuto ToggleDims sep Measure]),
         ("Layout", list![NewLayout AutoLayout NestLayout PlanRun sep TurnPlaced]),
-        ("Tools", list![New3D ImportModel sep NewDieboard NewStripping NewVarnish NewCounterplate NewCam NewPrint sep CheckDesign CostCalc ComponentEditor sep Preferences]),
+        ("Tools", list![New3D ImportModel ClientPicture sep NewDieboard NewStripping NewVarnish NewCounterplate NewCam NewPrint sep CheckDesign CostCalc ComponentEditor sep Preferences]),
         ("Window", list![windows]),
         ("Help", list![Guide Shortcuts News sep About]),
     ]

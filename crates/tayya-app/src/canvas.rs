@@ -158,6 +158,10 @@ pub fn show(app: &mut App, ui: &mut Ui) {
         mark_side(app, &mut doc, &p, &screen, free.filter(|_| raw.is_some() && matches!(app.drag, Drag::None)), c);
     }
 
+    if simple && editable {
+        crate::simple::mark_findings(app, &p, &screen);
+    }
+
     interact(app, &mut doc, ui, &resp, &screen, &derived, pick, under, hover_blank);
     if editable {
         preview(app, &mut doc, &p, &screen, dark, c, pick, under);

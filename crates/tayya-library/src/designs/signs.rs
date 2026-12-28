@@ -183,7 +183,7 @@ fn bins() -> Vec<Design> {
     d.uses[0].binds.push(("PV", "0".into()));
     let d = d.on("beyond", 0, &["t0", "t1"]).with("OFF", "HI+40");
     let line = d.last();
-    let mut d = d.on("panel", line, &["s", "e"]).with("PL", "L-3").with("PB", "B-3").with("PV", 1).with("PT", "Yes");
+    let mut d = d.on("panel", line, &["s", "e"]).with("PL", "L-d()-1").with("PB", "B-d()-1").with("PV", 1).with("PT", "Yes");
     let part = d.last();
     d = super::blank::sides(d, part, "T pad=HI:a90 B pad=HI:a90 L pad=HI:a90 R pad=HI:a90").0;
     d.pieces = 2;

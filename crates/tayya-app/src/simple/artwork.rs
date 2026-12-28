@@ -36,7 +36,7 @@ const WIDEST_MARGIN: f64 = 60.0;
 /// Whether there is anything on the box yet.
 pub fn any(app: &App) -> bool {
     let on_box = |o: &Object| matches!(o.geom, Geom::Picture(_) | Geom::Text { .. } | Geom::Code(_));
-    app.doc().and_then(|d| d.project.one_up(d.active)).is_some_and(|o| o.free.iter().any(on_box))
+    app.doc().and_then(|d| d.project.one_up(d.root()?)).is_some_and(|o| o.free.iter().any(on_box))
 }
 
 pub fn show(app: &mut App, ui: &mut Ui) {
@@ -76,7 +76,10 @@ pub fn show(app: &mut App, ui: &mut Ui) {
             app.with_doc(|_, d| d.sel = [o.id].into());
         }
     }
-    let Some(o) = picked else { return };
+    let Some(o) = picked else {
+        ui.add_space(4.0);
+        return super::check::way_in(app, ui);
+    };
     ui.add_space(6.0);
     match &o.geom {
         Geom::Picture(p) => picture(app, ui, o.id, p),
@@ -88,6 +91,8 @@ pub fn show(app: &mut App, ui: &mut Ui) {
     if wide_button(ui, "delete", "Delete").clicked() {
         app.queue.push(Cmd::Delete);
     }
+    ui.add_space(4.0);
+    super::check::way_in(app, ui);
 }
 
 fn picture(app: &mut App, ui: &mut Ui, id: ObjId, p: &Picture) {

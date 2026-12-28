@@ -36,7 +36,7 @@ fn hinged() -> Vec<Design> {
         for (j, (lid, panels, front, side)) in HINGED.iter().enumerate() {
             let rest = rest.replace('@', side).replacen("} L", &format!("}}{front} L"), 1);
             let title = format!("Box with {}, {lid}", body);
-            let wide = if rest.contains("roll") { "L+4*d()" } else { "L" };
+            let wide = if rest.contains("roll") { "L+5*d()+1" } else { "L" };
             let d = tray(new(100 + 10 * i as u32 + j as u32, &title, "Hinged lids"), wide, "B", &format!("T {back} {panels} {rest}"));
             let mut d = match j {
                 3 => sized(d, 220, 160, 75).set("HA", 45).note("HA is the height of the handle."),
@@ -54,7 +54,7 @@ fn hinged() -> Vec<Design> {
         (151, "Mailer carton with a window", "lid=B+d() {ear=H*0.35:r6:o2} window=B*0.2 front=H"),
         (152, "Mailer carton with a tear strip", "lid=B+d() {ear=H*0.35:r6:o2} strip=B*0.2 front=H"),
     ] {
-        let d = tray(new(no, title, "Hinged lids"), "L+4*d()", "B", &format!("T wall=H {{tab=50}} {lid} B wall=H {{tab=50}} L roll=H R roll=H"));
+        let d = tray(new(no, title, "Hinged lids"), "L+5*d()+1", "B", &format!("T wall=H {{tab=50}} {lid} B wall=H {{tab=50}} L roll=H R roll=H"));
         v.push(sized(d, 200, 140, 45).set("WW", "L*0.7").set("WH", "B*0.6"));
     }
     v
@@ -66,24 +66,29 @@ struct Kind {
     wall: Wall,
     corner: Corner,
     flat: bool,
-    /// Room that the walls take from the inside, in board thicknesses.
-    room: u8,
 }
 
 const KINDS: &[Kind] = &[
-    Kind { name: "glued corners", wall: Wall::Single, corner: Corner::Tab, flat: false, room: 0 },
-    Kind { name: "glued corners, folds flat", wall: Wall::Single, corner: Corner::Tab, flat: true, room: 0 },
-    Kind { name: "webbed corners", wall: Wall::Single, corner: Corner::Web, flat: false, room: 0 },
-    Kind { name: "hook lock", wall: Wall::Single, corner: Corner::Hook, flat: false, room: 0 },
-    Kind { name: "double walls, no glue", wall: Wall::Double(0), corner: Corner::Tab, flat: false, room: 4 },
-    Kind { name: "hollow walls", wall: Wall::Hollow, corner: Corner::Tab, flat: false, room: 4 },
+    Kind { name: "glued corners", wall: Wall::Single, corner: Corner::Tab, flat: false },
+    Kind { name: "glued corners, folds flat", wall: Wall::Single, corner: Corner::Tab, flat: true },
+    Kind { name: "webbed corners", wall: Wall::Single, corner: Corner::Web, flat: false },
+    Kind { name: "hook lock", wall: Wall::Single, corner: Corner::Hook, flat: false },
+    Kind { name: "double walls, no glue", wall: Wall::Double(0), corner: Corner::Tab, flat: false },
+    Kind { name: "hollow walls", wall: Wall::Hollow, corner: Corner::Tab, flat: false },
 ];
+
+impl Kind {
+    /// What a tray of this kind needs between its creases, more than what goes inside.
+    fn room(&self) -> String {
+        self.wall.inside().repeat(2)
+    }
+}
 
 /// Adds a tray of that kind. `grow` is what it is bigger than the goods, `height` its walls.
 fn add_tray(d: Design, before: Option<&Reach>, k: &Kind, grow: &str, height: &str, level: i32) -> (Design, Reach) {
-    let (length, width) = (format!("L+{}*d(){grow}", k.room), format!("B+{}*d(){grow}", k.room));
+    let (length, width) = (format!("L{}{grow}", k.room()), format!("B{}{grow}", k.room()));
     // The walls go up around the panel, so the next part has to stay clear of them.
-    let up = if k.room > 0 { format!("2.4*({height})+20") } else { format!("({height})+4") };
+    let up = if k.wall != Wall::Single { format!("2.4*({height})+20") } else { format!("({height})+4") };
     let mut d = d;
     if let Some(b) = before {
         d = d.on("beyond", b.part, &["tl", "tr"]).with("OFF", format!("{}+{up}+15", b.up));
@@ -110,8 +115,10 @@ fn separate() -> Vec<Design> {
         for (j, (lid, height)) in [("low lid", "LH0"), ("full depth lid", "H"), ("lid with a window", "LH0")].into_iter().enumerate() {
             let d = new(200 + 10 * i as u32 + j as u32, &format!("Lid and base, {}, {lid}", k.name), "Separate lids");
             let (d, r) = add_tray(d, None, k, "", "H", 0);
-            let grow = if k.room > 0 { "+5*d()+1" } else { "+3*d()+0.6" };
-            let (mut d, r) = add_tray(d, Some(&r), k, grow, height, 1);
+            // The lid goes around the base. Around hollow walls, a lid with double walls is enough.
+            let grow = format!("{}+3*d()+0.6", k.room());
+            let lid = if k.wall == Wall::Hollow { &KINDS[4] } else { k };
+            let (mut d, r) = add_tray(d, Some(&r), lid, &grow, height, 1);
             if j == 2 {
                 d = d.on("window", r.part, &["tl", "tr"]).with("WW", "W*0.7").with("WH", "B*0.6").with("WY", "B*0.2");
             }
@@ -138,7 +145,7 @@ fn drawers() -> Vec<Design> {
             }
             let sides = format!("T wall=H+2*d()+0.5 lid=BO {top} wall=H+3*d()+0.5:s10 glue=15:s11:o-1");
             let (d, _) = piece(d, Some(&r), &Piece { base: "panel", length: "L+LX", width: "BO", level: 1, upside_down: false, sides: &sides });
-            let mut d = sized(d, 130, 80, 30).set("CT", 12).set("BO", format!("B+{}*d()+1", k.room + 2)).set("LX", format!("{}*d()", k.room));
+            let mut d = sized(d, 130, 80, 30).set("CT", 12).set("BO", format!("B{}+2*d()+1", k.room())).set("LX", format!("0{}", k.room()));
             if j == 1 {
                 d = d.set("WW", "L*0.65").set("WH", "B*0.6");
             }

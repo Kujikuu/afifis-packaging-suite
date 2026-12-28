@@ -107,21 +107,24 @@ fn designs(app: &mut App, ui: &mut Ui) {
     ui.horizontal(|ui| {
         ui.label(egui::RichText::new(tr(if simple { "What do you want to make?" } else { "Start from a design" })).font(theme::strong(20.0)));
         if simple {
-            let w = 280.0;
+            let w = (ui.available_width() - 30.0).clamp(200.0, 400.0);
             ui.add_space((ui.available_width() - w - 6.0).max(8.0));
-            b.search_box(ui, w, "Search: pizza, gift, bottle");
+            b.search_box(ui, w, "Describe it: perfume bottle, 12 cm high");
         }
     });
     ui.add_space(4.0);
     if !simple {
         folder_tabs(&mut b, ui);
     }
+    b.understood(ui);
     ui.add_space(8.0);
     if let Some((s, _)) = b.tiles(app, ui, TILE) {
         if simple {
-            app.start_from(&s);
+            let made = b.open(&s, None);
+            app.start_with(&s, made);
         } else {
             let mut wz = Wizard::new(app, true);
+            wz.search(&b.search);
             wz.choose(s);
             app.dialog = Some(Dialog::New(Box::new(wz)));
         }
@@ -168,7 +171,7 @@ fn folder_tabs(b: &mut gallery::Browser, ui: &mut Ui) {
         }
         let w = 220.0;
         ui.add_space((ui.available_width() - w - 6.0).max(8.0));
-        b.search_box(ui, w, "Search by code or name");
+        b.search_box(ui, w, "Search or describe it");
     });
 }
 

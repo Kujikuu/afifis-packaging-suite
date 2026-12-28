@@ -23,6 +23,14 @@ pub struct Preview {
     turn: (f64, f64),
 }
 
+impl Preview {
+    /// Turns the small box so that it is seen from there.
+    pub fn look_from(&mut self, yaw: f64, pitch: f64) {
+        let usual = Camera::default();
+        self.turn = (yaw - usual.yaw, pitch - usual.pitch);
+    }
+}
+
 pub fn preview(app: &mut App, ui: &mut Ui, high: f32) {
     let r = Rect::from_min_size(ui.cursor().min, vec2(ui.available_width(), high));
     crate::mirror::keep_live(ui, r, |ui| small_box(app, ui, high));
@@ -53,7 +61,7 @@ fn redraw(app: &mut App, ui: &Ui, root: u32, high: f32, turning: bool) {
     let (w, h) = ((ui.min_rect().width() * k) as usize, (high * k) as usize);
     let (doc, version) = (app.at, app.doc().map_or(0, |d| d.version));
     let turn = app.simple.preview.turn;
-    let key = format!("{doc} {root} {version} {w} {h} {turn:?} {}", ui.visuals().dark_mode);
+    let key = format!("{doc} {root} {version} {w} {h} {turn:?} {} {}", ui.visuals().dark_mode, app.simple.check.key());
     let p = &mut app.simple.preview;
     if p.key == key || w < 20 {
         return;
@@ -72,7 +80,8 @@ fn redraw(app: &mut App, ui: &Ui, root: u32, high: f32, turning: bool) {
     let Some((m, f)) = made else { return };
     let usual = Camera::default();
     let cam = Camera { yaw: usual.yaw + turn.0, pitch: (usual.pitch + turn.1).clamp(-89.0, 89.0), ..usual };
-    let pic = view3d::picture(&m, &f, f64::MAX, w, h, Some(bg), &cam);
+    let marked = app.simple.check.marked(&f, version);
+    let pic = view3d::picture_with(&m, &f, marked.as_deref(), f64::MAX, w, h, Some(bg), &cam);
     let image = ColorImage::from_rgba_unmultiplied([pic.w, pic.h], &pic.rgba);
     let p = &mut app.simple.preview;
     p.key = key;
@@ -137,11 +146,10 @@ pub fn show(app: &mut App, ui: &mut Ui) {
     ui.add_space(6.0);
     heading(ui, "Show it to the customer");
     let id = app.doc().map_or(0, |d| d.active);
-    for (icon, name, kind) in [
-        ("image", "Save a picture", Kind::Picture),
-        ("video", "Save a film of the folding", Kind::Video),
-        ("export", "Save a 3D page for the phone", Kind::Web),
-    ] {
+    if wide_button(ui, "image", "Picture for the client").clicked() {
+        app.queue.push(Cmd::ClientPicture);
+    }
+    for (icon, name, kind) in [("video", "Save a film of the folding", Kind::Video), ("export", "Save a 3D page for the phone", Kind::Web)] {
         if wide_button(ui, icon, name).clicked() {
             export::quick(app, &ctx, id, kind, Options::default(), "3D");
         }

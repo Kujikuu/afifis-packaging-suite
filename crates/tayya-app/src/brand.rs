@@ -13,6 +13,9 @@ pub const BLACK: Color32 = Color32::from_rgb(17, 17, 17);
 pub const STONE: Color32 = Color32::from_rgb(207, 207, 203);
 pub const LIGHT: Color32 = Color32::from_rgb(236, 236, 234);
 
+/// Marks on a design. It has to be seen on artwork of any colour, so it is none of the calm ones.
+pub const MARK: Color32 = Color32::from_rgb(236, 0, 140);
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Logo {
     Icon,

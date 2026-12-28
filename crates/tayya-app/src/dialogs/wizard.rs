@@ -43,7 +43,7 @@ impl Wizard {
         Wizard {
             start: Start::Design,
             step: if library { Step::Design } else { Step::Material },
-            browser: Browser { folder: app.browser.folder.clone(), ..Default::default() },
+            browser: Browser::at(&app.browser.folder),
             name: "Project 1".into(),
             named: false,
             info: Info { author: app.prefs.author.clone(), company: app.prefs.company.clone(), ..Default::default() },
@@ -51,6 +51,11 @@ impl Wizard {
             own_material: false,
             open_3d: true,
         }
+    }
+
+    /// Keeps what was searched for before, with the size in it.
+    pub fn search(&mut self, text: &str) {
+        self.browser.search = text.into();
     }
 
     pub fn choose(&mut self, s: Source) {
@@ -176,8 +181,9 @@ impl Wizard {
             .show(ui, |ui| self.browser.preview(app, ui));
         egui::CentralPanel::default().frame(Frame::new().inner_margin(Margin { left: 6, right: 2, top: 0, bottom: 0 })).show(ui, |ui| {
             let w = ui.available_width() - 14.0;
-            self.browser.search_box(ui, w, "Search by code or name");
+            self.browser.search_box(ui, w, "Search or describe it: perfume bottle, 12 cm high");
             ui.add_space(4.0);
+            self.browser.understood(ui);
             egui::ScrollArea::vertical().id_salt("designs").auto_shrink(false).show(ui, |ui| {
                 if let Some((s, twice)) = self.browser.tiles(app, ui, 128.0) {
                     self.choose(s);
@@ -204,16 +210,10 @@ impl Wizard {
                     let line = |ui: &mut Ui, label: &str, t: &mut String| {
                         note(ui, label);
                         let mut order = crate::rtl::layouter(FontId::proportional(theme::TEXT), pal(ui).ink);
-                        let r = theme::field(ui, |ui| {
-                            ui.add(
-                                TextEdit::singleline(t)
-                                    .layouter(&mut order)
-                                    .id(Id::unique(("wizard", label)))
-                                    .desired_width(320.0)
-                                    .align(egui::Align2::LEFT_CENTER)
-                                    .margin(Margin::symmetric(6, 4)),
-                            )
-                        });
+                        let now = t.clone();
+                        let edit = TextEdit::singleline(t).layouter(&mut order).desired_width(320.0);
+                        let edit = edit.align(egui::Align2::LEFT_CENTER).margin(Margin::symmetric(6, 4));
+                        let r = theme::field(ui, |ui| crate::rtl::edit(ui, Id::unique(("wizard", label)), &now, edit));
                         ui.end_row();
                         r.changed()
                     };
@@ -239,10 +239,10 @@ impl Wizard {
 
     fn create(&mut self, app: &mut App) -> bool {
         let made = match (&self.browser.choice, self.start) {
-            (Some(s), Start::Design) => s.open(Some(&self.material)),
-            _ => Ok(blank_project(&self.name, self.material.clone())),
+            (Some(s), Start::Design) => self.browser.clone().open(s, Some(&self.material)),
+            _ => Ok(blank_project(&self.name, self.material.clone())).map(|(p, id)| (p, id, true)),
         };
-        let (mut p, id) = match made {
+        let (mut p, id, fits) = match made {
             Ok(m) => m,
             Err(e) => {
                 app.fail(e);
@@ -268,6 +268,9 @@ impl Wizard {
             }
         }
         app.add_doc(Doc::new(p, open));
+        if !fits {
+            app.tell(crate::simple::NOT_IN_THAT_SIZE);
+        }
         true
     }
 }

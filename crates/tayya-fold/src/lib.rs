@@ -8,6 +8,7 @@ pub mod export;
 pub mod goods;
 pub mod math;
 pub mod mesh;
+pub mod photo;
 pub mod render;
 pub mod sequence;
 pub mod structure;

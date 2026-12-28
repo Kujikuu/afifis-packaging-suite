@@ -106,8 +106,9 @@ fn general(app: &mut App, ctx: &egui::Context, ui: &mut Ui) {
             line(ui, n, |ui| {
                 let t = if i == 0 { &mut app.prefs.company } else { &mut app.prefs.author };
                 let mut order = crate::rtl::layouter(egui::FontId::proportional(theme::TEXT), pal(ui).ink);
-                let edit = TextEdit::singleline(t).layouter(&mut order).id(Id::unique(("me", i))).desired_width(240.0).margin(Margin::symmetric(6, 4));
-                crate::theme::field(ui, |ui| ui.add(edit));
+                let now = t.clone();
+                let edit = TextEdit::singleline(t).layouter(&mut order).desired_width(240.0).margin(Margin::symmetric(6, 4));
+                crate::theme::field(ui, |ui| crate::rtl::edit(ui, Id::unique(("me", i)), &now, edit));
             });
         }
     });

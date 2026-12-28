@@ -2,7 +2,7 @@
 //! The folding, nesting and die modules all start from this.
 
 use crate::poly::{self, Poly, Region};
-use crate::{pt, Curve, P2};
+use crate::{pt, BBox, Curve, P2};
 use std::collections::HashMap;
 
 /// A straight piece of an input curve between two crossings.
@@ -196,15 +196,17 @@ impl Graph {
         self.faces =
             shells.iter().map(|(s, p, _)| Face { sides: s.clone(), hole_sides: Vec::new(), region: Region { outer: p.clone(), holes: Vec::new() } }).collect();
         // The outline of a separate group is a hole in the smallest area around it.
+        let around: Vec<BBox> = shells.iter().map(|s| BBox::of(s.1.iter().copied())).collect();
         for (sides, pts) in islands {
             let edge_nodes = |s: &Side| (self.edges[s.edge].a, self.edges[s.edge].b);
             let (n0, n1) = edge_nodes(&sides[0]);
             let probe = self.nodes[n0].lerp(self.nodes[n1], 0.5);
             let group: std::collections::HashSet<usize> = sides.iter().map(|s| s.edge).collect();
+            let size = poly::area(&pts).abs();
             let home = (0..shells.len())
                 .filter(|&i| {
-                    let touches = shells[i].0.iter().any(|s| group.contains(&s.edge));
-                    !touches && shells[i].2 > poly::area(&pts).abs() && poly::contains(&shells[i].1, probe)
+                    let touches = || shells[i].0.iter().any(|s| group.contains(&s.edge));
+                    around[i].contains(probe) && shells[i].2 > size && !touches() && poly::contains(&shells[i].1, probe)
                 })
                 .min_by(|&i, &j| shells[i].2.total_cmp(&shells[j].2));
             if let Some(i) = home {

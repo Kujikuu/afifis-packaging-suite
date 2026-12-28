@@ -250,11 +250,12 @@ pub fn project(app: &mut App, ctx: &egui::Context) -> bool {
                         ("Description", i.description),
                     ];
                     for (k, (n, mut t)) in fields.into_iter().enumerate() {
+                        let now = t.clone();
                         let r = row(ui, n, |ui| {
                             let mut order = crate::rtl::layouter(egui::FontId::proportional(crate::theme::TEXT), pal(ui).ink);
                             let e = if n == "Description" { TextEdit::multiline(&mut t).desired_rows(4) } else { TextEdit::singleline(&mut t) };
-                            let e = e.layouter(&mut order).id(Id::unique(("info", k))).desired_width(320.0).margin(Margin::symmetric(6, 4));
-                            crate::theme::field(ui, |ui| ui.add(e))
+                            let e = e.layouter(&mut order).desired_width(320.0).margin(Margin::symmetric(6, 4));
+                            crate::theme::field(ui, |ui| crate::rtl::edit(ui, Id::unique(("info", k)), &now, e))
                         });
                         if r.changed() {
                             d.change_running("Project properties", "info", |p| {

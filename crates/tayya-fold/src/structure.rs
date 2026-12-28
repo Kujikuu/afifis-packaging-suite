@@ -1,5 +1,5 @@
 use std::collections::{BTreeSet, HashMap};
-use tayya_geom::{poly::Region, region::Graph, Curve, P2};
+use tayya_geom::{poly::Region, region::Graph, BBox, Curve, P2};
 use tayya_model::component::base_id;
 use tayya_model::{FoldInfo, HingeKey, ObjId, Object, Process, Project};
 
@@ -61,6 +61,9 @@ pub struct Tree {
     pub links: Vec<(usize, usize, usize)>,
 }
 
+/// More than any box has. A picture made of lines can have many thousands, and folding those would take forever.
+const MOST_AREAS: usize = 1500;
+
 impl Structure {
     pub fn build(project: &Project, objects: &[Object], thickness: f64) -> Structure {
         let mut curves: Vec<Curve> = Vec::new();
@@ -115,15 +118,14 @@ impl Structure {
             *area.entry(groups[i]).or_default() += f.region.area();
         }
         let mut open: BTreeSet<usize> = BTreeSet::new();
-        for (e, s) in sides.iter().enumerate() {
-            let _ = e;
+        let holes: Vec<_> = g.faces.iter().enumerate().flat_map(|(i, f)| f.region.holes.iter().map(move |h| (i, h))).collect();
+        for s in &sides {
             match *s {
                 [Some(f), None] | [None, Some(f)] => {
                     // Open to the outside only when it isn't sitting in a hole.
                     let q = g.faces[f].region.outer[0];
-                    let inside = g.faces.iter().enumerate().any(|(i, o)| {
-                        groups[i] != groups[f] && o.region.holes.iter().any(|h| h.iter().any(|p| p.near(q, 0.05)) || tayya_geom::poly::contains(h, q))
-                    });
+                    let around = |h: &[P2]| h.iter().any(|p| p.near(q, 0.05)) || tayya_geom::poly::contains(h, q);
+                    let inside = !open.contains(&groups[f]) && holes.iter().any(|(i, h)| groups[*i] != groups[f] && around(h));
                     if !inside {
                         open.insert(groups[f]);
                     }
@@ -138,6 +140,12 @@ impl Structure {
         order.retain(|o| area[o] > biggest * 0.002);
 
         let mut out = Structure { pieces: order.len(), ..Default::default() };
+        if g.faces.len() > MOST_AREAS {
+            out.pieces = 0;
+            out.problems
+                .push(format!("The drawing has {} separate areas, too many for a box. Keep only the lines that cut and crease the box.", g.faces.len()));
+            return out;
+        }
         let mut index: HashMap<usize, usize> = HashMap::new();
         for (f, face) in g.faces.iter().enumerate() {
             let Some(piece) = order.iter().position(|o| *o == groups[f]) else { continue };
@@ -403,23 +411,23 @@ fn farthest(p: &[P2]) -> (P2, P2) {
 
 /// Creases are often drawn a little short of the edge. Lengthens them so that panels close.
 fn close_crease_gaps(curves: &mut [Curve], from: &[(ObjId, Process, FoldInfo)], reach: f64) {
+    // Whatever closes a gap comes near the loose end, and boxes tell that quickly.
+    let mut near: Vec<BBox> = curves.iter().map(|c| c.bbox().grow(reach + 0.05)).collect();
     for i in 0..curves.len() {
         if !from[i].1.is_fold() || !matches!(curves[i], Curve::Line { .. }) {
             continue;
         }
         for end in [false, true] {
             let tip = if end { curves[i].end() } else { curves[i].start() };
-            let loose = curves.iter().enumerate().all(|(j, c)| j == i || !c.bbox().grow(0.05).contains(tip) || c.nearest(tip).1 > 0.02);
+            let others = || curves.iter().enumerate().filter(|(j, _)| *j != i && near[*j].contains(tip)).map(|(_, c)| c);
+            let loose = others().all(|c| c.nearest(tip).1 > 0.02);
             if !loose {
                 continue;
             }
             let len = curves[i].len();
             let me = curves[i];
-            let hit = curves
-                .iter()
-                .enumerate()
-                .filter(|(j, _)| *j != i)
-                .flat_map(|(_, c)| {
+            let hit = others()
+                .flat_map(|c| {
                     let tol = 0.02 / c.len().max(1e-9);
                     me.intersect_extended(c, true).into_iter().filter(move |h| h.1 > -tol && h.1 < 1.0 + tol)
                 })
@@ -428,6 +436,7 @@ fn close_crease_gaps(curves: &mut [Curve], from: &[(ObjId, Process, FoldInfo)], 
                 .min_by(f64::total_cmp);
             if let Some(d) = hit {
                 curves[i] = me.with_end(end, if end { 1.0 + d } else { -d });
+                near[i] = curves[i].bbox().grow(reach + 0.05);
             }
         }
     }

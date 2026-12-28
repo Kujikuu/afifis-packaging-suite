@@ -6,7 +6,7 @@ use crate::lang::tr;
 use crate::theme;
 use crate::tools::Tool;
 use eframe::egui::{self, vec2, Align2, Color32, ColorImage, FontId, Key, PointerButton, Pos2, Rect, Sense, Shape, Stroke, TextureOptions, Ui};
-use tayya_fold::{mesh, render, sequence, v3, Frame, Mesh, Scene, View, V3};
+use tayya_fold::{mesh, render, sequence, v3, Artwork, Frame, Mesh, Scene, View, V3};
 use tayya_geom::{pt, P2};
 use tayya_model::{expr::show as num, Camera, DrawingId, DrawingKind, HingeKey, Model3D, Phase};
 
@@ -80,11 +80,14 @@ pub fn show(app: &mut App, ui: &mut Ui) {
     let ppp = f64::from(ui.ctx().pixels_per_point());
     let k = if busy { (ppp * app.speed3d).min(ppp) } else { ppp };
     let (w, h) = (((f64::from(rect.width()) * k) as usize).max(16), ((f64::from(rect.height()) * k) as usize).max(16));
-    let key = format!("{} {id} {:?} {:.4} {w} {h} {busy} {:?} {dark}", doc.version, cam, look.time, look.panel);
+    let key = format!("{} {id} {:?} {:.4} {w} {h} {busy} {:?} {dark} {}", doc.version, cam, look.time, look.panel, app.simple.check.key());
     if look.drawn.as_deref() != Some(&key) || look.texture.is_none() {
         let big = View::new(&cam, center, radius, w as f64, h as f64);
         let t0 = std::time::Instant::now();
-        let f = render(&scene(&m, &folded, &body, big, Some(bg), look.panel, if busy { 1 } else { 2 }), w, h);
+        let marked = app.simple.check.marked(&folded, doc.version);
+        let mut scene = scene(&m, &folded, &body, big, Some(bg), look.panel, if busy { 1 } else { 2 });
+        scene.artwork = marked.as_deref().or(scene.artwork);
+        let f = render(&scene, w, h);
         if busy {
             // Aim for smooth movement on slow computers too.
             let ms = t0.elapsed().as_secs_f64() * 1000.0;
@@ -192,8 +195,13 @@ pub fn scene<'a>(m: &Model3D, f: &'a Folded, body: &'a Mesh, view: View, bg: Opt
 
 /// The box and its contents at a moment of the folding.
 pub fn body_at(m: &Model3D, f: &Folded, time: f64) -> Mesh {
+    body_with(m, f, &sequence::state_at(&f.phases, time), time)
+}
+
+/// The same with fold angles of its own. The products stand as they do at that moment.
+pub fn body_with(m: &Model3D, f: &Folded, angles: &sequence::Angles, time: f64) -> Mesh {
     let t = f.material.real_thickness;
-    let mut body = mesh::build(&f.structure, &f.setup, &sequence::state_at(&f.phases, time), t, &m.hidden);
+    let mut body = mesh::build(&f.structure, &f.setup, angles, t, &m.hidden);
     tayya_fold::goods::add(&mut body, &f.structure, &f.setup, &f.phases, &m.goods, time, t);
     body
 }
@@ -229,10 +237,18 @@ fn frame_of(f: &Folded, now: &Mesh) -> (V3, f64) {
 
 /// A finished picture at any moment, for exports and previews.
 pub fn picture(m: &Model3D, f: &Folded, time: f64, w: usize, h: usize, bg: Option<[u8; 3]>, cam: &Camera) -> Frame {
+    picture_with(m, f, None, time, w, h, bg, cam)
+}
+
+/// The same with other artwork on the box, when there is any.
+#[allow(clippy::too_many_arguments)]
+pub fn picture_with(m: &Model3D, f: &Folded, art: Option<&Artwork>, time: f64, w: usize, h: usize, bg: Option<[u8; 3]>, cam: &Camera) -> Frame {
     let body = body_at(m, f, time);
     let (center, radius) = frame_of(f, &body);
     let view = View::new(cam, center, radius, w as f64, h as f64);
-    render(&scene(m, f, &body, view, bg, None, 2), w, h)
+    let mut scene = scene(m, f, &body, view, bg, None, 2);
+    scene.artwork = art.or(scene.artwork);
+    render(&scene, w, h)
 }
 
 /// The step's own camera while the animation is in that step, moving smoothly from the last one.

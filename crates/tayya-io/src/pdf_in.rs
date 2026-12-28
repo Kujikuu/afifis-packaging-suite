@@ -456,7 +456,7 @@ fn set_color(c: &mut Color, v: &[f64]) {
 }
 
 /// Jumps over the bytes of a small picture written right into the page.
-fn skip_inline_picture(x: &mut Lexer) {
+pub(crate) fn skip_inline_picture(x: &mut Lexer) {
     while let Some(o) = x.next() {
         if o == Obj::Word("ID".into()) {
             break;

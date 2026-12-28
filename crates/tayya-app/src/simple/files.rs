@@ -293,11 +293,22 @@ fn saved(app: &mut App, ui: &mut Ui) {
 }
 
 fn problems(app: &mut App, ui: &mut Ui) {
+    let c = pal(ui);
+    let print = app.simple.check.report().map_or(0, |r| r.findings.iter().filter(|f| f.serious).count());
+    if print > 0 {
+        ui.horizontal(|ui| {
+            let words = if print == 1 { "The artwork has 1 problem".to_string() } else { format!("The artwork has {print} problems") };
+            ui.label(RichText::new(tr(words)).size(theme::LARGE).color(c.bad));
+            if ui.button(tr("Look at them")).clicked() {
+                app.go_to_step(Step::Artwork);
+                super::check::open(app);
+            }
+        });
+    }
     let n = app.with_doc(|_, d| d.derive(d.active).problems.len() + crate::dialogs::small::codes(d).len()).unwrap_or(0);
     if n == 0 {
         return;
     }
-    let c = pal(ui);
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr(if n == 1 { "1 problem".to_string() } else { format!("{n} problems") })).size(theme::LARGE).color(c.bad));
         if ui.button(tr("Look at it first")).clicked() {

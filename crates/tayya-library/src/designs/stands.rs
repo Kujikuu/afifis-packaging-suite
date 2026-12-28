@@ -169,7 +169,7 @@ fn lid_headers() -> Vec<Design> {
         (160, "Display box, lid stands up as header", "T wall=H {tab=40} lid=B+d():a0:r25"),
         (161, "Display box, lid folds back and down", "T wall=H {tab=40} pad=HT:a0 inner=HT-2:s3"),
     ] {
-        let mut d = new(no, title, COUNTER).base("panel").with("PL", "L+4*d()").with("PB", "B+2*d()");
+        let mut d = new(no, title, COUNTER).base("panel").with("PL", "L+2*d()").with("PB", "B+2*d()");
         d = sides(d, 0, &format!("{back} B wall=HF {{tab=40}}")).0;
         for (ends, high) in [(["tr", "br"], "Yes"), (["bl", "tl"], "No")] {
             d = d.on("wall_curve", 0, &ends).with("SF", high);

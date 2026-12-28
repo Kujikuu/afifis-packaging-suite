@@ -172,6 +172,7 @@ commands! {
     StepAhead "Step forward" "step" "";
     ToEnd "To the end" "end" "";
     ExportVideo "Export animation..." "video" "";
+    ClientPicture "Picture for the client..." "image" "";
     // Layout
     NewLayout "New layout..." "layout" "Ctrl+L N";
     AutoLayout "Automatic layout..." "layout-auto" "Ctrl+L A";
@@ -263,6 +264,7 @@ impl Cmd {
             Cmd::ImportModel => "Puts a 3D model of the product in the box. Opens STEP, IGES, STL, OBJ, GLB, PLY and 3MF.",
             Cmd::New3D => "Folds the flat drawing in 3D.",
             Cmd::ExportVideo => "Saves the folding as a moving picture.",
+            Cmd::ClientPicture => "Shows the box in a photo studio, with real light and shadows.",
             Cmd::AutoPhases => "Makes the folding order from the creases again.",
             Cmd::ViewIso | Cmd::ViewFront | Cmd::ViewBack | Cmd::ViewTop | Cmd::ViewBottom | Cmd::ViewLeft | Cmd::ViewRight => "Turns the model to this side.",
             Cmd::Perspective => "Far things look smaller. Off keeps edges parallel.",

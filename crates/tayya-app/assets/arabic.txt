@@ -1236,12 +1236,14 @@ All designs
 كل التصميمات
 My design
 تصميمي
-Search by code or name
-ابحث بالكود أو الاسم
+Search or describe it
+ابحث أو صف المنتج
+Search or describe it: perfume bottle, 12 cm high
+ابحث أو صف المنتج: زجاجة عطر ارتفاعها 12 سم
 Use Save to my designs in the File menu to keep a box here.
 استخدم حفظ في تصميماتي من قائمة ملف للاحتفاظ بعلبة هنا.
-Nothing matches the search.
-لا توجد نتائج للبحث.
+Nothing matches. Try the name of the product, its size, or the kind of box.
+لا توجد نتائج. جرّب اسم المنتج أو مقاسه أو نوع العلبة.
 Pick a design to see its drawing and sizes.
 اختر تصميمًا لعرض رسمه ومقاساته.
 Main
@@ -4117,8 +4119,18 @@ Rename
 تغيير الاسم
 What do you want to make?
 ماذا تريد أن تصنع؟
-Search: pizza, gift, bottle
-ابحث: بيتزا، هدية، زجاجة
+Describe it: perfume bottle, 12 cm high
+صف المنتج: زجاجة عطر ارتفاعها 12 سم
+Size {} x {} x {} mm
+المقاس {} × {} × {} مم
+Usual size {} x {} x {} mm
+المقاس المعتاد {} × {} × {} مم
+{} in a box, each {} x {} x {} mm
+{} في العلبة، كل قطعة {} × {} × {} مم
+{} in a box, usual size {} x {} x {} mm each
+{} في العلبة، المقاس المعتاد للقطعة {} × {} × {} مم
+This design can't be made in the size you wrote, so it opened in its usual size.
+لا يمكن تنفيذ هذا التصميم بالمقاس الذي كتبته، لذلك فُتح بمقاسه المعتاد.
 Another thickness...
 سُمك آخر...
 Choose another box
@@ -4660,3 +4672,144 @@ Opening {}
 جارٍ فتح {}
 Can't keep safety copies: {}
 لا يمكن حفظ نسخ الأمان: {}
+The drawing has {} separate areas, too many for a box. Keep only the lines that cut and crease the box.
+يحتوي الرسم على {} مساحة منفصلة، وهذا أكثر من أي علبة. أبقِ خطوط القص والكريز الخاصة بالعلبة فقط.
+
+# ---- Check before print ----
+
+Before you print
+قبل الطباعة
+Check before print
+المراجعة قبل الطباعة
+Checking the artwork...
+جارٍ فحص التصميم المطبوع...
+The check found no problems.
+لم يجد الفحص أي مشكلة.
+Look at 1 problem
+عرض مشكلة واحدة
+Look at {} problems
+عرض المشكلات ({})
+Look at them
+عرضها
+The artwork has 1 problem
+في التصميم المطبوع مشكلة واحدة
+The artwork has {} problems
+مشكلات التصميم المطبوع: {}
+What was checked
+ما الذي تم فحصه
+On the flat box
+على العلبة المفرودة
+In 3D
+في 3D
+Inks
+الأحبار
+Cyan
+سيان
+Magenta
+ماجنتا
+Yellow
+أصفر
+Black
+أسود
+Print past the cut, sharpness of pictures, texts and barcodes on creases or near cuts, small and upside-down texts, thin lines, print on the glue flap, and colours.
+البليد، ووضوح الصور، والنصوص والباركود على الكريز أو قرب القص، والنصوص الصغيرة أو المقلوبة، والخطوط الرفيعة، والطباعة على لسان اللصق، والألوان.
+There are no texts that can be read in this design. Texts that were turned into outlines, or are part of a picture, have to be checked by eye.
+لا توجد في هذا التصميم نصوص يمكن قراءتها. راجع بعينك النصوص التي تحولت إلى أوتلاين أو التي هي جزء من صورة.
+The design has RGB colours. The press turns them into CMYK and they get duller, so ask for a proof.
+في التصميم ألوان RGB. تحولها المطبعة إلى CMYK فتصبح أقل زهوًا، لذلك اطلب بروفة.
+The print stops at the cut line. It has to go {} mm past it, or a white edge shows when the cut is a little off.
+الطباعة تتوقف عند خط القص. يجب أن تتجاوزه بمقدار {} مم (بليد)، وإلا ظهرت حافة بيضاء عند أي انحراف بسيط في القص.
+The print goes only {} mm past the cut line. It has to go {} mm past it.
+الطباعة تتجاوز خط القص بمقدار {} مم فقط. البليد المطلوب {} مم.
+The glue flap is printed. Glue holds badly on ink, so leave it white, with only a few millimetres of print past the crease.
+لسان اللصق مطبوع. الغراء لا يثبت جيدًا على الحبر، لذلك اتركه أبيض مع بضعة مليمترات فقط من الطباعة بعد الكريز.
+A picture in the design
+صورة في التصميم
+{} has {} pixels in an inch. A sharp print needs 300, and 200 at the least.
+{}: الدقة {} بكسل في البوصة. الطباعة الواضحة تحتاج إلى 300، أو 200 على الأقل.
+1 line is thinner than 0.25 pt and may not print
+خط واحد أرفع من 0.25 بنط وقد لا يظهر في الطباعة
+{} lines are thinner than 0.25 pt and may not print
+خطوط أرفع من 0.25 بنط قد لا تظهر في الطباعة، وعددها {}
+The cut goes through this text: {}
+القص يمر في هذا النص: {}
+This text is {} mm from a cut and needs {} mm: {}
+هذا النص يبعد {} مم عن القص ويحتاج إلى {} مم: {}
+A crease goes through this text: {}
+الكريز يمر في هذا النص: {}
+The cut goes through {} more texts
+القص يمر في نصوص أخرى عددها {}
+{} more texts are too near a cut
+نصوص أخرى قريبة جدًا من القص، وعددها {}
+A crease goes through {} more texts
+الكريز يمر في نصوص أخرى عددها {}
+Small text: the smallest letters have {} points. Below {} points they are hard to print and to read.
+نص صغير: أصغر الحروف {} بنط. ما يقل عن {} بنط تصعب طباعته وقراءته.
+This text is upside down when the box stands: {}
+هذا النص مقلوب عندما تقف العلبة: {}
+The barcode is {} mm wide. Below {} mm many scanners can't read it.
+عرض الباركود {} مم. ما يقل عن {} مم لا تقرؤه أجهزة كثيرة.
+A crease goes through the barcode, so it can't be scanned
+الكريز يمر في الباركود، فلا يمكن قراءته
+A crease goes through the QR code, so it can't be scanned
+الكريز يمر في كود QR، فلا يمكن قراءته
+A cut goes through the barcode, so it can't be scanned
+القص يمر في الباركود، فلا يمكن قراءته
+A cut goes through the QR code, so it can't be scanned
+القص يمر في كود QR، فلا يمكن قراءته
+The barcode is {} mm from the edge of its side and needs {} mm of free room
+الباركود يبعد {} مم عن حافة الجانب ويحتاج إلى {} مم خالية
+The QR code is {} mm from the edge of its side and needs {} mm of free room
+كود QR يبعد {} مم عن حافة الجانب ويحتاج إلى {} مم خالية
+Picture for the client
+صورة للعميل
+Picture for the client...
+صورة للعميل...
+Shows the box in a photo studio, with real light and shadows.
+يعرض العلبة كأنها في استوديو تصوير، بإضاءة وظلال حقيقية.
+Open the box in 3D first.
+افتح العلبة في 3D أولًا.
+Save picture...
+حفظ الصورة...
+In the picture
+في الصورة
+One box
+علبة واحدة
+Front and back
+الوجه والظهر
+Open and closed
+مفتوحة ومغلقة
+Opened
+مفتوحة
+Closed
+مغلقة
+Background
+الخلفية
+See-through, with the shadow only
+شفافة، بالظل فقط
+Coat on the print
+طبقة الحماية
+Matte
+مط
+Gloss
+لامع
+Lighting
+الإضاءة
+Soft shadow
+ظل ناعم
+Clear shadow
+ظل محدد
+Shape of the picture
+شكل الصورة
+Square
+مربعة
+Wide
+عريضة
+Tall
+طولية
+Drag to turn it
+اسحب لتدوير العلبة
+Taking the picture
+جارٍ التقاط الصورة
+No coat
+بدون

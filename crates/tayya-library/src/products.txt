@@ -1,0 +1,142 @@
+# What people pack, for the search on the start page.
+#
+# One line for each product. The kinds at the end have only the first three parts:
+#   English words | Arabic words | designs, best first | designs for several in one box | usual size
+#
+# The first word of each language is the name that the person sees.
+# A design is the start of a code (A20.20 is all codes that start with it) or ~ and words from its title or folder.
+# The usual size is length x width x height in mm. Leave it empty where there is no usual one.
+# A ! in front of a kind: when it is asked for, only those designs are shown.
+# Arabic plurals and Egyptian words go on the same line. The search removes ال, لل, ب and و itself.
+
+== Products
+Perfume, cologne, fragrance, eau de parfum | عطر, عطور, برفان, برفانات, بارفان, بيرفيوم, كولونيا, بخاخ عطر | A55.20.01.03, FC 302, RB 101, RB 121, A60.20, FC 300, RB 120, A20.20.03.01, IN 201, F10.82, A, FC | RB 113, RB 112, FC 522, IN 114 | 50 x 50 x 120
+Cream, skin care, cosmetics, lotion, serum, makeup, lipstick | كريم, كريمات, مستحضرات تجميل, سيروم, مكياج, ميكب, روج, لوشن, مرطب | A20.20.03.01, A20.20.03.03, A55.20, FC 302, FC 181, F10.82, FC 300, A60.20, A, FC | IN 101, IN 114, RB 113, FC 520 | 60 x 60 x 80
+Medicine, tablets, pills, blister pack, drug, pharmacy | دواء, ادويه, دوا, برشام, اقراص, حبوب دواء, شريط, شرايط, صيدليه | A20.20.03.01, A20.20.03.03, A10.10.03.03, A20.20, FC 190, F20.41, A10, A | | 90 x 25 x 60
+Vial, ampoule, vaccine, syringe | أمبول, امبول, امبولات, فيال, فيالات, حقن, حقنه, لقاح, سرنجه | IN 102, IN 207, IN 105, IN 103, A20.20.03.03, A55.20 | IN 102, IN 105, IN 207, IN 103 | 100 x 60 x 60
+Tube, toothpaste, ointment | أنبوب, انبوب, انبوبه, معجون اسنان, معجون, مرهم, تيوب | A20.20.03.03, A20.20.03.01, A10.10.03.03, IN 204, A20.80, FC 300, A | DS 152, IN 208 | 45 x 35 x 170
+Soap, bath bomb | صابون, صابونه, صابونات | A20.20.03.03, CT 111, FC 300, SL 101, F70.01, F10.11, A20.80, CT 108, A | | 90 x 60 x 35
+Candle | شمعة, شمعه, شموع, شمع | FC 302, A55.20.01.03, RB 101, FC 303, C10.40.60, F10.82, FC 181, PR 612, A60.20, A, FC | | 85 x 85 x 100
+Tea, herbs, tea bags | شاي, اعشاب, ينسون, نعناع | A20.20.03.03, TR 150, A10.10.03.03, FC 190, A20.21, FC 412, TR 100, A, FC | | 120 x 70 x 70
+Coffee, ground coffee, coffee beans | قهوة, قهوه, بن, نسكافيه | BG 113, A10.10.03.03, FC 412, A55.20, FC 432, FC 115, A, BG 10 | | 80 x 60 x 180
+Cup, coffee cup, paper cup, takeaway drink | كوب, اكواب, كوبايه, كوبايات, فنجان, فناجين, كاسات | BC 130, CT 120, FC 302, A55.20, FC 303, PR 46 | BC 131, BC 132, BC 130, FEFCO 0933, IN 112 | 90 x 90 x 110
+Mug, ceramic mug | مج, مجات, ماج | FEFCO 0215, FC 302, A55.20, FC 303, CR 701, FEFCO 0427, A60.20 | CR 410, FEFCO 0933 | 120 x 90 x 105
+Glass, drinking glass, glassware | كاس, كاسات زجاج, كوبايات زجاج | A55.20, IN 112, FC 302, FEFCO 0215 | CR 410, CR 411, FEFCO 0933, IN 112, FEFCO 0934, IN 301 | 90 x 90 x 140
+Bottle, wine bottle, oil bottle, olive oil, juice bottle, syrup | زجاجة, زجاجه, زجاجات, ازازه, ازايز, ازازات, قزازه, قزايز, زيت زيتون, زيت, عصير, شربات | BC 140, BC 141, A55.20.01.03, A60.20, FC 182, BG 103, CT 118, IN 203, FC 302, FC 145, A | BC 111, BC 112, BC 110, CR 410, BC 150, E23, E22, E21, E20, BC 142, CR 400, CR 401, CR 411, BC | 85 x 85 x 310
+Can, soda, soft drink, tin | كانز, كانزات, علبه صفيح, مشروب غازي, حاجه ساقعه, مشروبات | E10, BC 160, FC 302 | E12, BC 161, BC 162, BC 163, E13, E10, FEFCO 0446, E1, BC 16 | 66 x 66 x 122
+Jar, honey, jam | برطمان, برطمانات, عسل, مربي, عسل نحل, مخلل | A55.20.01.03, FC 302, A60.20, SL 108, FC 181, IN 101, C10.40.60, CT 114, PR 612, FC 303, A, FC | CR 410, IN 101, FC 522, FEFCO 0933, IN 113 | 80 x 80 x 100
+Milk, juice carton | لبن, حليب | FC 170, FC 171, FC 17 | FEFCO 0201, CR 700 | 70 x 70 x 200
+Pizza | بيتزا, بيتزات | FEFCO 0426, FB 202, FB 201, FB 203, D10.21 | FEFCO 0426 | 330 x 330 x 40
+Burger, hamburger | برجر, برغر, همبرجر, برجرات | F40.71, D10.21, F40.62, FB 310, BG 114, BG 108 | FB 310, A10.75 | 110 x 110 x 75
+Fries, french fries, chips, snacks | بطاطس, فرايز, شيبسي, بطاطس محمره, مقرمشات, تسالي | FB 103, CV 103, CV 105, FB 104, CV 10, F40.62, BG 114 | |
+Popcorn | فشار, بوب كورن, بوبكورن | FB 101, PR 460, CV 104, FB 102, FB 115, PR 46 | |
+Noodles, pasta, rice meal, salad | نودلز, مكرونه, كشري, رز, ارز, سلطه, كبسه | FB 105, FB 106, FB 116, F40.62, D10.21, FB 310, FB, D10 | |
+Sandwich, wrap, hot dog, shawarma | ساندوتش, سندوتش, سندوتشات, ساندوتشات, ساندويتش, هوت دوج, شاورما, حواوشي, فطيره | FB 210, FB 211, BG 122, CV 101, F40.62, BG 114, BG 108, FB 220, SL 101, F40 | FB 310 |
+Taco | تاكو | FB 220, FB | FB 220 |
+Meal, takeaway, food, restaurant, chicken, fried chicken, delivery meal | وجبة, وجبه, وجبات, اكل, مطعم, تيك اواي, تيك اوي, فراخ, دجاج, مشويات, كفته, طعام | F40.62, FB 310, A10.75, D10.21, FB, F40, BG 108, A55.75, D10 | FB 310, A10.75 | 200 x 140 x 60
+Cake, birthday cake, torte | كيك, كيكه, تورته, تورتات, تورت, جاتوه, جاتو, تشيز كيك | TR 100, FC 503, IN 115, TR 101, TR 103, A10.75, TR 110, FEFCO 0307, B40.20.82, B40.22, TR 202, FB 202, B, TR | FB 303, TR 133 | 260 x 260 x 150
+Cupcake, muffin | كب كيك, كاب كيك, كبكيك, مافن | FB 301, FB 302, FC 302, FB 303, TR 100 | FB 302, FB 303, FB 301, TR 100 | 80 x 80 x 100
+Sweets, pastry, oriental sweets, baklava, kunafa, cookies, biscuits, petit four, donuts | حلويات, حلوي, بسبوسه, كنافه, بقلاوه, كحك, بسكويت, بيتي فور, كوكيز, دونتس, دونات, معجنات, غريبه, حلاوه مولد, حلاوه | TR 100, B20.02.00.55, TR 202, B15.06.00.55, TR 101, B40.20.82, TR 151, F10.82, TR 200, TR, B | FB 303, TR 113 | 240 x 180 x 50
+Chocolate, truffles, pralines | شوكولاتة, شوكولاته, شيكولاته, شوكولاتات, شكولاته, شوكلاته | RB 112, RB 101, TR 300, TR 202, TR 312, F70.01, TR 200, RB 120, RB 125, E40, RB 13, RB, TR | RB 112, IN 104, TR 202 | 180 x 180 x 35
+Chocolate bar, bar, energy bar | لوح شوكولاتة, لوح شوكولاته, بار شوكولاته, الواح | E40.50, E40.80, E40.81, E40.82, EN 118, SL 101, CT 109, F10.11 | DS 160, DS 161, E40 | 160 x 80 x 12
+Bread, bakery, toast, croissant | خبز, عيش, خبز, توست, كرواسون, مخبوزات, مخبز, فينو | BG 115, BG 107, BG 108, TR 100, BG 114, BG | TR 100 | 200 x 100 x 300
+Dates | تمر, بلح, تمور | TR 202, RB 111, TR 100, RB 112, B20.02.00.55, TR 311, TR, RB | RB 112 | 220 x 150 x 45
+Nuts, spices, seeds | مكسرات, بهارات, توابل, لب, سوداني, كاجو | A10.10.03.03, FC 432, FC 412, RB 111, EN 119, FC 302, BG 113, RB 112, A, FC | RB 112 | 90 x 50 x 160
+Cereal, oats, flour, sugar, powder, detergent, washing powder | كورن فليكس, كورنفليكس, شوفان, دقيق, سكر, بودره, مسحوق, مسحوق غسيل, منظفات, نشا | A10.10.03.03, FC 434, FC 414, A10.15, A10.11, FC 432, FC 121, A10.12, A10, FC 43 | FEFCO 0201 | 190 x 60 x 280
+Eggs | بيض, بيضه | FEFCO 0943, FC 522, FEFCO 0933, CR 50, FEFCO 0201 | FEFCO 0201, FEFCO 0933 |
+Fruit, vegetables, tomatoes, strawberry, grapes, mango | فاكهة, فاكهه, فواكه, خضار, خضروات, طماطم, فراوله, عنب, مانجو, مانجه, برتقال | CR 500, CR 503, CR 504, FEFCO 0435, CR 501, CR 502, CR 50, FEFCO 0430, FEFCO 0432, FEFCO 048 | CR 500 | 400 x 300 x 120
+Ice cream | آيس كريم, ايس كريم, جيلاتي, ايسكريم | FB 304, PR 46, FB 105, FC 171 | FB 304 |
+Phone, mobile, smartphone, iphone, samsung | موبايل, ايفون, سامسونج, موبايلات, هاتف, تليفون, جوال, محمول | RB 101, IN 109, RB 102, RB 104, TR 300, FC 305, F10.82, IN 210, TR 200, A20.21, RB | | 165 x 85 x 45
+Phone case, charger, cable, headphones, earbuds, accessories | جراب, جرابات, شاحن, كابل, سماعه, سماعات, وصله, اكسسوارات, اكسسوار موبايل, باور بانك | FC 305, A20.21.03.03, A55.21, FC 510, FC 315, CT 102, FC 130, CT 101, TR 104, RB 101, A20.21, FC 13 | DS 174, FC 305 | 90 x 30 x 170
+Electronics, device, gadget, router, camera, laptop, tablet | إلكترونيات, الكترونيات, جهاز, اجهزه, راوتر, كاميرا, لابتوب, تابلت | FEFCO 0427, RB 102, TR 150, IN 210, FEFCO 0215, F10.82, RB 101, FEFCO 0429, CR 108, A60.20, FEFCO 04 | FEFCO 0201 | 300 x 220 x 80
+Watch | ساعه يد, ساعه, ساعات | RB 120, RB 101, RB 125, RB 104, RB 121, IN 111, RB 143, RB | | 100 x 100 x 70
+Jewellery, jewelry, ring, necklace, bracelet, earrings, rosary, brooch | مجوهرات, خاتم, خواتم, دبله, سلسله, انسيال, حلق, دهب, ذهب, فضه, سبحه, سبح, غوايش, كوليه, بروش | RB 104, IN 111, RB 120, RB 101, TR 300, CT 107, RB 130, F70.01, RB 141, RB | CT 107, RB 132 | 80 x 80 x 40
+Glasses, sunglasses, eyewear | نظارة, نضاره, نظاره, نضارات, نظارات | RB 120, TR 300, F70.01, RB 104, A20.20.03.03, TR 312, RB 101, RB | | 170 x 70 x 55
+Shoes, sneakers, boots, sandals | حذاء, احذيه, جزمه, جزم, كوتشي, كوتشيات, شوز, صندل, شبشب, بوت | FEFCO 0427, CR 320, B15.06.00.55, TR 200, FEFCO 0421, B20.02.00.55, CR 350, RB 101, FEFCO 0422, FEFCO 04, B | | 330 x 200 x 120
+Shirt, clothes, t-shirt, dress, clothing, scarf, hijab, abaya, tie, underwear | قميص, قمصان, ملابس, هدوم, تيشيرت, تيشيرتات, تي شيرت, فستان, طرحه, حجاب, عبايه, ايشارب, كرافته, بيجامه, لبس | TR 200, FEFCO 0427, RB 101, TR 202, TR 151, RB 125, F70.01, TR 240, CR 101, RB 115, BG 101, B, TR | CR 310 | 340 x 250 x 60
+Socks | شراب, شرابات, جوارب | CT 110, FC 305, F70.01, SL 109, TR 104, A20.21, CT | TR 202 | 110 x 40 x 200
+Toy, doll, puzzle, board game, playing cards, game | لعبة, لعبه, لعب, العاب, عروسه, بازل, كوتشينه | FC 303, FC 323, FC 302, FC 32, A60.20, RB 101, TR 200, FC 31, F10.82, A20.20.03.03, FC | | 200 x 100 x 250
+Book, books, notebook, agenda, diary | كتاب, كتب, نوته, كشكول, كراسه, كشاكيل, اجنده, مصحف, مصاحف, روايه | RB 106, CR 110, FEFCO 0447, RB 124, RB 103, EN 107, CR 112, RB 125, FEFCO 0427, CR 11 | FEFCO 0201, RB 133, CR 350 | 240 x 170 x 30
+Pen, pencils, brushes, markers | قلم, اقلام, فرشه, فرش, الوان, قلم رصاص | TR 300, FC 300, IN 208, IN 205, RB 104, A20.21, F20.41, SL 102, A20.20.03.03 | IN 208, DS 152, FC 305 | 160 x 70 x 20
+Lamp, bulb, light bulb, led | لمبة, لمبه, لمبات, لمبه ليد, كشاف | IN 209, A20.20.03.03, FC 302, FC 334, A20.80, A20.21, A | | 65 x 65 x 120
+Spare part, tool, tools, hardware, screws, hinge | قطع غيار, قطعه غيار, عده, عدد, مسامير, مفصلات, ادوات | A55.20.01.03, A60.20, FEFCO 0215, A55.21, FEFCO 0427, FEFCO 0216, A60, FEFCO 07, FC 51 | FEFCO 0201 | 150 x 80 x 80
+Flowers, bouquet, plant, plant pot | ورد, زهور, بوكيه, زرع, نبات, نباتات, زرعه, اصيص | FB 107, FB 108, CR 707, RB 143, FB 114, BG 101, PR 46, CR 708, RB 102, FB 10 | | 150 x 150 x 200
+Gift, present, giveaway, wedding favour, party favour, favor, souvenir | هدية, هديه, هدايا, هدايه, توزيعات, توزيعه, فرح, افراح, سبوع, خطوبه, تذكار | RB 125, RB 101, F70.01, RB 120, FC 143, BG 105, RB 150, CV 108, PR 440, RB 130, A82.40, C30.20, TR 200, BG 104, RB, CV, PR, BG | RB 113, RB 114 | 
+Ribbon box, bow | شريطة, شريطه, فيونكه | FC 143, CV 108, RB 130, BG 111, FC 14 | |
+CD, DVD, disc, vinyl record | سي دي, اسطوانه, اسطوانات, دي في دي | FD 104, FD 161, EN 120, FD 105, FD 160, FD 162, CR 111, FD 163, FD 16 | FD 163 |
+Letter, invitation, wedding card, greeting card | دعوة, دعوه, دعوات, جواب, جوابات, خطاب, كارت فرح, كارت معايده, معايده, تهنئه | FD 139, EN 106, FD 109, EN 112, FD 110, FD 138, EN 101, FD 140, FD 135, FD 136, EN, FD 13 | |
+Documents, papers, files, company profile, proposal | ورق, اوراق, مستندات, ملفات, بروفايل, عقود, شهاده, شهادات | FD 101, FD 102, FD 103, FD 111, FD 113, CR 330, FD 114, EN 105, RB 124, FD 11, FD 12, EN | CR 330, CR 340 |
+Leaflet, brochure, flyer | بروشور, بروشورات, فلاير, فلايرات, مطويه, مطويات, منشور | FD 107, FD 108, FD 130, DS 122, DS 120, DS 182, FD 131, FD 132, DS 18 | DS 184, DS 185 |
+Menu | منيو, قائمه طعام, مينيو | FD 124, DS 320, FD 107, DS 321, FD 130, DS 32 | |
+Calendar | نتيجة, نتيجه, تقويم, نتايج | FD 150, FD 151, FD 152 | |
+Gift card, business card, bank card, card | كارت شخصي, كروت شخصيه, كارت هديه, كارت, كروت, بطاقه, بطاقات, فيزا | FD 142, CT 116, TR 300, IN 110, EN 122, CT 1 | TR 300 |
+Seeds, seed packet | بذور, تقاوي | EN 119, FC 432, EN 1 | |
+Money, cash gift, eidiya | فلوس, عيديه, عيديات, نقوط | EN 118, FD 142, EN 109, EN | |
+Moving, house move, storage | نقل عفش, عفش, عزال, نقل, تخزين, سكن | CR 300, CR 310, CR 304, CR 301, CR 3, FEFCO 0201 | CR 300 | 500 x 350 x 350
+Hanging clothes, suit, wardrobe | بدلة, بدله, بدل, هدوم متعلقه, دولاب | CR 310, FEFCO 0427 | CR 310 | 510 x 500 x 1000
+Archive, magazine | أرشيف, ارشيف, مجلات, مجله, دوسيه, دوسيهات | CR 330, CR 340, CR 341, CR 331, CR 33 | CR 330 |
+Furniture, tv, screen, picture frame, painting, mirror | أثاث, اثاث, شاشه, تلفزيون, برواز, براويز, لوحه, لوحات, مرايه, مرايا | FEFCO 0401, FEFCO 0410, IN 405, IN 402, FEFCO 0411, FEFCO 0310, FEFCO 0201, IN 40, FEFCO 04 | FEFCO 0201 | 900 x 120 x 600
+Fan, appliance, blender, home appliance, kettle | مروحة, مروحه, خلاط, كاتل, غلايه, اجهزه منزليه, مكواه, ميكروويف | FEFCO 0201, FEFCO 0216, CR 302, FEFCO 0711, CR 301, FEFCO 0205, IN 406, FEFCO 02 | FEFCO 0201 | 300 x 250 x 350
+Poster, tube mailer, drawing roll, rolls | بوستر, بوسترات, رول, رولات, لوحات هندسيه | CR 720, FEFCO 0201, DS 340 | | 
+Tissues, wet wipes, napkins | مناديل, منديل, مناديل مبلله | FC 424, FC 420, FC 421, A10.10.03.03, CT 112, FC 42 | FEFCO 0201 | 220 x 115 x 80
+Diapers, towels, bed sheets | حفاضات, بامبرز, فوط, فوطه, ملايات, ملايه, بشكير | CR 708, A60.20, SL 101, CT 108, FEFCO 0201, FC 503, CR 70 | FEFCO 0201 | 300 x 200 x 300
+Baby gift, newborn | مولود, بيبي, مواليد, اطفال, طفل | RB 101, F70.01, FC 150, TR 200, RB 125, BG 105, FC 15 | |
+Incense, oud | بخور, عود, مبخره | RB 120, TR 300, RB 101, RB 143, A20.20.03.03, RB | | 100 x 100 x 60
+Vape, cigarettes, lighter, matches | سجاير, سجائر, ولاعه, كبريت, فيب | F20.41, TR 300, CT 117, F20 | DS 160 |
+Shampoo, conditioner, hair oil, body care | شامبو, بلسم, زيت شعر, شاور جل, معقم, غسول | A55.20.01.03, A20.20.03.03, FC 300, FC 302, FC 182, A60.20, FC 130, A, FC | FC 522, CR 410, RB 113 | 70 x 50 x 200
+Wallet, belt, purse | محفظة, محفظه, محافظ, حزام, احزمه, بوك | RB 101, TR 300, RB 120, TR 200, RB 104, F70.01, RB 125, TR 312, RB | | 140 x 120 x 45
+Handbag, backpack | شنطه يد, حقيبه يد, شنطه ضهر, شنطه مدرسه | FEFCO 0427, RB 102, FEFCO 0215, FEFCO 0429, CR 106, CR 300, FEFCO 0201 | FEFCO 0201 | 320 x 150 x 260
+Trophy, award, medal, keychain, badge | درع, دروع, كاس بطوله, ميداليه, ميداليات, نيشان | RB 120, RB 101, RB 124, RB 121, TR 300, RB 104, IN 111, CT 107, RB | CT 107 | 200 x 150 x 60
+Plates, dishes, tableware, cutlery | طبق, اطباق, صحون, صحن, معالق, ملاعق, شوك, طقم سفره | FEFCO 0422, FEFCO 0215, CR 410, FEFCO 0427, IN 406, BG 123, FEFCO 0201, FEFCO 09 | FEFCO 0201, FEFCO 0933 | 280 x 280 x 120
+Tiles, marble, sample, swatches | سيراميك, بلاط, رخام, عينه, عينات | FEFCO 0410, RB 124, FD 120, FEFCO 0427, RB 112, FEFCO 0411, FEFCO 04 | RB 112 | 300 x 300 x 40
+Battery, batteries | بطارية, بطاريه, بطاريات, حجاره | CT 102, FC 305, A20.21, A20.20.03.03, FEFCO 0201, CT 10 | DS 174 | 60 x 20 x 90
+Paint, glue tube, adhesive | دهان, بويه, لاصق, غرا | A55.20, A60.20, FEFCO 0216, A20.20.03.03, FEFCO 0201 | FEFCO 0201 | 110 x 110 x 130
+Meat, fish, frozen food, cheese | لحمة, لحمه, لحوم, سمك, مجمدات, جبنه, جبن | A10.10, TR 100, A10.12, FC 404, FC 406, D10.21, B40.23, F40.62, A10, FC 40 | FEFCO 0201 | 200 x 140 x 50
+Water, water bottle | مياه, ميه, مايه | FEFCO 0201, E22, CR 410, BC 111, FEFCO 0406 | E22, FEFCO 0201, CR 411, FEFCO 0406, E2 | 65 x 65 x 220
+
+== Kinds
+Window, see through, transparent window | نافذة, شباك, نافذه, فتحه شفافه, شفاف | ~window
+Hanger, hang, hook, hanging, euro hole | تعليق, يتعلق, تتعلق, بيتعلق, متعلق, متعلقه, علاقه, معلق | ~hang tab, ~hanger, ~hanging
+Handle, carry, carrying, carrier | مقبض, ايد, يد, بايد, حمل, تتشال, شيل, يتشال, بيد | ~handle, ~hand hole, ~carrier
+Strong, heavy, sturdy, durable | قوية, قوي, قويه, تقيل, تقيله, ثقيل, ثقيله, متين, متينه, جامد, جامده, تستحمل | FEFCO 0206, FEFCO 0203, FEFCO 0425, FEFCO 0227, FEFCO 0225, FEFCO 07, A55.20, A56.20, A60.20, CR 6, FEFCO 06, FEFCO 02, CR, A5, A6
+Without glue, no glue, glueless | بدون لصق, بدون لزق, من غير لزق, بدون لصق, من غير غرا, بدون غراء, من غير لصق, بلا لصق | FEFCO 0427, B20.02, B10.02, ~no glue, ~hook lock, ~locked, ~spreading ends, ~locking tabs, FEFCO 0426, FEFCO 042, B1, D10.21
+Quick bottom, crash lock, auto bottom, automatic bottom | قاع اوتوماتيك, قفل اوتوماتيك, اوتوماتيك, كراش لوك, قاع سريع | A60.20, FC 303, ~crash-lock
+Snap-lock bottom, 123 bottom | سناب لوك, قاع سناب | A55.20, FC 302, ~snap-lock
+! Drawer, slide, sliding, matchbox | درج, ادراج, جرار, منزلقه, سحاب | TR 300, RB 104, ~drawer, FEFCO 0501, FEFCO 05
+Dividers, compartments, partition, inside divided, cells | تقسيم, تقسيمات, تقسيمه, مقسمه, مقسوم, فواصل, فاصل, خانات, خانه, حواجز | ~divider, ~compartment, ~cells, ~grid, FEFCO 093, FEFCO 09
+Lid and base, separate lid, two pieces, two piece | غطاء وقاعدة, غطا وقاعده, غطاء وقاعده, غطا منفصل, غطاء منفصل, قطعتين, حتتين, غطا, غطاء, بغطا | F10.82, RB 101, ~lid and base, ~separate lid
+! Magnetic, magnet | مغناطيس, مغناطيسيه, مجنتيك, ماجنت, ماجنتك, بمغناطيس | RB 125, RB 120
+Hinged | بمفصلة, بمفصله, مفصله, مفصلي | RB 120, ~hinged
+! Rigid, hard board, set-up box, greyboard | هارد بوكس, هارد, رجيد, كرتون مقوي, صلبه, كرتون مضغوط | RB
+Luxury, premium, elegant, fancy | فخم, فخمه, فاخر, فاخره, شيك, شيكه, راقي, راقيه, لاكشري | RB 101, RB 125, RB 120, RB, TR 25, TR 35, B14, B49, B20.02.00.55
+! Six-sided, hexagon, hexagonal | سداسي, سداسيه, ست اضلاع, مسدس | C10.40.60.20, ~six-sided, ~six sides
+! Eight-sided, octagon, octagonal | ثماني, تماني, مثمن, ثمانيه الاضلاع | C10.50, ~eight-sided, ~eight sides
+! Five-sided, pentagon | خماسي, خماسيه, مخمس | C10.30, ~five-sided, ~five sides
+! Three-sided, triangle, triangular, prism | مثلث, مثلثه, ثلاثي, منشور ثلاثي | C10.10, ~three-sided, ~three sides, ~triang, ~wedge
+Round, circular, cylinder | مدور, مدوره, دايري, دائري, دائريه, دايره, اسطواني, اسطوانيه | RB 143, ~nearly round, ~twelve-sided, ~drum, ~eight-sided, ~oval
+! Pyramid | هرم, هرمي, هرميه, هرمه | PR 440, C30.20, ~pyramid
+House shaped, house | شكل بيت, بيت | FC 150, ~house
+! Pillow box, pillow | مخدة, مخده, وساده, بيلو, مخدات | F70.01, ~pillow
+Tear strip, easy open, perforated | شريط فتح, فتح سهل, سهله الفتح, بيرفوريشن, شريط تمزيق, تتقطع | CR 101, ~tear, ~perforated
+! Tray, open tray | صينية, صينيه, صواني, تراي, مفتوحه | B40.20.00.00, B20.02.00.00, FEFCO 0422, F40.62, ~tray, B, D, FEFCO 04
+! Sleeve | سليف, جلبه | F10.11, SL, ~sleeve
+! Bag, paper bag, shopping bag, carrier bag | حقيبة, شنطه, شنط, كيس, اكياس, حقيبه, حقائب | BG 101, BG 105, BG 102, BG
+! Envelope | ظرف, ظروف, مظروف, اظرف | EN 102, EN 101, EN
+! Folder | فولدر, فولدرات, حافظه, حافظات | FD 101, FD 102, FD 10, FD 11, FD 12
+! Display, stand, display stand, shelf display | ستاند, ستاندات, استاند, استاندات, عرض, عارضه, حامل عرض, يونيت | DS 101, DS 201, DS 103, DS
+Counter, checkout, cash desk | كاونتر, كاشير, على الكاشير, طاوله البيع | DS 101, DS 103, DS 1, DS 32
+Floor, floor stand | أرضي, ارضي, ارضيه, على الارض | DS 201, DS 202, DS 2, DS 30
+Shelf-ready, supermarket, shelf | رف, رفوف, ارفف, سوبر ماركت, سوبرماركت | CR 200, CR 210, CR 2, DS 123, FC 440, FC 44, DS 326, DS 327
+Pallet | باليت, باليته, بالته, بالتات, طبليه | CR 600, CR 601, CR 6, DS 401, DS 4
+Table tent, desk stand | هرم طاوله, على الترابيزه, تنت كارد | DS 320, DS 322, FD 137, DS 32
+Exhibition, booth, promotion | معرض, معارض, دعايه, بوث | DS 341, DS 340, DS 302, DS 343, DS 34, DS 30, DS
+! Insert, inlay, holder, protection, padding | حشو داخلي, انسرت, حشو, تثبيت, يثبت, تثبت, حمايه, يحمي, داخلي, بطانه | IN, F80, FEFCO 09, ~platform, ~holder
+! Tag, label, header card | تيكت, تاج, ليبل, تيكيت, هيدر | CT 101, CT 105, CT
+Shipping, delivery, online, e-commerce, courier, post, mailer, mail | شحن, توصيل, اونلاين, اون لاين, بريد, دليفري, ديليفري, شركه شحن, طلبات, ميلر | FEFCO 0427, FEFCO 0201, CR 101, FEFCO 0711, FEFCO 0215, CR 108, TR 151, CR 1, EN 107, FEFCO 02, FEFCO 07, FEFCO 04, CR
+! Corrugated, shipping carton, outer carton, master carton | كرتونة, كرتونه, كراتين, كرتون مضلع, كرتون مموج, مضلع, فلوت, ماستر كارتون | FEFCO 0201, FEFCO 0427, FEFCO 0711, FEFCO 0216, FEFCO 02, FEFCO 07, FEFCO 03, FEFCO 04, CR
+Cheap, economical, low cost, simple | رخيص, رخيصه, اقتصادي, اقتصاديه, موفر, بسيط, بسيطه | A20.20.03.03, A10.10.03.03, FEFCO 0201, A20.20, B40.20
+Folds flat, flat packed | تُطبَّق مسطحة, تتفرد, يتفرد, تتطبق, بيتطبق, تتخزن مفروده, مسطحه | TR 11, TR 21, ~folds flat, FEFCO 07, A60.20
+Air holes, ventilated | تهويه, فتحات تهويه, مخرمه, مخرم | CR 503, CR 711, ~air holes, ~round holes
+Stackable, stacking | قابلة للرص, تتراص, تستيف, تتستف, فوق بعض | CR 502, FEFCO 0435, ~stack
+Flat box, flat, shallow | مسطح, واطيه, واطي, مفلطحه | B20.02.00.55, B15.06.00.55, TR 200, B20.02, TR 1, TR 2, FEFCO 042
+Hood, tamper evident, secure, child safe | أمان, امان, امنه, مقفوله, محكمه, تتقفل | FC 110, A20.30, A20.80, FC 11, CR 102, ~lock

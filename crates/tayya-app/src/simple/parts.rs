@@ -179,7 +179,8 @@ pub fn code_fields(app: &mut App, ui: &mut Ui, id: tayya_model::ObjId, k: &Code)
     let mut order = crate::rtl::layouter(font, pal(ui).ink);
     let r = crate::theme::field(ui, |ui| {
         let edit = if k.is_braille() { eframe::egui::TextEdit::multiline(&mut t).desired_rows(2) } else { eframe::egui::TextEdit::singleline(&mut t) };
-        ui.add(edit.id(Id::unique(("code of", id))).layouter(&mut order).margin(eframe::egui::Margin::symmetric(10, 8)).desired_width(f32::INFINITY))
+        let edit = edit.layouter(&mut order).margin(eframe::egui::Margin::symmetric(10, 8)).desired_width(f32::INFINITY);
+        crate::rtl::edit(ui, Id::unique(("code of", id)), &k.data, edit)
     });
     for f in app.with_doc(|_, d| crate::dialogs::small::codes(d)).into_iter().flatten().filter(|f| f.objects.contains(&id)) {
         ui.label(RichText::new(tr(f.text)).color(pal(ui).bad));
@@ -205,13 +206,9 @@ pub fn text_fields(app: &mut App, ui: &mut Ui, id: tayya_model::ObjId, text: &st
     let font = eframe::egui::FontId::proportional(crate::theme::LARGE);
     let mut order = crate::rtl::layouter(font, pal(ui).ink);
     let r = crate::theme::field(ui, |ui| {
-        ui.add(
-            eframe::egui::TextEdit::singleline(&mut t)
-                .id(Id::unique(("text of", id)))
-                .layouter(&mut order)
-                .margin(eframe::egui::Margin::symmetric(10, 8))
-                .desired_width(f32::INFINITY),
-        )
+        let edit = eframe::egui::TextEdit::singleline(&mut t).layouter(&mut order);
+        let edit = edit.margin(eframe::egui::Margin::symmetric(10, 8)).desired_width(f32::INFINITY);
+        crate::rtl::edit(ui, Id::unique(("text of", id)), text, edit)
     });
     let h = size_box(ui, Id::unique(("text height", id)), "Height", height, "mm", false);
     if r.changed() || h.is_some() {

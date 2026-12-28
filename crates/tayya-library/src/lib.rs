@@ -1,10 +1,12 @@
 //! What comes with the program: components, resizable designs, boards, sheets and the cost model.
 
 mod catalog;
+mod describe;
 mod designs;
 mod uses;
 
 pub use catalog::{cost_model, dieboard_defaults, materials, sheets};
+pub use describe::{open_for, Entry, Wish};
 pub use designs::{designs, popular, Board, Design};
 pub use uses::{Use, USES};
 

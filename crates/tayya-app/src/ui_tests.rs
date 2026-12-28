@@ -98,6 +98,11 @@ impl Run {
         let d = self.doc();
         crate::paint2d::Screen { rect, view: d.views.now[&d.active], rear: false }.to(p)
     }
+    /// Clicks what has this name.
+    fn button(&mut self, name: &str) {
+        self.h.get_by_label(name).click();
+        self.frames(3);
+    }
     fn press(&mut self, at: Pos2, button: PointerButton, down: bool) {
         self.h.event(Event::PointerButton { pos: at, button, pressed: down, modifiers: Modifiers::NONE });
         self.frames(1);
@@ -1054,4 +1059,128 @@ fn copies_of_projects_with_the_same_name() {
     r.app().save_copies();
     assert_eq!(r.app().safety.copies().len(), 1);
     r.app().safety.clear();
+}
+
+/// How long a very big drawing takes: `TAYYA_BIG=file.dxf cargo test -p tayya big_drawing -- --ignored --nocapture`.
+#[test]
+#[ignore = "for measuring by hand"]
+fn big_drawing() {
+    let mut r = Run::new();
+    let mut last = std::time::Instant::now();
+    let mut say = |what: &str| {
+        println!("{what}: {:?}", last.elapsed());
+        last = std::time::Instant::now();
+    };
+    r.read(std::path::Path::new(&std::env::var("TAYYA_BIG").unwrap()));
+    say("read");
+    r.key(Key::Enter);
+    say("taken in");
+    r.frames(1);
+    say("one picture");
+    r.cmd(Cmd::SelectAll);
+    say("select all, two pictures");
+    r.cmd(Cmd::ZoomIn);
+    say("zoom, two pictures");
+    r.cmd(Cmd::Delete);
+    say("delete");
+    r.cmd(Cmd::Undo);
+    say("undo");
+    r.app().save_copies();
+    say("safety copy");
+    r.app().save_to(&temp("big.afbox"));
+    say("save");
+    r.cmd(Cmd::New3D);
+    say("3D");
+    r.frames(1);
+    say("one picture in 3D");
+}
+
+/// Memory over a long day of work: `cargo test -p tayya long_session -- --ignored --nocapture`.
+#[test]
+#[ignore = "for measuring by hand"]
+fn long_session() {
+    let used = || {
+        let pages: u64 = std::fs::read_to_string("/proc/self/statm").unwrap().split(' ').nth(1).unwrap().parse().unwrap();
+        pages * 4 / 1024
+    };
+    println!("start: {} MB", used());
+    let picture = temp("day.png");
+    std::fs::write(&picture, two_colors()).unwrap();
+    let mut r = Run::easy("A20.20.03.03");
+    r.read(&picture);
+    for round in 0..6 {
+        for i in 0..150 {
+            r.doc().change("Size", |p| {
+                p.params.rows.iter_mut().find(|x| x.name == "A").unwrap().expr = format!("{}", 50 + i % 40);
+            });
+            r.frames(1);
+        }
+        for d in tayya_library::designs().iter().skip(round * 40).take(40) {
+            r.app().start_from(&crate::thumbs::Source::Library(d));
+            r.frames(2);
+            r.doc().dirty = false;
+            r.app().close_now();
+        }
+        r.frames(2);
+        println!("after {} changes and {} boxes: {} MB", (round + 1) * 150, (round + 1) * 40, used());
+    }
+}
+
+/// The check before print finds what is wrong, and shows it on the flat box and in 3D.
+#[test]
+fn the_print_check_shows_where_it_is() {
+    let mut r = Run::easy("A20.20.03.01");
+    r.app().go_to_step(crate::simple::Step::Artwork);
+    // Written across the crease between two sides.
+    let across =
+        crate::act::object(tayya_model::Geom::Text { at: pt(55.0, 60.0), height: 6.0, angle: 0.0, text: "Fresh tea".into() }, tayya_model::style::ANNOTATION);
+    r.app().with_doc(|_, d| d.add_objects("Text", vec![across]));
+    r.frames(4);
+    let report = r.app().simple.check.report().expect("no report").clone();
+    assert_eq!(report.findings.iter().map(|f| f.kind).collect::<Vec<_>>(), [tayya_io::preflight::Kind::TextOnCrease]);
+    r.button("Look at 1 problem");
+    assert!(r.app().simple.check.open);
+    let key = r.app().simple.check.key();
+    assert!(key.contains("Fresh tea"));
+    r.button("In 3D");
+    r.frames(4);
+    assert!(r.app().doc().unwrap().is_3d());
+    assert_eq!(r.app().simple.check.key(), key, "the mark got lost in 3D");
+    // Moved away from the crease, nothing is left to look at.
+    r.button("On the flat box");
+    let root = r.app().doc().unwrap().root().unwrap();
+    r.app().with_doc(|_, d| {
+        d.change("Move", |p| p.one_up_mut(root).unwrap().free.iter_mut().for_each(|o| *o = o.transformed(&tayya_geom::Xf::translate(pt(-45.0, 0.0))).remove(0)))
+    });
+    r.frames(4);
+    assert!(r.app().simple.check.report().unwrap().findings.is_empty(), "{:?}", r.app().simple.check.report());
+}
+
+#[test]
+fn a_picture_for_the_client_is_taken() {
+    let mut r = Run::easy("FEFCO 0427");
+    r.app().go_to_step(crate::simple::Step::Box3d);
+    r.frames(3);
+    r.cmd(Cmd::ClientPicture);
+    let seen = |r: &mut Run| matches!(&r.app().dialog, Some(crate::dialogs::Dialog::Studio(s)) if s.has_picture());
+    let wait = |r: &mut Run| {
+        for _ in 0..400 {
+            r.frames(1);
+            if seen(r) {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        panic!("no picture came");
+    };
+    wait(&mut r);
+    for name in ["Open and closed", "Gloss", "Clear shadow", "Wide"] {
+        r.button(name);
+        r.frames(2);
+        assert!(!seen(&mut r), "{name} changed nothing");
+        wait(&mut r);
+    }
+    r.button("Cancel");
+    r.frames(2);
+    assert!(r.app().dialog.is_none());
 }

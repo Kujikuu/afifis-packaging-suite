@@ -8,8 +8,9 @@ use crate::thumbs::{Opened, Source};
 use crate::widgets::note;
 use crate::{files, paint2d};
 use eframe::egui::{self, pos2, vec2, FontId, Margin, Rect, Sense, TextEdit, Ui, Vec2};
-use tayya_library::{designs, popular, Design, USES};
+use tayya_library::{designs, popular, Design, Wish, USES};
 use tayya_model::expr::show as num;
+use tayya_model::{Material, Project};
 
 /// Group that holds the person's own designs.
 pub const MINE: &str = "My designs";
@@ -22,11 +23,13 @@ pub struct Browser {
     pub folder: String,
     pub search: String,
     pub choice: Option<Source>,
+    /// What was made of the search text, until the text changes.
+    wish: Option<(String, std::sync::Arc<Wish>)>,
 }
 
 impl Default for Browser {
     fn default() -> Browser {
-        Browser { folder: POPULAR.into(), search: String::new(), choice: None }
+        Browser { folder: POPULAR.into(), search: String::new(), choice: None, wish: None }
     }
 }
 
@@ -72,7 +75,60 @@ fn describe(s: &Source) -> String {
 }
 
 impl Browser {
-    pub fn list(&self) -> Vec<Source> {
+    /// Opens on this folder.
+    pub fn at(folder: &str) -> Browser {
+        Browser { folder: folder.into(), ..Default::default() }
+    }
+
+    /// What the search asks for, when it describes a product or a size.
+    fn wish(&mut self) -> Option<std::sync::Arc<Wish>> {
+        if self.wish.as_ref().is_none_or(|w| w.0 != self.search) {
+            self.wish = Some((self.search.clone(), std::sync::Arc::new(Wish::read(&self.search))));
+        }
+        self.wish.as_ref().map(|w| w.1.clone()).filter(|w| w.is_clear())
+    }
+
+    /// Opens a design in the size that the search asks for. The flag is false when it can't be made in that size.
+    pub fn open(&mut self, s: &Source, board: Option<&Material>) -> Result<(Project, u32, bool), String> {
+        let wish = self.wish().filter(|w| w.size.is_some());
+        let mut fits = true;
+        if let (Source::Library(d), Some(w)) = (s, wish) {
+            let board = board.cloned().unwrap_or_else(|| crate::thumbs::default_material(d.board));
+            if let Some((p, id)) = tayya_library::open_for(&w, d, board) {
+                return Ok((p, id, true));
+            }
+            fits = false;
+        }
+        s.open(board).map(|(p, id)| (p, id, fits))
+    }
+
+    /// Says what was understood from a description, so that a wrong size is seen before a box is opened.
+    pub fn understood(&mut self, ui: &mut Ui) {
+        let Some(w) = self.wish() else { return };
+        let arabic = crate::lang::is_arabic();
+        let names: Vec<&str> = w.found.iter().map(|e| if arabic { e.arabic } else { e.english }).collect();
+        let names = names.join(if arabic { "، " } else { ", " });
+        let size = w.size.map(|s| format!("{} x {} x {} mm", num(s.0, 0), num(s.1, 0), num(s.2, 0)));
+        let about = match (size, w.count, w.written) {
+            (Some(s), 1, true) => tr(format!("Size {s}")),
+            (Some(s), 1, false) => tr(format!("Usual size {s}")),
+            (Some(s), n, true) => tr(format!("{n} in a box, each {s}")),
+            (Some(s), n, false) => tr(format!("{n} in a box, usual size {s} each")),
+            _ => String::new(),
+        };
+        let c = pal(ui);
+        ui.horizontal(|ui| {
+            for (text, color) in [(names, c.ink), (about, c.muted)].into_iter().filter(|t| !t.0.is_empty()) {
+                let g = crate::rtl::line(ui.painter(), &text, FontId::proportional(theme::LARGE), color);
+                let (r, _) = ui.allocate_exact_size(g.size(), Sense::hover());
+                ui.painter().galley(r.min, g, color);
+                ui.add_space(6.0);
+            }
+        });
+    }
+
+    pub fn list(&mut self) -> Vec<Source> {
+        let wish = self.wish();
         let words: Vec<String> = self.search.to_lowercase().split_whitespace().map(String::from).collect();
         let fits = |t: String| words.iter().all(|w| t.contains(w));
         // A search in the popular ones looks everywhere.
@@ -84,6 +140,17 @@ impl Browser {
             let names = [&d.code, &d.title, &d.note, &d.folder, d.everyday()].map(|t: &str| format!("{t} {}", tr(t)));
             names.into_iter().chain(uses).collect::<Vec<_>>().join(" ").to_lowercase()
         };
+        // A code or a name that is written out goes before what its words could mean.
+        let exact = !words.is_empty() && designs().iter().any(|d| d.code.to_lowercase() == self.search.trim().to_lowercase());
+        if let Some(w) = wish.filter(|_| !exact && self.folder != MINE) {
+            let group = USES.iter().find(|u| u.name == self.folder);
+            let here = |d: &Design| group.map_or(self.folder == POPULAR || inside(&d.folder, &self.folder), |u| u.is_for(d));
+            let mut found: Vec<_> = w.designs().into_iter().filter(|d| here(d)).collect();
+            // Words that aren't products can still be in the names.
+            found.sort_by_cached_key(|d| !w.rest.iter().all(|r| text(d).contains(r)));
+            let own = files::my_designs().into_iter().map(Source::File).filter(|s| fits(s.name().to_lowercase()));
+            return own.chain(found.into_iter().map(Source::Library)).collect();
+        }
         if let Some(u) = USES.iter().find(|u| u.name == self.folder) {
             return u.designs().into_iter().filter(|d| fits(text(d))).map(Source::Library).collect();
         }
@@ -145,8 +212,11 @@ impl Browser {
     }
 
     pub fn search_box(&mut self, ui: &mut Ui, width: f32, hint: &str) {
-        let edit = TextEdit::singleline(&mut self.search).id_salt("find design").hint_text(tr(hint));
-        let r = theme::field(ui, |ui| ui.add(edit.desired_width(width).margin(Margin { left: 32, right: 10, top: 8, bottom: 7 })));
+        let mut order = crate::rtl::layouter(FontId::proportional(theme::TEXT), pal(ui).ink);
+        let (id, text) = (ui.scope_id().with("find design"), self.search.clone());
+        let edit = TextEdit::singleline(&mut self.search).layouter(&mut order).hint_text(tr(hint));
+        let edit = edit.desired_width(width).margin(Margin { left: 32, right: 10, top: 8, bottom: 7 });
+        let r = theme::field(ui, |ui| crate::rtl::edit(ui, id, &text, edit));
         let at = Rect::from_center_size(r.rect.left_center() + vec2(18.0, 0.0), Vec2::splat(16.0));
         crate::icons::draw_in(ui.painter(), at, "search", pal(ui).muted);
     }
@@ -159,7 +229,7 @@ impl Browser {
             let t = if self.folder == MINE && self.search.is_empty() {
                 "Use Save to my designs in the File menu to keep a box here."
             } else {
-                "Nothing matches the search."
+                "Nothing matches. Try the name of the product, its size, or the kind of box."
             };
             ui.add_space(30.0);
             ui.vertical_centered(|ui| note(ui, t));
@@ -292,12 +362,29 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_description_opens_the_box_in_its_size() {
+        let mut b = Browser { search: "علبة عطر 6x4x13 سم".into(), ..Default::default() };
+        let first = b.list().remove(0);
+        let (p, _, fits) = b.open(&first, None).unwrap();
+        let value = |n: &str| p.params.rows.iter().find(|r| r.name == n).unwrap().expr.clone();
+        assert!(fits);
+        assert_eq!([value("A"), value("B"), value("H")], ["60", "40", "130"]);
+        // A word of the trade still finds its designs, and a code only that design.
+        b.search = "crash-lock".into();
+        assert!(b.list().len() > 50);
+        b.search = "fefco 0427".into();
+        assert_eq!(b.list()[0].name(), "FEFCO 0427");
+        b.search = "zzzz".into();
+        assert!(b.list().is_empty());
+    }
+
+    #[test]
     fn every_design_is_in_the_tree_and_can_be_found() {
         let f = folders();
         assert_eq!(f.iter().filter(|f| f.depth == 0).skip(1).map(|f| f.count).sum::<usize>(), designs().len());
         for d in designs() {
             assert!(f.iter().any(|f| f.path == d.folder), "{}", d.folder);
-            let b = Browser { search: d.code.to_lowercase(), ..Default::default() };
+            let mut b = Browser { search: d.code.to_lowercase(), ..Default::default() };
             assert!(b.list().iter().any(|s| s.name() == d.code));
         }
         // Parents come right before what is in them.

@@ -1,7 +1,7 @@
 //! Pictures, text and codes painted onto the flat sheet, ready to be wrapped around the box.
 
 use rayon::prelude::*;
-use tayya_geom::{pt, BBox, Xf, P2};
+use tayya_geom::{pt, BBox, Curve, Xf, P2};
 use tayya_model::{Geom, Layer, Marks, Object, Picture, Project};
 
 /// One side of the sheet, with smaller copies for viewing from far away.
@@ -39,6 +39,40 @@ impl Artwork {
         };
         let side = |back: bool| used(back).then(|| paint(project, objects, area, max_px, back));
         Artwork { area, front: side(false), back: side(true) }
+    }
+
+    /// A copy with marks on the printed side: areas, or lines when `lines` is set.
+    pub fn marked(&self, places: &[Vec<P2>], lines: bool, color: [u8; 3]) -> Artwork {
+        let Some(first) = self.front.as_ref().and_then(|t| t.levels.first()) else { return self.clone() };
+        let (w, h, mut px) = (first.w, first.h, first.px.clone());
+        let k = w as f64 / self.area.w().max(1e-9);
+        // Wide enough to be seen from a distance.
+        let edge = self.area.w().max(self.area.h()) / 260.0;
+        let c = color.map(|v| f32::from(v) / 255.0);
+        for q in places {
+            let size = BBox::of(q.iter().copied());
+            // Small places keep a thin edge, so that what is in them can still be read.
+            let edge = if lines { edge * 1.6 } else { (edge * 0.7).min(size.w().min(size.h()) * 0.12) };
+            let b = size.grow(edge * 2.0);
+            let x = |v: f64| (((v - self.area.min.x) * k).max(0.0) as usize).min(w);
+            let y = |v: f64| (((self.area.max.y - v) * k).max(0.0) as usize).min(h);
+            let sides: Vec<Curve> = (0..q.len() - usize::from(lines)).map(|i| Curve::line(q[i], q[(i + 1) % q.len()])).collect();
+            for row in y(b.max.y)..y(b.min.y) {
+                for col in x(b.min.x)..x(b.max.x) {
+                    let p = pt(self.area.min.x + (col as f64 + 0.5) / k, self.area.max.y - (row as f64 + 0.5) / k);
+                    let near = sides.iter().map(|s| s.nearest(p).1).fold(f64::INFINITY, f64::min);
+                    let a = if near < edge {
+                        1.0
+                    } else if !lines && tayya_geom::poly::contains(q, p) {
+                        0.3
+                    } else {
+                        continue;
+                    };
+                    over(&mut px[row * w + col], [c[0] * a, c[1] * a, c[2] * a, a]);
+                }
+            }
+        }
+        Artwork { front: Some(shrink(Level { w, h, px })), ..self.clone() }
     }
 
     /// Colour and opacity at a place on the sheet. `spread` is the size of one screen pixel in mm.
@@ -132,7 +166,12 @@ fn paint(project: &Project, objects: &[Object], area: BBox, max_px: usize, back:
             _ => {}
         }
     }
-    let mut levels = vec![Level { w, h, px }];
+    shrink(Level { w, h, px })
+}
+
+/// Adds the smaller copies.
+fn shrink(first: Level) -> Texture {
+    let mut levels = vec![first];
     while let Some(l) = levels.last().filter(|l| l.w > 2 && l.h > 2) {
         let (nw, nh) = (l.w / 2, l.h / 2);
         let px = (0..nw * nh)

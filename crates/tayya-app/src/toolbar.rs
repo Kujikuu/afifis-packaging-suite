@@ -73,7 +73,7 @@ pub fn clusters(g: Group) -> &'static [Cluster] {
             ("Size", &[One(RelEqual), One(RelLength), One(RelDistance), One(RelAngle)]),
         ],
         Group::Model => &[
-            ("Create", &[One(New3D), One(ImportModel), One(ExportVideo)]),
+            ("Create", &[One(New3D), One(ImportModel), One(ExportVideo), One(ClientPicture)]),
             ("Fold", &[One(FoldPanel), One(SetBase), One(AutoPhases), One(Measure3D)]),
             ("View", &[Family(&[ViewIso, ViewFront, ViewBack, ViewTop, ViewBottom, ViewLeft, ViewRight]), One(Perspective), One(ShowImages)]),
             ("Shading", &[One(ShadeSolid), One(ShadeWired), One(ShadeTransparent), One(ShadeWire)]),

@@ -1,7 +1,7 @@
 //! Corrugated boxes with their FEFCO numbers. The shapes follow the drawings of the public FEFCO
 //! code; the allowances and the locks are our own.
 
-use super::blank::{piece, tray, Piece, Reach};
+use super::blank::{piece, tray, tray_for, Piece, Reach};
 use super::trays::{walls, Corner, Wall};
 use super::{Board, Design};
 
@@ -58,7 +58,7 @@ fn slotted() -> Vec<Design> {
         d.on("rsc_flaps", 0, BOTTOM).mirrored().on("rsc_flaps", 0, TOP).set("FO", outer).set("FI", inner)
     };
     let mut v = vec![
-        body("0200", "Half slotted box, open top", F02).on("rsc_flaps", 0, BOTTOM).mirrored(),
+        body("0200", "Half slotted box, open top", F02).on("rsc_flaps", 0, BOTTOM).mirrored().set("AH", "d()"),
         rsc("0201", "Regular slotted box", HALF, HALF).note("The common shipping box. The outer flaps meet in the middle."),
         rsc("0202", "Overlap slotted box", "(B+AS+OV)/2", "(B+AS+OV)/2").set("OV", 40),
         rsc("0203", "Full overlap slotted box", FULL, FULL),
@@ -154,7 +154,9 @@ fn cornered(no: &str, title: &str, kinds: [Wall; 4], corner: Corner, flat: bool,
     d = walls(d, 0, &points, &kinds, corner, flat).0;
     let lid = d.on("beyond", 0, &["tl", "tr"]).with("OFF", format!("H*2+2*({lid_height})+60"));
     let line = lid.last();
-    let mut d = lid.on("panel", line, &["s", "e"]).with("PL", "L+4*d()+2").with("PB", "B+4*d()+2").with("PV", 1).with("PT", "Yes");
+    // Webs outside lie on the walls of the base, two boards on each side.
+    let (length, width) = if corner == Corner::WebOutside { ("L+5*d()+2", "B+8*d()+2") } else { ("L+4*d()+2", "B+4*d()+2") };
+    let mut d = lid.on("panel", line, &["s", "e"]).with("PL", length).with("PB", width).with("PV", 1).with("PT", "Yes");
     let base = d.last();
     let first = d.uses.len();
     d = walls(d, base, &points, &kinds, corner, flat).0;
@@ -186,8 +188,9 @@ fn sleeve(d: Design, before: &Reach, level: i32, bottom: bool) -> Design {
 fn doubled(no: &str, title: &str, long: &str, short: &str) -> Design {
     let base = format!("T {long} B {long} L wall=H {{tab=60}} R wall=H {{tab=60}}");
     let lid = format!("T wall=H {{tab=60}} B wall=H {{tab=60}} L {short} R {short}");
-    let (d, r) = piece(design(no, title, F03), None, &Piece { base: "panel", length: "L+2*d()", width: "B+4*d()", level: 0, upside_down: false, sides: &base });
-    let (d, _) = piece(d, Some(&r), &Piece { base: "panel", length: "L+8*d()+2", width: "B+6*d()+2", level: 1, upside_down: true, sides: &lid });
+    let (d, r) =
+        piece(design(no, title, F03), None, &Piece { base: "panel", length: "L+2*d()", width: "B+5*d()+1", level: 0, upside_down: false, sides: &base });
+    let (d, _) = piece(d, Some(&r), &Piece { base: "panel", length: "L+8*d()+3", width: "B+7*d()+3", level: 1, upside_down: true, sides: &lid });
     sized(d, 300, 220, 100)
 }
 
@@ -196,8 +199,9 @@ fn webbed(no: &str, title: &str, plain: &str, carrying: &str) -> Design {
     let (web, rest) = carrying.split_once(' ').unwrap_or((carrying, ""));
     let lid = format!("T {web} {{web=1}} {rest} B {web} {{web=1}} {rest} L {plain} R {plain}");
     let base = lid.replace("LH0", "H");
-    let (d, r) = piece(design(no, title, F03), None, &Piece { base: "panel", length: "L+4*d()", width: "B+4*d()", level: 0, upside_down: false, sides: &base });
-    let (d, _) = piece(d, Some(&r), &Piece { base: "panel", length: "L+8*d()+2", width: "B+8*d()+2", level: 1, upside_down: true, sides: &lid });
+    let (d, r) =
+        piece(design(no, title, F03), None, &Piece { base: "panel", length: "L+5*d()+1", width: "B+5*d()+1", level: 0, upside_down: false, sides: &base });
+    let (d, _) = piece(d, Some(&r), &Piece { base: "panel", length: "L+11*d()+4", width: "B+11*d()+4", level: 1, upside_down: true, sides: &lid });
     sized(d, 320, 200, 90).set("LH0", 40).note("LH0 is the height of the lid.")
 }
 
@@ -297,8 +301,9 @@ fn telescopes() -> Vec<Design> {
         ("0350", "Eight-sided drum with lid and base", [Single; 8]),
         ("0351", "Eight-sided drum, corners locked without glue", [Single, Double(0), Single, Double(0), Single, Double(0), Single, Double(0)]),
     ] {
-        // The locked walls take their double thickness from the inside.
-        let side = if no == "0351" { "S+4+3*d()" } else { "S+3" };
+        // Eight sides are 2.41 times as wide as one of them. Room for the board of the sleeve and of the walls:
+        // two boards for plain walls, six for locked ones.
+        let side = if no == "0351" { "S+2.5*d()+1.5" } else { "S+0.83*d()+1" };
         let mut d = design(no, title, F03).base("poly_base").with("N", 8).with("S", side).with("PV", 0);
         let points: Vec<String> = (1..=8).map(|i| format!("p{i}")).collect();
         d = walls(d, 0, &points, &kinds, Tab, false).0;
@@ -322,7 +327,7 @@ fn telescopes() -> Vec<Design> {
     let points: Vec<String> = (1..=8).map(|i| format!("p{i}")).collect();
     let kinds = [Single, Double(0), Single, Double(0), Single, Double(0), Single, Double(0)];
     let cap = |d: Design, level: i32| {
-        let d = d.with("PL", "L+6*d()+3").with("PB", "B+6*d()+3").with("CC", "CC+2*d()").with("PV", level);
+        let d = d.with("PL", "L+3*d()+3").with("PB", "B+3*d()+3").with("CC", "CC-2*d()").with("PV", level);
         let part = d.last();
         (walls(d, part, &points, &kinds, Tab, false).0, part)
     };
@@ -352,7 +357,7 @@ fn telescopes() -> Vec<Design> {
 
 /// Trays and folders from one flat panel. Number, title, sides, then L, B and H.
 const FOLDERS: &[(&str, &str, &str, [i32; 3])] = &[
-    ("0400", "One-piece wrap with inner ends", "T wall=H lid=B+d() tuck=H+d():o-1:s10:i0 cover=B:s11 L wall=H dust=45 R wall=H dust=45", [320, 200, 90]),
+    ("0400", "One-piece wrap with inner ends", "T wall=H lid=PB-d() tuck=H+d():o-1:s10:i0 cover=B:s11 L wall=H dust=45 R wall=H dust=45", [320, 200, 90]),
     (
         "0432",
         "Crate with round holes and hand holes",
@@ -375,25 +380,25 @@ const FOLDERS: &[(&str, &str, &str, [i32; 3])] = &[
     (
         "0440",
         "Wrap with a lid on the short side",
-        "T wall=H B wall=H L wall=H {tab=H} dust=28:q0:r0 R wall=H {tab=H} lid=L+d() {ear=H*0.6} tuck=28",
+        "T wall=H B wall=H L wall=H {tab=H} dust=28:q0:r0 R wall=H {tab=H} lid=PL-d() {ear=H*0.6} tuck=28",
         [320, 200, 90],
     ),
     (
         "0442",
         "One-piece folder with hook locks",
-        "T wall=H {ear=B*0.6:q0:r0|hook=30} lid=B+d() {ear=H*0.9} tuck=H*0.7 B wall=H {ear=B*0.6:q0:r0:s4|hook=30} L wall=H:s6 R wall=H:s6",
+        "T wall=H {ear=B*0.6:q0:r0|hook=30} lid=PB-d() {ear=H*0.9} tuck=H*0.7 B wall=H {ear=B*0.6:q0:r0:s4|hook=30} L wall=H:s6 R wall=H:s6",
         [320, 200, 110],
     ),
     (
         "0444",
         "Ends on the front and back wall, deep tuck",
-        "T wall=H {wall=B-1:s5:o-1} lid=B+d() tuck=H*0.5 B wall=H thumb=12 {wall=B-1:s4[ear=B*0.8:s3,ear=B*0.8:s6]}",
+        "T wall=H {wall=B-1:s5:o-1} lid=PB-d() tuck=H*0.5 B wall=H thumb=12 {wall=B-1:s4[ear=B*0.8:s3,ear=B*0.8:s6]}",
         [300, 140, 200],
     ),
     (
         "0445",
         "Tray with hooked ends and tuck lid",
-        "T wall=H {ear=B*0.4:q0} lid=B+d() tuck=40 B wall=H {ear=B*0.4:q0} L wall=H slots=60 dust=40 R wall=H slots=60 dust=40",
+        "T wall=H {ear=B*0.4:q0} lid=PB-d() tuck=40 B wall=H {ear=B*0.4:q0} L wall=H slots=60 dust=40 R wall=H slots=60 dust=40",
         [320, 200, 90],
     ),
     (
@@ -405,7 +410,7 @@ const FOLDERS: &[(&str, &str, &str, [i32; 3])] = &[
     (
         "0447",
         "Book wrap with tuck ends",
-        "T wall=H {tab=40} lid=B+d():s5 {thumb=10} tuck=H-3:s6 {tab=40} B wall=H {tab=40} L wall=H+d():s9 tuck=22:s10 R wall=H+d():s9 tuck=22:s10",
+        "T wall=H {tab=40} lid=PB-d():s5 {thumb=10} tuck=H-3:s6 {tab=40} B wall=H {tab=40} L wall=H+d():s9 tuck=22:s10 R wall=H+d():s9 tuck=22:s10",
         [320, 220, 55],
     ),
     (
@@ -418,16 +423,21 @@ const FOLDERS: &[(&str, &str, &str, [i32; 3])] = &[
     ("0402", "Cross folder, lids on four sides", "T wall=H lid=B/2 B wall=H lid=B/2 L wall=H dust=L*0.45 R wall=H dust=L*0.45", [300, 220, 40]),
     ("0403", "Cross folder with hollow ends", "T wall=H lid=B/2 B wall=H lid=B/2 L hollow=H-d() R hollow=H-d()", [320, 220, 60]),
     ("0406", "Wrap-around box", "T wall=H {wall=60:s1:q3} lid=B {ear=60} glue=30:s10:o0 B wall=H {wall=60:s1:q3} L wall=H R wall=H", [300, 220, 180]),
-    ("0409", "One-piece folder, tuck front", "T wall=H {tab=H} lid=B {ear=H} tuck=H-3 {tab=H-4} B wall=H {tab=H} L wall=H R wall=H", [320, 220, 60]),
+    ("0409", "One-piece folder, tuck front", "T wall=H {tab=H} lid=PB-d() {ear=H} tuck=H-3 {tab=H-4} B wall=H {tab=H} L wall=H R wall=H", [320, 220, 60]),
     (
         "0410",
         "One-piece folder, double bottom",
-        "T wall=H {tab=H} lid=B+d() {ear=H} tuck=H+d():o-1:s10:i0 cover=B:s11 B wall=H {tab=H} L wall=H R wall=H",
+        "T wall=H {tab=H} lid=PB-d() {ear=H} tuck=H+d():o-1:s10:i0 cover=B:s11 B wall=H {tab=H} L wall=H R wall=H",
         [320, 200, 60],
     ),
     ("0411", "One-piece folder, lids meet", "T wall=H {tab=H} lid=B/2 {ear=H} B wall=H {tab=H} lid=B/2 {ear=H} L wall=H R wall=H", [320, 200, 60]),
     ("0412", "Folder with long side tabs, lids meet", "T wall=H lid=B/2 B wall=H lid=B/2 L wall=H {tab=70} dust=20 R wall=H {tab=70} dust=20", [320, 220, 50]),
-    ("0413", "Folder with long side tabs, full lid", "T wall=H lid=B tuck=H-4 B wall=H L wall=H {tab=70} dust=20 R wall=H {tab=70} dust=20", [320, 220, 50]),
+    (
+        "0413",
+        "Folder with long side tabs, full lid",
+        "T wall=H lid=PB-d() tuck=H-4 B wall=H L wall=H {tab=70} dust=20 R wall=H {tab=70} dust=20",
+        [320, 220, 50],
+    ),
     ("0415", "Tray with side covers", "T wall=H {tab=40} lid=B/2 B wall=H {tab=40} lid=B/2 L wall=H dust=45 R wall=H dust=45", [340, 200, 60]),
     (
         "0416",
@@ -435,8 +445,8 @@ const FOLDERS: &[(&str, &str, &str, [i32; 3])] = &[
         "T wall=H lid=B/2 {ear=H*0.75:r20} B wall=H lid=B/2 {ear=H*0.75:r20} L wall=H {tab=60} R wall=H {tab=60}",
         [340, 220, 90],
     ),
-    ("0420", "Tuck lid tray with side flaps", "T wall=H {tab=55} lid=B+d() tuck=40 B wall=H {tab=55} L wall=H dust=45 R wall=H dust=45", [320, 220, 100]),
-    ("0421", "Tuck lid tray, double end walls", "T wall=H {tab=55} lid=B+d() tuck=40 B wall=H {tab=55} L roll=H R roll=H", [320, 220, 100]),
+    ("0420", "Tuck lid tray with side flaps", "T wall=H {tab=55} lid=PB-d() tuck=40 B wall=H {tab=55} L wall=H dust=45 R wall=H dust=45", [320, 220, 100]),
+    ("0421", "Tuck lid tray, double end walls", "T wall=H {tab=55} lid=PB-d() tuck=40 B wall=H {tab=55} L roll=H R roll=H", [320, 220, 100]),
     ("0422", "Tray with double end walls", "T wall=H {tab=70} B wall=H {tab=70} L roll=H R roll=H", [320, 220, 90]),
     ("0423", "Tray with double long walls", "T roll=H B roll=H L wall=H {tab=70} R wall=H {tab=70}", [320, 220, 90]),
     (
@@ -449,17 +459,17 @@ const FOLDERS: &[(&str, &str, &str, [i32; 3])] = &[
     (
         "0426",
         "Box with a lid on the short side",
-        "T wall=H {tab=60} B wall=H {tab=60} L roll=H R wall=H lid=L+d() {ear=H*0.8:r25} tuck=H-4:r25",
+        "T wall=H {tab=60} B wall=H {tab=60} L roll=H R wall=H lid=PL-d() {ear=H*0.8:r25} tuck=H-4:r25",
         [300, 220, 90],
     ),
     ("0427", "Mailer with locking lid", "T wall=H {tab=70} lid=B+d() {ear=H*0.35:r6} front=H B wall=H {tab=70} L roll=H R roll=H", [260, 190, 70]),
     (
         "0428",
         "Tray with lid and folded side flaps",
-        "T wall=H {tab=60} lid=B+d() tuck=40 B wall=H {tab=60} L wall=H dust=H*0.8:q0:r0 tuck=16:s7:q3 R wall=H dust=H*0.8:q0:r0 tuck=16:s7:q3",
+        "T wall=H {tab=60} lid=PB-d() tuck=40 B wall=H {tab=60} L wall=H dust=H*0.8:q0:r0 tuck=16:s7:q3 R wall=H dust=H*0.8:q0:r0 tuck=16:s7:q3",
         [320, 220, 100],
     ),
-    ("0429", "Mailer with a deep lid", "T wall=H {tab=70} lid=B+d() {ear=H-4} tuck=H*0.5 B wall=H {tab=70} L roll=H R roll=H", [300, 220, 80]),
+    ("0429", "Mailer with a deep lid", "T wall=H {tab=70} lid=PB-d() {ear=H-4} tuck=H*0.5 B wall=H {tab=70} L roll=H R roll=H", [300, 220, 80]),
     (
         "0430",
         "Crate with hand holes",
@@ -484,11 +494,11 @@ const FOLDERS: &[(&str, &str, &str, [i32; 3])] = &[
         "T wall=H {wall=H*0.8:s3:o-1[-,inner=H*0.7:s8]} lid=B/2 B wall=H {wall=H*0.8:s3:o-1[-,inner=H*0.7:s8]} lid=B/2 L wall=H R wall=H",
         [320, 220, 80],
     ),
-    ("0441", "Folder with a hinged lid and small ears", "T wall=H {tab=H} lid=B+d() {ear=25} tuck=35 B wall=H {tab=H} L wall=H R wall=H", [320, 200, 90]),
+    ("0441", "Folder with a hinged lid and small ears", "T wall=H {tab=H} lid=PB-d() {ear=25} tuck=35 B wall=H {tab=H} L wall=H R wall=H", [320, 200, 90]),
     (
         "0443",
         "Ends on the front and back wall, tuck lid",
-        "T wall=H {wall=B-1:s4[ear=B*0.8:s3,ear=B*0.8:s6]} lid=B+d() tuck=40 B wall=H {wall=B-1:s5:o-1}",
+        "T wall=H {wall=B-1:s4[ear=B*0.8:s3,ear=B*0.8:s6]} lid=PB-d() tuck=40 B wall=H {wall=B-1:s5:o-1}",
         [300, 170, 220],
     ),
     ("0448", "Glued tray that folds flat, separate corners", "T wall=H {tab=H} B wall=H {tab=H} L wall=H {diag=1} R wall=H {diag=1}", [340, 220, 70]),
@@ -502,8 +512,8 @@ const FOLDERS: &[(&str, &str, &str, [i32; 3])] = &[
     ("0456", "Tray with four hollow walls", "T hollow2=H {tab=25} B hollow2=H {tab=25} L hollow=H R hollow=H", [340, 240, 70]),
     ("0458", "Tray, stitched or taped corners", "T wall=H B wall=H L wall=H R wall=H", [320, 220, 90]),
     ("0460", "Channel with short ends", "T wall=H {tab=30} B wall=H {tab=30} L wall=H*0.4 R wall=H*0.4", [380, 120, 130]),
-    ("0470", "Box with tuck lid, folded long walls", "T wall=H {tab=70} lid=B+d() tuck=40 B wall=H {tab=70} L roll=H R roll=H", [340, 170, 140]),
-    ("0471", "Box with round-eared lid", "T wall=H {tab=70} lid=B+d() {ear=H*0.55:r30} tuck=40 B wall=H {tab=70} L roll=H R roll=H", [340, 170, 140]),
+    ("0470", "Box with tuck lid, folded long walls", "T wall=H {tab=70} lid=PB-d() tuck=40 B wall=H {tab=70} L roll=H R roll=H", [340, 170, 140]),
+    ("0471", "Box with round-eared lid", "T wall=H {tab=70} lid=PB-d() {ear=H*0.55:r30} tuck=40 B wall=H {tab=70} L roll=H R roll=H", [340, 170, 140]),
     (
         "0472",
         "Box with two round-eared lids",
@@ -516,11 +526,7 @@ fn folders() -> Vec<Design> {
     let mut v: Vec<Design> = FOLDERS
         .iter()
         .map(|(no, title, sides, [l, b, h])| {
-            // Double walls take their thickness from the inside.
-            let wide =
-                if sides.contains("L roll") || sides.contains("L wall=H {tab=60} inner") || sides.contains("inner=H-d()-1 R") { "L+4*d()" } else { "L+2*d()" };
-            let deep = if sides.contains("T roll") { "B+4*d()" } else { "B+2*d()" };
-            let mut d = sized(tray(design(no, title, F04), wide, deep, sides), *l, *b, *h);
+            let mut d = sized(tray_for(design(no, title, F04), sides), *l, *b, *h);
             if sides.contains("hollow") {
                 d = d.set("BW", 30).set("BF", 22);
             }
@@ -667,7 +673,7 @@ fn rigid() -> Vec<Design> {
 fn ready_glued() -> Vec<Design> {
     let crash = |no: &str, title: &str| end(body(no, title, F07), "crash_lock", true, 1).set("A", "L");
     let mut v = vec![
-        sized(crash("0700", "Crash-lock tray, open top"), 300, 200, 100),
+        sized(crash("0700", "Crash-lock tray, open top"), 300, 200, 100).set("AH", "d()"),
         crash("0701", "Crash-lock with cover flap, slotted top").with("CV", "Yes").on("rsc_flaps", 0, TOP),
         flaps(crash("0703", "Crash-lock with cover flap, full overlap top").with("CV", "Yes"), false, FULL, HALF),
         crash("0711", "Crash-lock bottom, slotted top").on("rsc_flaps", 0, TOP),
@@ -684,13 +690,13 @@ fn ready_glued() -> Vec<Design> {
         (
             "0747",
             "Ready-glued box with tuck lid and ears",
-            "T wall=H {tab=60} lid=B+d() {ear=H*0.6} tuck=40 B wall=H {tab=60} L wall=H {diag=1} R wall=H {diag=1}",
+            "T wall=H {tab=60} lid=PB-d() {ear=H*0.6} tuck=40 B wall=H {tab=60} L wall=H {diag=1} R wall=H {diag=1}",
             [320, 220, 90],
         ),
         (
             "0748",
             "Ready-glued box with tuck lid",
-            "T wall=H {tab=60} lid=B+d() tuck=40 B wall=H {tab=60} L wall=H {diag=1} dust=35 R wall=H {diag=1} dust=35",
+            "T wall=H {tab=60} lid=PB-d() tuck=40 B wall=H {tab=60} L wall=H {diag=1} dust=35 R wall=H {diag=1} dust=35",
             [320, 220, 90],
         ),
         (
@@ -706,7 +712,7 @@ fn ready_glued() -> Vec<Design> {
             [300, 220, 100],
         ),
     ] {
-        v.push(sized(tray(design(no, title, F07), "L+2*d()", "B+2*d()", sides), l, b, h));
+        v.push(sized(tray_for(design(no, title, F07), sides), l, b, h));
     }
     let standing = |no: &str, title: &str, cross: &str| body(no, title, F07).on("crash_divider", 0, BOTTOM).mirrored().with("CR", cross).set("CE", "H*0.6");
     v.push(sized(standing("0715", "Crash-lock bottom that makes six cells", "Yes"), 270, 180, 300).on("rsc_flaps", 0, TOP).with("FO", HALF).with("FI", HALF));
@@ -720,19 +726,18 @@ fn ready_glued() -> Vec<Design> {
     }
     v.push(sized(display, 280, 220, 180).note("The part above the perforated line comes off, and the lid stands up behind the goods."));
     let cans = "T wall=H {tab=30} lid=B+d() holes=74:n3 {ear=H-4} glue=30:s10:o-1 B wall=H {tab=30} L wall=H R wall=H";
-    v.push(sized(tray(design("0751", "Can tray, closed, with holes", F07), "L+2*d()", "B+2*d()", cans), 300, 225, 60));
+    v.push(sized(tray_for(design("0751", "Can tray, closed, with holes", F07), cans), 300, 225, 60));
     let cups = tray(design("0752", "Carrier strip with cups", F07), "L", "B", "T wall=H lid=B wall=H:s10 glue=B*0.8:s11:o0 ^cups=H");
     v.push(sized(cups, 420, 60, 62));
-    for (no, title, wide, sides) in [
-        ("0773", "Crate with webbed ends, folded over", "B+2*d()", "T wall=H B wall=H L wall=H {web=1} inner=H-d()-1 R wall=H {web=1} inner=H-d()-1"),
+    for (no, title, sides) in [
+        ("0773", "Crate with webbed ends, folded over", "T wall=H B wall=H L wall=H {web=1} inner=H-d()-1 R wall=H {web=1} inner=H-d()-1"),
         (
             "0774",
             "Crate with webbed ends and double long walls",
-            "B+4*d()",
             "T wall=H inner=H-d()-1 B wall=H inner=H-d()-1 L wall=H hand=45 {web=1} inner=H*0.35 R wall=H hand=45 {web=1} inner=H*0.35",
         ),
     ] {
-        v.push(sized(tray(design(no, title, F07), "L+4*d()", wide, sides), 380, 280, 130));
+        v.push(sized(tray_for(design(no, title, F07), sides), 380, 280, 130));
     }
     // Produce trays with high corners.
     for (no, title, corner, flat) in [

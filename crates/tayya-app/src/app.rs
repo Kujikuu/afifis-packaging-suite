@@ -600,7 +600,8 @@ impl App {
             ExportNc => matches!(d.kind(), Some(DrawingKind::Cam(_))),
             ZoomWindow | ToggleGrid | ToggleSnap | ToggleSnapGrid | ToggleAxes | PickCrossing | PickInside | PickOutside | PickLasso => !three,
             AutoPhases | ViewIso | ViewFront | ViewBack | ViewTop | ViewBottom | ViewLeft | ViewRight | ShadeSolid | ShadeWired | ShadeTransparent
-            | ShadeWire | ShowImages | Perspective | ToStart | StepBack | PlayBack | Play | PauseAnim | StepAhead | ToEnd | ExportVideo | ImportModel => three,
+            | ShadeWire | ShowImages | Perspective | ToStart | StepBack | PlayBack | Play | PauseAnim | StepAhead | ToEnd | ExportVideo | ClientPicture
+            | ImportModel => three,
             _ => match c.tool() {
                 Some(t) if t.is_3d() => three,
                 Some(Tool::Select | Tool::Pan) => true,
@@ -666,6 +667,7 @@ impl App {
             Import => self.import_dialog(),
             Export => self.dialog = dialogs::Export::open(self, None).map(Dialog::Export),
             ExportPdf => self.dialog = dialogs::Export::open(self, Some(dialogs::Kind::Flat(tayya_io::Format::Pdf))).map(Dialog::Export),
+            ClientPicture => dialogs::studio::open(self),
             ExportVideo => self.dialog = dialogs::Export::open(self, Some(dialogs::Kind::Video)).map(Dialog::Export),
             ExportNc => self.dialog = dialogs::Export::open(self, Some(dialogs::Kind::Nc)).map(Dialog::Export),
             PrintFile => self.print(),
@@ -695,6 +697,8 @@ impl App {
                         d.delete_objects(&ids);
                     }
                     self.clip = list.into_iter().map(|o| Object { id: 0, ..o }).collect();
+                    // Pasting only reaches the window when the computer has something to paste.
+                    ctx.copy_text(format!("{}: {}", crate::brand::NAME, self.clip.len()));
                 }
             }
             Paste => {

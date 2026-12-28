@@ -197,15 +197,14 @@ pub fn tool_values(app: &mut App, d: &mut Doc, ui: &mut Ui) {
         }
         let bad = f.value.is_none() && !f.text.is_empty() && f.kind != Kind::Text;
         let mut order = crate::rtl::layouter(egui::FontId::proportional(theme::TEXT), if bad { c.bad } else { c.ink });
+        let now = text.clone();
         let edit = egui::TextEdit::singleline(&mut text)
             .layouter(&mut order)
-            .id(id)
             .desired_width(width)
             .margin(Margin::symmetric(5, 3))
             .align(egui::Align2::LEFT_CENTER)
             .text_color_opt(if bad { Some(c.bad) } else { None });
-        let out = theme::field(ui, |ui| edit.show(ui));
-        let r = out.response.response;
+        let r = theme::field(ui, |ui| crate::rtl::edit(ui, id, &now, edit));
         if r.gained_focus() && focus != Some(i) {
             select(ui, id, 0, text.chars().count());
             ui.ctx().request_repaint();

@@ -35,6 +35,18 @@ pub(super) enum Wall {
 }
 use Wall::{Double, Hollow, Single};
 
+impl Wall {
+    /// What the wall takes from the room inside, measured from its crease, as the end of a formula.
+    /// Cartons are measured from crease to crease, so a plain wall takes nothing.
+    pub(super) fn inside(self) -> &'static str {
+        match self {
+            Single => "",
+            Double(_) => "+2.5*d()+0.5",
+            Hollow => "+BW+0.5*d()",
+        }
+    }
+}
+
 /// How two walls hold each other at a corner.
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum Corner {
@@ -206,12 +218,9 @@ fn ecma_b(code: &str) -> Design {
         }
     }
     d = lid(d, cover, part[0], part[2]);
-    let wide = kinds.contains(&dbl) && kinds[1] == dbl;
+    let (across, along) = ([kinds[1].inside(), kinds[3].inside()].concat(), [kinds[0].inside(), kinds[2].inside()].concat());
     d = d.set("L", if cover == 0 { 160 } else { 150 }).set("B", 100).set("H", if cover == 0 { 32 } else { 40 }).set("CT", 13);
-    if wide {
-        d = d.set("PL", "L+4*d()");
-    }
-    d
+    d.set("PL", format!("L{across}")).set("PB", format!("B{along}"))
 }
 
 fn ecma_d(code: &str) -> Design {

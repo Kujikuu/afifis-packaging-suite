@@ -277,7 +277,68 @@ pub(super) fn piece(mut d: Design, before: Option<&Reach>, p: &Piece) -> (Design
     (d, Reach { part, up })
 }
 
+/// What the base needs between the creases of two opposite walls, so that `size` is free inside.
+///
+/// Boards fold around the middle of their thickness, so half a board of a plain wall stands inside
+/// its crease; the other half makes room for the tabs in the corners. A wall that folds over itself
+/// stands two and a half boards inside: its own half, a tab, and the inner wall.
+pub(super) fn between(size: &str, text: &str, pair: [&str; 2]) -> String {
+    let (mut boards, mut more) = (0.0, String::new());
+    let words: Vec<&str> = text.split_whitespace().collect();
+    let chain = |side: &str| -> Vec<&str> {
+        let rest = words.iter().skip_while(|w| **w != side).skip(1);
+        rest.copied().take_while(|w| !["T", "R", "B", "L"].contains(w)).collect()
+    };
+    // Whether such a flap hangs on the ends of such a panel. Holes in the panel stand between the two words.
+    let ends = |own: &[&str], panel: &str, flap: &str| {
+        let flaps = own.iter().enumerate().filter(|(_, w)| w.starts_with(flap));
+        flaps.filter_map(|(i, _)| own[..i].iter().rfind(|w| !is_hole(w))).any(|w| w.starts_with(panel))
+    };
+    for side in pair {
+        let own = chain(side);
+        let has = |kind: &str| own.iter().any(|w| w.starts_with(kind));
+        boards += match () {
+            _ if has("roll") || (has("wall") && has("inner")) => 2.5,
+            _ => 1.0,
+        };
+        if has("roll") {
+            more += "+0.5";
+        } else if has("hollow") {
+            more += "+BW";
+        }
+        // What a lid tucks in lies between the goods and the opposite wall.
+        if has("lid") && has("tuck") {
+            boards += 1.0;
+        }
+    }
+    for side in ["T", "R", "B", "L"].iter().filter(|s| !pair.contains(s)) {
+        let own = chain(side);
+        // Ears of a lid slip in between the goods and the walls, behind the tabs.
+        if ends(&own, "lid=", "{ear=") && !own.iter().any(|w| w.starts_with("lid=40")) {
+            boards += match () {
+                // The second bottom lies over the ears.
+                _ if own.iter().any(|w| w.starts_with("cover")) => 1.0,
+                _ if text.contains("roll") => 2.0,
+                _ => 3.0,
+            };
+        }
+        // Walls that hang on the ends of other walls close the box in two layers.
+        if ends(&own, "wall=", "{wall=") {
+            boards += 1.0;
+        }
+    }
+    format!("{size}+{boards}*d(){more}")
+}
+
 /// A box that is one piece, lying on its base.
 pub(super) fn tray(d: Design, length: &str, width: &str, text: &str) -> Design {
     piece(d, None, &Piece { base: "panel", length, width, level: -1, upside_down: false, sides: text }).0
+}
+
+/// A box that is one piece, whose sizes are those of the room inside. In its text, `PL` and `PB`
+/// are the length and width of the base.
+pub(super) fn tray_for(d: Design, text: &str) -> Design {
+    let (length, width) = (between("L", text, ["L", "R"]), between("B", text, ["T", "B"]));
+    let sides = text.replace("PL", &format!("({length})")).replace("PB", &format!("({width})"));
+    tray(d, &length, &width, &sides)
 }

@@ -3,6 +3,7 @@
 
 mod artwork;
 mod box3d;
+mod check;
 mod files;
 mod parts;
 mod sheet;
@@ -23,8 +24,9 @@ use std::path::PathBuf;
 use tayya_model::{DrawingId, DrawingKind, Model3D};
 
 pub use artwork::{code_name, cover, put_on_side, side_at};
+pub use check::mark as mark_findings;
 pub use parts::has_sizes;
-pub use widgets::{size_box, wide_button};
+pub use widgets::{choice, size_box, wide_button};
 
 /// The way from a box to a finished file.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
@@ -69,10 +71,14 @@ pub struct Simple {
     pub saved: Option<PathBuf>,
     preview: box3d::Preview,
     sheets: sheet::Choices,
+    pub check: check::Check,
 }
 
 pub fn show(app: &mut App, ui: &mut Ui) {
     let c = pal(ui);
+    if matches!(app.simple.step, Step::Artwork | Step::Box3d | Step::Files) {
+        check::keep_up(app, ui.ctx());
+    }
     let open = app.doc().is_some() && !app.simple.home;
     Panel::top("simple bar").frame(Frame::new().fill(c.chrome).inner_margin(Margin::symmetric(10, 0))).exact_size(52.0).show(ui, |ui| bar(app, ui, open));
     if !open {
@@ -268,18 +274,20 @@ fn side(app: &mut App, ui: &mut Ui) {
         // The small box takes the room that the settings leave, so the panel is never half empty.
         // That is worked out when the step opens. After that nothing moves under the mouse.
         let grows = step == Step::Size || step == Step::Artwork && !artwork::any(app);
+        let checking = app.simple.check.open && matches!(step, Step::Artwork | Step::Box3d);
         let (kept, state) = (Id::unique("side height"), (app.at, step, ui.available_height() as i32, app.doc().map_or(0, |d| d.project.params.rows.len())));
         let known = ui.data(|d| d.get_temp::<((usize, Step, i32, usize), f32)>(kept)).filter(|k| k.0 == state);
         if matches!(step, Step::Size | Step::Artwork) {
             let room = ui.available_height() - known.map_or(420.0, |k| k.1);
             box3d::preview(app, ui, if grows { room.clamp(200.0, 380.0).round() } else { 215.0 });
         }
-        let list = egui::ScrollArea::vertical().id_salt(("side", step as u8)).auto_shrink(false).show(ui, |ui| {
+        let list = egui::ScrollArea::vertical().id_salt(("side", step as u8, checking)).auto_shrink(false).show(ui, |ui| {
             Frame::new().inner_margin(Margin::symmetric(18, 12)).show(ui, |ui| {
                 ui.set_width(294.0);
                 ui.spacing_mut().item_spacing = vec2(8.0, 7.0);
                 ui.spacing_mut().button_padding = vec2(12.0, 6.0);
                 match step {
+                    _ if checking => check::show(app, ui),
                     Step::Size => size::show(app, ui),
                     Step::Artwork => artwork::show(app, ui),
                     Step::Box3d => box3d::show(app, ui),
@@ -301,9 +309,9 @@ fn name_box(ui: &mut Ui, d: &mut Doc) {
     let mut t = d.project.name.clone();
     let ink = pal(ui).ink;
     let mut order = crate::rtl::layouter(theme::strong(theme::HEAD), ink);
-    let edit = egui::TextEdit::singleline(&mut t).id(id).layouter(&mut order).desired_width(290.0).clip_text(true);
+    let edit = egui::TextEdit::singleline(&mut t).layouter(&mut order).desired_width(290.0).clip_text(true);
     let edit = if ui.memory(|m| m.has_focus(id)) { edit } else { edit.frame(Frame::NONE.inner_margin(Margin::symmetric(0, 4))) };
-    if theme::field(ui, |ui| ui.add(edit)).on_hover_text(tr("Click to change the name")).changed() && !t.trim().is_empty() {
+    if theme::field(ui, |ui| crate::rtl::edit(ui, id, &d.project.name, edit)).on_hover_text(tr("Click to change the name")).changed() && !t.trim().is_empty() {
         d.change_typed("Rename", "name", |p| p.name = t);
     }
 }
@@ -384,13 +392,18 @@ impl App {
         }
     }
 
-    /// Starts a box from a design with one click. The cursor waits in the first size.
+    #[cfg(test)]
     pub fn start_from(&mut self, s: &Source) {
-        let made = match s.open(None) {
+        self.start_with(s, s.open(None).map(|(p, id)| (p, id, true)));
+    }
+
+    /// Starts a box from a design with one click. The cursor waits in the first size. The flag says
+    /// whether the box has the size that was asked for.
+    pub fn start_with(&mut self, s: &Source, made: Result<(tayya_model::Project, u32, bool), String>) {
+        let (mut p, id, fits) = match made {
             Ok(m) => m,
             Err(e) => return self.fail(e),
         };
-        let (mut p, id) = made;
         if let Source::Library(d) = s {
             p.name = tr(d.everyday());
         }
@@ -408,11 +421,17 @@ impl App {
         let focus = self.simple.focus.take();
         self.go_to_step(Step::Size);
         self.simple.focus = focus;
+        if !fits {
+            self.tell(NOT_IN_THAT_SIZE);
+        }
     }
 }
 
+/// Said when a box opens with its own sizes in place of the ones in the search.
+pub const NOT_IN_THAT_SIZE: &str = "This design can't be made in the size you wrote, so it opened in its usual size.";
+
 /// A heading in the side panel.
-fn heading(ui: &mut Ui, text: &str) {
+pub fn heading(ui: &mut Ui, text: &str) {
     ui.add_space(4.0);
     let g = crate::rtl::line(ui.painter(), &tr(text), theme::strong(theme::LARGE), pal(ui).ink);
     let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), g.size().y + 2.0), Sense::hover());

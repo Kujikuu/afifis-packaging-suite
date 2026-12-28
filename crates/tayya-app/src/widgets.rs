@@ -108,9 +108,9 @@ pub fn edit_box(ui: &mut Ui, id: Id, source: &str, shown: &str, width: f32, fram
         tr(shown)
     };
     let mut order = crate::rtl::layouter(theme::figures(theme::TEXT), color.unwrap_or(pal(ui).ink));
+    let now = text.clone();
     let mut e = TextEdit::singleline(&mut text)
         .layouter(&mut order)
-        .id(id)
         .desired_width(width)
         .margin(egui::Margin::symmetric(5, 3))
         .clip_text(true)
@@ -119,7 +119,7 @@ pub fn edit_box(ui: &mut Ui, id: Id, source: &str, shown: &str, width: f32, fram
     if !frame && !had {
         e = e.frame(egui::Frame::NONE.inner_margin(egui::Margin::symmetric(6, 4)));
     }
-    let r = theme::field(ui, |ui| e.show(ui)).response.response;
+    let r = theme::field(ui, |ui| crate::rtl::edit(ui, id, &now, e));
     if r.gained_focus() {
         ui.data_mut(|d| d.insert_temp(temp, source.to_string()));
         // Typing replaces the old value at once.
