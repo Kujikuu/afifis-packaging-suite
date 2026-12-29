@@ -214,13 +214,15 @@ FunctionEnd
 Section
   SetDetailsPrint none
   SetOutPath "$INSTDIR"
-  ; Windows doesn't let go of a program that is running.
+  ; Windows doesn't let go of a program that is running. Without "try", NSIS shows a message of its own first.
+  SetOverwrite try
   try:
   ClearErrors
   File /oname=${EXE} "..\..\target\x86_64-pc-windows-gnu\release\tayya.exe"
   IfErrors 0 +3
     MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(Running)" IDRETRY try
     Quit
+  SetOverwrite on
   File "project.ico"
   File "..\licenses.txt"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
