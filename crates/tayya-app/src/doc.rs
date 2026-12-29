@@ -5,11 +5,14 @@ use crate::{page, tools::ToolState};
 use std::collections::{BTreeSet, HashMap};
 use std::path::PathBuf;
 use std::sync::Arc;
-use tayya_fold::{mesh::Setup, sequence, Artwork, Structure};
+use tayya_fold::{goods::Part, mesh::Setup, sequence, Artwork, Structure, Surface};
 use tayya_geom::{pt, BBox, Xf, P2};
 use tayya_model::{
-    component::base_id, project::DefCache, ComponentDef, CostRow, Drawing, DrawingId, DrawingKind, Evaluated, Geom, History, Layer, Material, Model3D, ObjId,
-    Object, Phase, PointRef, Project, StyleId,
+    component::base_id,
+    goods::{Goods, Shape},
+    project::DefCache,
+    ComponentDef, CostRow, Drawing, DrawingId, DrawingKind, Evaluated, Geom, History, Layer, Material, Model3D, ObjId, Object, ParamTable, Phase, PointRef,
+    Project, StyleId,
 };
 use tayya_produce::{Blank, CostInput, DieWork, Plan, PlateWork, Stats, StripWork, Trouble, VarnishWork};
 
@@ -79,6 +82,10 @@ pub struct Folded {
     pub phases: Vec<Phase>,
     pub artwork: Artwork,
     pub material: Material,
+    /// Other boxes that stand in or on this one.
+    pub parts: Vec<Part>,
+    /// The products, with everything that follows the box worked out.
+    pub goods: Vec<Goods>,
 }
 
 pub struct Doc {
@@ -105,6 +112,9 @@ pub struct Doc {
     evaluated: HashMap<DrawingId, (u64, Arc<Evaluated>)>,
     derived: HashMap<DrawingId, (u64, Arc<Derived>)>,
     folded: HashMap<DrawingId, (u64, Arc<Folded>)>,
+    pub glued: HashMap<DrawingId, (u64, Arc<Vec<tayya_fold::glue::Glued>>)>,
+    /// Boxes that are being folded right now, one in the other.
+    folding: Vec<DrawingId>,
     costs: Option<(u64, DrawingId, Arc<CostTable>)>,
     /// The last change, so that typing in one box makes one undo step.
     last_change: Option<(String, std::time::Instant)>,
@@ -136,6 +146,8 @@ impl Doc {
             evaluated: HashMap::new(),
             derived: HashMap::new(),
             folded: HashMap::new(),
+            glued: HashMap::new(),
+            folding: vec![],
             costs: None,
             last_change: None,
         }
@@ -252,7 +264,13 @@ impl Doc {
 
     pub fn blank(&mut self, id: DrawingId) -> Blank {
         let ev = self.eval(id);
-        tayya_produce::blank(&self.project, id, &ev.objects, &ev.panels)
+        let mut b = tayya_produce::blank(&self.project, id, &ev.objects, &ev.panels);
+        // Varnish and prints only mind the glue that touches the printed side.
+        let glue = self.find_glue(id, 0.0);
+        if !glue.is_empty() {
+            b.glued = glue.into_iter().flat_map(|g| std::iter::once(g.on).chain(g.to)).filter(|s| s.front).flat_map(|s| s.shape).collect();
+        }
+        b
     }
 
     /// The finished lines of any 2D drawing.
@@ -299,6 +317,8 @@ impl Doc {
                 }
                 let (objects, owner) = tayya_produce::layout_objects(&l, &blanks);
                 out.troubles = tayya_produce::check(&l, &blanks);
+                let refused = self.project.machine.as_ref().and_then(|m| m.refuses(&l.sheet));
+                out.troubles.extend(refused.map(|text| Trouble { at: vec![], text }));
                 out.problems = out.troubles.iter().map(|t| t.text.clone()).collect();
                 out.stats = Some(tayya_produce::stats(&l, &blanks));
                 (out.objects, out.owner) = (objects, owner);
@@ -408,9 +428,65 @@ impl Doc {
         let names = |i: usize| panel_name(&m, &structure, i);
         let phases = sequence::phases_of(&m, &structure, &names);
         let artwork = Artwork::bake(&self.project, &ev.objects, ev.bbox(), 4096);
-        let f = Arc::new(Folded { setup: Setup::new(&structure, m.base), phases, artwork, material, structure });
+        let mut f = Folded {
+            setup: Setup::new(&structure, m.base),
+            phases,
+            artwork,
+            material,
+            structure,
+            parts: vec![],
+            goods: m.goods.iter().map(|g| g.ruled(&ev.values)).collect(),
+        };
+        self.add_parts(id, &m, &mut f);
+        let f = Arc::new(f);
         self.folded.insert(id, (self.version, f.clone()));
         Some(f)
+    }
+
+    /// What stands in and around a box, with everything that follows its size worked out.
+    pub fn goods(&mut self, id: DrawingId) -> Vec<Goods> {
+        self.fold(id).map_or(vec![], |f| f.goods.clone())
+    }
+
+    /// Folds the other boxes that stand in this one, and puts their artwork beside its own.
+    fn add_parts(&mut self, id: DrawingId, m: &Model3D, f: &mut Folded) {
+        let mut ids: Vec<DrawingId> = m.goods.iter().filter_map(|g| if let Shape::Part(x) = g.shape { Some(x) } else { None }).collect();
+        ids.sort_unstable();
+        ids.dedup();
+        // A box can't stand in itself, not even by way of another one.
+        self.folding.push(id);
+        let others: Vec<(DrawingId, Model3D, Arc<Folded>)> = ids
+            .into_iter()
+            .filter(|x| !self.folding.contains(x))
+            .collect::<Vec<_>>()
+            .into_iter()
+            .filter_map(|x| Some((x, self.model(x)?.clone(), self.fold(x)?)))
+            .collect();
+        self.folding.pop();
+        if others.is_empty() {
+            return;
+        }
+        let colors = |m: &Material| [m.front, m.back];
+        let own = |o: &Folded| Some(colors(&o.material)).filter(|c| *c != colors(&f.material));
+        let blank = Artwork { area: f.artwork.area, ..Default::default() };
+        let of_others = others.iter().map(|(_, m, o)| (if m.show_images { &o.artwork } else { &blank }, own(o)));
+        let sheets: Vec<_> = std::iter::once((&f.artwork, None)).chain(of_others).collect();
+        let (artwork, moves) = Artwork::joined(&sheets, 8192);
+        f.parts = others
+            .iter()
+            .zip(&moves[1..])
+            .map(|((x, m, o), to)| {
+                let mut body = crate::view3d::body_at(m, o, f64::MAX);
+                body.tris.iter_mut().filter(|t| matches!(t.surface, Surface::Front | Surface::Back)).for_each(|t| t.uv = t.uv.map(|q| q + *to));
+                Part { id: *x, body }
+            })
+            .collect();
+        f.artwork = artwork;
+    }
+
+    /// The parameters of the box that is open: those of the project, or its own when it is another part.
+    pub fn table(&self) -> &ParamTable {
+        self.project.table(self.active)
     }
 
     /// Area of a drawing on its own sheet, for zooming.

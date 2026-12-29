@@ -19,6 +19,9 @@ const PAGE: &str = include_str!("web.html");
 pub struct Words {
     pub play: String,
     pub pause: String,
+    /// Corner, front, back and top.
+    pub views: [String; 4],
+    pub see_through: String,
     pub button: [u8; 3],
     pub logo: &'static str,
 }
@@ -123,6 +126,8 @@ pub fn page(
     let page = PAGE.replace("COLOR_HERE", &format!("#{r:02x}{g:02x}{b:02x}")).replace("PLAY_HERE", &drawn(&words.play, 12.5));
     let page = page
         .replace("PAUSE_HERE", &drawn(&words.pause, 12.5))
+        .replace("VIEWS_HERE", &words.views.iter().map(|v| format!("<button type=\"button\">{}</button>", drawn(v, 12.5))).collect::<String>())
+        .replace("CLEAR_HERE", &drawn(&words.see_through, 12.5))
         .replace("LOGO_HERE", words.logo)
         .replace("TITLE_HERE", &drawn(name, 15.5))
         .replace("NAME_HERE", &safe(name));

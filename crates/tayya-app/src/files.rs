@@ -72,6 +72,14 @@ pub fn project(data: &[u8]) -> Result<tayya_model::Project, String> {
             .collect::<Vec<_>>()
             .join("\n");
     }
+    // Before 0.8 some sizes had no name, and the window for sizes left them out.
+    let design = p.drawings.first().and_then(|d| tayya_library::designs().iter().find(|l| l.code == d.name));
+    tayya_library::size_names::name_sizes(&mut p.params, design);
+    for d in &mut p.drawings {
+        if let tayya_model::DrawingKind::OneUp(tayya_model::OneUp { own: Some(table), .. }) = &mut d.kind {
+            tayya_library::size_names::name_sizes(table, None);
+        }
+    }
     Ok(p)
 }
 

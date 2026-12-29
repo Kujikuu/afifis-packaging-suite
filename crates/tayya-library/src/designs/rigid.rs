@@ -84,19 +84,19 @@ fn first() -> Vec<Design> {
     v
 }
 
-fn new(no: u32, title: &str) -> Design {
+pub(super) fn new(no: u32, title: &str) -> Design {
     Design::new(&format!("RB {no}"), title, FOLDER, Board::Carton).set("GT", 2).set("TN", 15)
 }
 
-fn sized(d: Design, l: i32, b: i32, h: i32) -> Design {
+pub(super) fn sized(d: Design, l: i32, b: i32, h: i32) -> Design {
     d.set("L", l).set("B", b).set("H", h)
 }
 
 /// One shell with its paper: inside length and width, height, place in the stack.
-struct Shell<'a>(&'a str, &'a str, &'a str, i32);
+pub(super) struct Shell<'a>(pub &'a str, pub &'a str, pub &'a str, pub i32);
 
 /// Adds a shell and its paper. The highest shell of a box is its lid. Returns both part numbers.
-fn covered(d: Design, before: &mut Option<Reach>, s: &Shell, lid: bool) -> (Design, usize, usize) {
+pub(super) fn covered(d: Design, before: &mut Option<Reach>, s: &Shell, lid: bool) -> (Design, usize, usize) {
     let (d, r) = piece(d, before.as_ref(), &Piece { base: "panel", length: s.0, width: s.1, level: s.3, upside_down: lid, sides: &shell(s.2) });
     let board = r.part;
     let d = if lid { d } else { in_paper(d, board) };
@@ -107,7 +107,7 @@ fn covered(d: Design, before: &mut Option<Reach>, s: &Shell, lid: bool) -> (Desi
     (d, board, cover)
 }
 
-const LID: (&str, &str) = ("L+2*GT+1", "B+2*GT+1");
+pub(super) const LID: (&str, &str) = ("L+2*GT+1", "B+2*GT+1");
 
 /// Base, something that lies in it or under it, and a lid.
 fn lidded() -> Vec<Design> {

@@ -9,9 +9,10 @@ param PFC 0 min=0 max=1 group=Flaps "Curve of the sides: 0 is straight, 1 is rou
 param LS 5 "Step in which it folds"
 param LO 0 "Lies below (+) or above (-) its neighbours, in board thicknesses"
 param PFN 0 "Name: 0 closing flap, 1 side flap, 2 back"
+param LA 180 "Fold angle"
 let c W/2
 let k PFC*0.45
-crease fold=180 step=LS inset=LO: M 0 0 H W
+crease fold=LA step=LS inset=LO: M 0 0 H W
 if PFC>0
 cut: M 0 0 C 0-W*0.02+k*W*0.1 PFH*(0.3+k) c-W*0.25-k*W*0.2 PFH c PFH
 cut: M c PFH C c+W*0.25+k*W*0.2 PFH W*1.02-k*W*0.1 PFH*(0.3+k) W 0

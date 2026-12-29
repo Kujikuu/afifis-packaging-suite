@@ -44,6 +44,7 @@ commands! {
     SelectNone "Clear selection" "" "";
     SelectInvert "Invert selection" "" "";
     SelectConnected "Select connected" "connected" "Ctrl+Shift+A";
+    FindObjects "Find objects" "search" "Ctrl+F";
     Properties "Object properties..." "properties" "Alt+Enter";
     // View
     ZoomIn "Zoom in" "zoom-in" "F2";
@@ -60,6 +61,7 @@ commands! {
     ToggleAxes "Axes" "" "";
     TogglePoints "Control points" "points" "";
     ToggleDims "Component dimensions" "dims" "";
+    ToggleGlue "Glue areas" "glue" "";
     ToggleSide "Rear side" "side" "";
     ToggleTables "Tables" "tables" "Ctrl+H";
     ToggleDark "Dark colours" "" "";
@@ -173,6 +175,7 @@ commands! {
     ToEnd "To the end" "end" "";
     ExportVideo "Export animation..." "video" "";
     ClientPicture "Picture for the client..." "image" "";
+    AddPart "Another box or part..." "library" "";
     // Layout
     NewLayout "New layout..." "layout" "Ctrl+L N";
     AutoLayout "Automatic layout..." "layout-auto" "Ctrl+L A";
@@ -248,6 +251,8 @@ impl Cmd {
             }
             Cmd::Explode => "Turns components into plain lines. They stop following the parameters.",
             Cmd::DimAuto => "Adds the overall width and height.",
+            Cmd::FindObjects => "Counts and measures lines by style and length, and selects them.",
+            Cmd::ToggleGlue => "Shows where glue goes and what it sticks to, on the flat box and in 3D.",
             Cmd::ToggleDims => "Shows or hides the dimensions of components.",
             Cmd::RelCoincident => "Two ends stay on the same point.",
             Cmd::RelHorizontal => "The selected lines stay horizontal.",
@@ -265,6 +270,7 @@ impl Cmd {
             Cmd::New3D => "Folds the flat drawing in 3D.",
             Cmd::ExportVideo => "Saves the folding as a moving picture.",
             Cmd::ClientPicture => "Shows the box in a photo studio, with real light and shadows.",
+            Cmd::AddPart => "Puts a tray, a divider or whole boxes in this box, on it or beside it.",
             Cmd::AutoPhases => "Makes the folding order from the creases again.",
             Cmd::ViewIso | Cmd::ViewFront | Cmd::ViewBack | Cmd::ViewTop | Cmd::ViewBottom | Cmd::ViewLeft | Cmd::ViewRight => "Turns the model to this side.",
             Cmd::Perspective => "Far things look smaller. Off keeps edges parallel.",

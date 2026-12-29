@@ -60,7 +60,7 @@ pub fn show(app: &mut App, ui: &mut Ui) {
         if wide_button(ui, "export", "Save the template").clicked() {
             let ctx = ui.ctx().clone();
             let id = app.doc().map_or(0, |d| d.active);
-            export::quick(app, &ctx, id, Kind::Flat(Format::Pdf), Options { dims: false, artwork: false, ..Default::default() }, "template");
+            export::quick(app, &ctx, id, Kind::Flat(Format::Pdf), Options { dims: false, artwork: false, ..Default::default() }, false, "template");
         }
         return;
     }

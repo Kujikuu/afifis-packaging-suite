@@ -106,11 +106,30 @@ fn hang(mut d: Design, token: &str, on: usize, ends: &[&str; 2]) -> (Design, boo
         "hooks" => (d.on("hook_rows", on, ends).with("HKY", depth), true, "0".into()),
         "bags" => (d.on("slit_rows", on, ends).with("SLY", depth), true, "0".into()),
         "hanger" => (d.on("hang_hook", on, ends).with("HOY", depth), true, "0".into()),
+        "tear" => (d.on("tear_line", on, ends).with("TLY", depth), true, "0".into()),
+        "cords" => (d.on("cord_pair", on, ends).with("CPY", depth), true, "0".into()),
+        "tag" => (d.on("tag_end", on, ends).with("TGH", depth), false, depth.into()),
+        "dome" => (d.on("header_panel", on, ends).with("HB", depth).with("HBR", format!("min(W/2,{depth})-0.1")), false, depth.into()),
         "coil" => (d.on("coil_holes", on, ends).with("CLY", depth), true, "0".into()),
         "doors" => (d.on("cell_doors", on, ends).with("CDY", depth), true, "0".into()),
         "euro" => (d.on("euro_hole", on, ends).with("EY", depth), true, "0".into()),
         "slot" => (d.on("tear_slot", on, ends).with("OC", depth), true, "0".into()),
         "strip" => (d.on("tear_strip", on, ends).with("TY", depth), true, "0".into()),
+        "round" | "arch" | "oval" | "heart" | "vents" | "strap" | "coin" => {
+            // Openings with a shape. `y` is where a round one has its middle, `w` and `h` are sizes.
+            let at = |k: &str, usual: &str| options.iter().find(|o| o.0 == k).map_or(usual.to_string(), |o| o.1.to_string());
+            let d = match kind {
+                "round" => d.on("round_hole", on, ends).with("RDM", depth).with("RY", format!("0-({})", at("y", "W/2"))),
+                "arch" => d.on("arch_window", on, ends).with("AWY", depth).with("AWW", at("w", "W*0.6")).with("AWH", at("h", "W*0.5")),
+                "oval" => d.on("oval_window", on, ends).with("OWY", depth).with("OWW", at("w", "W*0.6")).with("OWH", at("h", "W*0.4")),
+                "heart" => d.on("heart_window", on, ends).with("HTY", depth).with("HTW", at("w", "W*0.4")),
+                "vents" => d.on("vent_slots", on, ends).with("VSY", depth).with("VSH", at("h", "20")),
+                "strap" => d.on("strap", on, ends).with("STY", depth),
+                _ => d.on("coin_slot", on, ends).with("CSY", format!("0-({depth})")),
+            };
+            (d, true, "0".into())
+        }
+        "point" => (d.on("point_flap", on, ends).with("PFH", depth).with("LA", 90).with("LS", 10).with("LO", -1), false, depth.into()),
         "slits" => (d.on("shelf_slits", on, ends).with("SY", depth), true, "0".into()),
         "front" => (d.on("lid_front", on, ends).with("H", depth), false, depth.into()),
         _ => panic!("unknown kind of panel: {token}"),
@@ -118,9 +137,9 @@ fn hang(mut d: Design, token: &str, on: usize, ends: &[&str; 2]) -> (Design, boo
 }
 
 /// Words that cut something into the panel before them.
-const HOLES: [&str; 19] = [
-    "coil", "hooks", "bags", "hanger", "doors", "euro", "slot", "strip", "hand", "holes", "cans", "window", "thumb", "slits", "cups", "lug", "notch", "hook",
-    "slots",
+const HOLES: [&str; 28] = [
+    "tear", "cords", "round", "arch", "oval", "heart", "vents", "strap", "coin", "coil", "hooks", "bags", "hanger", "doors", "euro", "slot", "strip", "hand",
+    "holes", "cans", "window", "thumb", "slits", "cups", "lug", "notch", "hook", "slots",
 ];
 
 fn is_hole(token: &str) -> bool {

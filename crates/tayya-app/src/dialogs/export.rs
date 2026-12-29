@@ -29,6 +29,7 @@ pub enum Kind {
     Picture,
     Video,
     Web,
+    Pdf3d,
     Gif,
     Frames,
     Glb,
@@ -39,7 +40,7 @@ pub enum Kind {
 impl Kind {
     fn all(k: &DrawingKind) -> Vec<Kind> {
         match k {
-            DrawingKind::Model3D(_) => vec![Kind::Picture, Kind::Video, Kind::Web, Kind::Gif, Kind::Frames, Kind::Glb, Kind::Obj, Kind::Stl],
+            DrawingKind::Model3D(_) => vec![Kind::Picture, Kind::Video, Kind::Web, Kind::Pdf3d, Kind::Gif, Kind::Frames, Kind::Glb, Kind::Obj, Kind::Stl],
             DrawingKind::Cam(_) => std::iter::once(Kind::Nc).chain(Format::EXPORTS.iter().map(|f| Kind::Flat(*f))).collect(),
             DrawingKind::Dieboard(d) if d.rotary.is_none() => Format::EXPORTS.iter().map(|f| Kind::Flat(*f)).chain([Kind::Steel, Kind::SteelTable]).collect(),
             _ => Format::EXPORTS.iter().map(|f| Kind::Flat(*f)).collect(),
@@ -55,6 +56,7 @@ impl Kind {
             Kind::Picture => "PNG picture".into(),
             Kind::Video => "MP4 film".into(),
             Kind::Web => "Web page".into(),
+            Kind::Pdf3d => "3D PDF".into(),
             Kind::Gif => "Animated GIF".into(),
             Kind::Frames => "PNG pictures, one for each frame".into(),
             Kind::Glb => "GLB with the folding animation".into(),
@@ -65,7 +67,7 @@ impl Kind {
     fn ext(self, nc: NcFormat) -> &'static str {
         match self {
             Kind::Flat(f) => f.ext(),
-            Kind::Paper | Kind::Steel => "pdf",
+            Kind::Paper | Kind::Steel | Kind::Pdf3d => "pdf",
             Kind::SteelTable => "csv",
             Kind::Nc if nc == NcFormat::GCode => "nc",
             Kind::Nc => "plt",
@@ -95,10 +97,13 @@ pub struct Export {
     longest: f64,
     /// Paper to split a PDF over. `None` makes one page of any size.
     paper: Option<&'static str>,
+    /// Adds the areas that get glue.
+    glue: bool,
+    has_glue: bool,
 }
 
 /// Saves one drawing without asking for more than a place. `end` is added to the file's name.
-pub fn quick(app: &mut App, ctx: &egui::Context, drawing: DrawingId, kind: Kind, o: Options, end: &str) {
+pub fn quick(app: &mut App, ctx: &egui::Context, drawing: DrawingId, kind: Kind, o: Options, glue: bool, end: &str) {
     let name = app.doc().map_or("Box".into(), |d| d.project.name.clone());
     let o = Options { title: name.clone(), ..o };
     let e = Export {
@@ -114,6 +119,8 @@ pub fn quick(app: &mut App, ctx: &egui::Context, drawing: DrawingId, kind: Kind,
         nc: NcFormat::Hpgl,
         longest: crate::steel::LONGEST,
         paper: None,
+        glue,
+        has_glue: glue,
     };
     e.save_as(app, ctx, &format!("{name}, {}", tr(end)));
 }
@@ -139,6 +146,8 @@ impl Export {
                 nc,
                 longest: crate::steel::LONGEST,
                 paper: None,
+                glue: false,
+                has_glue: d.is_one_up() && !d.glue(id).is_empty(),
             })
         })
         .flatten()
@@ -204,6 +213,9 @@ impl Export {
             Kind::Flat(f) => {
                 crate::widgets::check(ui, &mut self.o.dims, "Dimensions");
                 crate::widgets::check(ui, &mut self.o.artwork, "Artwork: pictures, text and codes");
+                if self.has_glue {
+                    crate::widgets::check(ui, &mut self.glue, "Glue areas");
+                }
                 if matches!(f, Format::Dxf | Format::Dwg | Format::Cf2) {
                     crate::widgets::check(ui, &mut self.o.inches, "In inches");
                 }
@@ -270,6 +282,7 @@ impl Export {
                 }
             }
             Kind::Web => drop(note(ui, "One file to send to a customer. The box turns and folds in the browser, also on a phone.")),
+            Kind::Pdf3d => drop(note(ui, "The box turns in Adobe Acrobat Reader on a computer. Other programs show a picture of it.")),
             Kind::Glb => drop(note(ui, "For web pages, phones and 3D programs. Opens with the folding.")),
             Kind::Obj | Kind::Stl => drop(note(ui, "The box as it stands now, with the board thickness.")),
         }
@@ -298,7 +311,7 @@ impl Export {
         match self.kind {
             Kind::Flat(f) => {
                 let paper = self.paper.filter(|_| f == Format::Pdf);
-                let r = app.with_doc(|_, d| if let Some(p) = paper { tiled(d, id, p, &self.o) } else { flat(d, id, f, &self.o) });
+                let r = app.with_doc(|_, d| if let Some(p) = paper { tiled(d, id, p, &self.o) } else { flat(d, id, f, &self.o, self.glue) });
                 finish(app, path, r);
             }
             Kind::Paper => {
@@ -344,11 +357,18 @@ fn tiled(d: &mut Doc, id: DrawingId, paper: &str, o: &Options) -> Result<Vec<u8>
 }
 
 /// Objects of a drawing as they go into files.
-fn flat(d: &mut Doc, id: DrawingId, f: Format, o: &Options) -> Result<Vec<u8>, String> {
+fn flat(d: &mut Doc, id: DrawingId, f: Format, o: &Options, glue: bool) -> Result<Vec<u8>, String> {
     let x = d.derive(id);
     if let (Some((w, h)), Format::Pdf | Format::Ai) = (x.page, f) {
         // Print drawings are pages already.
         return tayya_io::pdf_pages(&d.project, &[Page { w, h, objects: x.objects.clone() }], &Options { scale: 1.0, ..o.clone() });
+    }
+    if glue {
+        // The die maker's lines say where it lies.
+        let own = |o: &&Object| d.project.style(o.style).process != tayya_model::Process::Glue;
+        let mut objects: Vec<Object> = x.objects.iter().filter(own).cloned().collect();
+        objects.extend(crate::glue::lines(&d.glue(id)));
+        return tayya_io::export(&d.project, &objects, f, o);
     }
     tayya_io::export(&d.project, &x.objects, f, o)
 }
@@ -361,7 +381,7 @@ pub fn print_pdf(d: &mut Doc) -> Result<Vec<u8>, String> {
     }
     let x = d.derive(id);
     if x.page.is_some() {
-        return flat(d, id, Format::Pdf, &Options::default());
+        return flat(d, id, Format::Pdf, &Options::default(), false);
     }
     let b = d.extent(id);
     let p = crate::page::new_print(id, b.w() > b.h());
@@ -441,6 +461,10 @@ fn model(
             let name = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
             one(view3d::web_page(m, f, &name)?.into_bytes())
         }
+        Kind::Pdf3d => {
+            let name = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
+            one(view3d::pdf(m, f, time, &name)?)
+        }
         Kind::Glb => {
             let art = m.show_images.then_some(&f.artwork).filter(|a| a.front.is_some() || a.back.is_some());
             let name = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
@@ -498,7 +522,7 @@ pub fn run_from_command_line(args: &[String]) -> Result<String, String> {
     let files_out = match k {
         Kind::Flat(f) => {
             let o = Options { title: d.project.name.clone(), ..Default::default() };
-            vec![(path, flat(&mut d, id, f, &o)?)]
+            vec![(path, flat(&mut d, id, f, &o, false)?)]
         }
         Kind::Nc => vec![(path, nc(&mut d, id)?)],
         Kind::Steel | Kind::SteelTable => vec![(path, steel(&mut d, id, k, crate::steel::LONGEST)?)],
@@ -604,7 +628,7 @@ mod tests {
         let write = |name: String, data: Vec<u8>| files::write(&to.join(name), &data).unwrap();
         let o = Options { dims: false, title: "Test box".into(), ..Default::default() };
         for f in [Format::Pdf, Format::Dxf, Format::Dwg, Format::Cf2, Format::Ai] {
-            write(format!("test-box-cut.{}", f.ext()), flat(&mut d, id, f, &o).unwrap());
+            write(format!("test-box-cut.{}", f.ext()), flat(&mut d, id, f, &o, false).unwrap());
         }
         write("test-box-sizes.pdf".into(), print_pdf(&mut d).unwrap());
         write("test-box.afbox".into(), d.project.to_file().unwrap());

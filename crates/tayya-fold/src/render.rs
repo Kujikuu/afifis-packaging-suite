@@ -58,6 +58,13 @@ impl View {
     pub fn eye(&self) -> V3 {
         self.center - self.ahead * self.dist
     }
+    /// The camera as a 3D PDF wants it: the directions to the left, up and ahead, then the place of the eye.
+    /// With it come the distance to the middle and how wide it sees, in degrees.
+    pub fn for_pdf(&self, smaller_side: f64) -> ([f64; 12], f64, f64) {
+        let rows = [self.right * -1.0, self.up, self.ahead, self.eye()].map(|v| [v.x, v.y, v.z]);
+        let half = smaller_side / 2.0 / self.scale;
+        (std::array::from_fn(|i| rows[i / 3][i % 3]), self.dist, 2.0 * (half / self.dist).atan().to_degrees())
+    }
     fn zoomed(&self, s: f64) -> View {
         View { scale: self.scale * s, mid: self.mid * s, ..*self }
     }

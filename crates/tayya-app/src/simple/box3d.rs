@@ -1,17 +1,17 @@
 //! The box in 3D: a small live picture beside the flat drawing, and step 3 with the folding.
 
-use super::widgets::{choice, wide_button};
-use super::{heading, hint, Step};
+use super::widgets::{choice, size_box, wide_button};
+use super::{fact, heading, hint, Step};
 use crate::app::App;
 use crate::command::Cmd;
 use crate::dialogs::{export, Kind};
 use crate::lang::tr;
 use crate::theme::pal;
 use crate::view3d;
-use crate::widgets::icon_button;
-use eframe::egui::{self, pos2, vec2, Color32, ColorImage, Rect, Sense, TextureHandle, TextureOptions, Ui};
+use crate::widgets::{check, icon_button};
+use eframe::egui::{self, pos2, vec2, Color32, ColorImage, Id, Rect, Sense, TextureHandle, TextureOptions, Ui};
 use tayya_io::Options;
-use tayya_model::{Camera, Shading};
+use tayya_model::{expr::show as num, Camera, Shading};
 
 /// The small picture, kept until something changes.
 #[derive(Default)]
@@ -137,7 +137,8 @@ pub fn show(app: &mut App, ui: &mut Ui) {
     if let Some(i) = choice(ui, &["With edges", "Plain", "See-through"], now) {
         app.queue.push([Cmd::ShadeWired, Cmd::ShadeSolid, Cmd::ShadeTransparent][i]);
     }
-    heading(ui, "Product inside");
+    glue(app, ui);
+    heading(ui, "In and around the box");
     let any = app.doc().and_then(|d| d.model(d.active)).is_some_and(|m| !m.goods.is_empty());
     if !any {
         hint(ui, "Put a bottle, a can or your own 3D model in the box, and let the box take its size.");
@@ -151,7 +152,39 @@ pub fn show(app: &mut App, ui: &mut Ui) {
     }
     for (icon, name, kind) in [("video", "Save a film of the folding", Kind::Video), ("export", "Save a 3D page for the phone", Kind::Web)] {
         if wide_button(ui, icon, name).clicked() {
-            export::quick(app, &ctx, id, kind, Options::default(), "3D");
+            export::quick(app, &ctx, id, kind, Options::default(), false, "3D");
         }
     }
+}
+
+/// The switch and the distance, in the easy view.
+fn glue(app: &mut App, ui: &mut Ui) {
+    let found = app.with_doc(|_, d| {
+        let id = d.root()?;
+        let one = d.project.one_up(id)?;
+        let (on, gap) = (one.show_glue, one.glue_gap());
+        Some((id, on, gap, d.glue(id)))
+    });
+    let Some((id, mut on, gap, glue)) = found.flatten() else { return };
+    if glue.is_empty() && !on {
+        return;
+    }
+    ui.add_space(4.0);
+    if check(ui, &mut on, "Show where glue goes").changed() {
+        app.queue.push(Cmd::ToggleGlue);
+    }
+    if !on {
+        return;
+    }
+    if let Some(v) = size_box(ui, Id::unique("glue gap"), "Distance from the edges", gap, "mm", false) {
+        app.with_doc(|_, d| {
+            d.change("Distance of the glue", |p| {
+                if let Some(o) = p.one_up_mut(id) {
+                    o.glue_gap = Some(v.clamp(0.0, 50.0));
+                }
+            });
+        });
+    }
+    let area: f64 = glue.iter().map(tayya_fold::glue::Glued::area).sum();
+    fact(ui, "Glued area", &format!("{} cm²", num(area / 100.0, 1)), false);
 }

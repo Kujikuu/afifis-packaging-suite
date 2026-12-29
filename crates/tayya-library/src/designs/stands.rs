@@ -7,7 +7,7 @@ use super::Design;
 
 /// The side walls of a counter display.
 #[derive(Clone, Copy, PartialEq)]
-enum Side {
+pub(super) enum Side {
     Straight,
     Slanted,
     Curved,
@@ -15,7 +15,7 @@ enum Side {
 }
 
 /// Tray with a back that goes up as a header, or without one. HF is the front, H the sides.
-fn open_tray(no: u32, title: &str, side: Side, double: bool, header: Option<&str>) -> Design {
+pub(super) fn open_tray(no: u32, title: &str, side: Side, double: bool, header: Option<&str>) -> Design {
     let mut d = new(no, title, COUNTER).base("panel").with("PL", "L+2*d()").with("PB", "B+2*d()");
     d.uses[0].binds.push(("PV", "0".into()));
     d = match header {
@@ -98,68 +98,87 @@ fn glued() -> Vec<Design> {
     v
 }
 
-/// What stands in a tray: steps, holes, compartments.
-fn inserts() -> Vec<Design> {
-    // Title, length, width, sides of the insert, and holes in rows on it.
-    let steps = |n: usize| {
-        let mut t = format!("T pad=SH pad=B/{n}-1-d():a-90:s3");
-        for i in 1..n - 1 {
-            t += &format!(" pad=SH:s{} pad=B/{n}-1-d():a-90:s{}", 2 + 2 * i, 3 + 2 * i);
-        }
-        t + " B pad=SH*0.5:a-90"
-    };
-    let raised = "T pad=SH:a90 B pad=SH:a90 L pad=SH:a90 R pad=SH:a90";
-    let mut v = Vec::new();
-    for (no, title, width, text, down, rows) in [
-        (150, "Counter display with four steps", "B/4", steps(4), false, 0),
-        (151, "Counter display with a raised floor", "B-2", raised.to_string(), true, 0),
-        (152, "Counter display with holes for tubes", "B-2", raised.to_string(), true, 3),
-        (153, "Counter display with two steps and holes", "B/2", "T pad=SH pad=B/2-1:a-90:s3 B pad=SH*0.5:a-90".to_string(), false, 1),
-    ] {
-        let d = open_tray(no, title, Side::Slanted, false, Some("40"));
-        let r = Reach { part: 0, up: "BH".into() };
-        let (mut d, r) = piece(d, Some(&r), &Piece { base: "panel", length: "L-2", width, level: 0, upside_down: down, sides: &text });
-        if !down {
-            d.uses[r.part].binds.push(("PU", "SH*0.5".into()));
-        }
-        if rows > 0 {
-            let holes = |d: Design, part: usize, on: [&str; 2], rows: u8| {
-                d.on("deck_holes", part, &on)
-                    .with("NC", 6)
-                    .with("NR", rows)
-                    .with("DM", "L/6")
-                    .with("DHR", "DH1")
-                    .with("DPY", if rows == 3 { "(B-2)/3" } else { "B/2" })
-            };
-            d = holes(d, r.part, ["tl", "tr"], rows);
-            if no == 153 {
-                // The upper step has holes too.
-                let step = r.part + 2;
-                d = holes(d, step, ["l1", "r1"], rows);
-            }
-            d = d.set("DH1", 24);
-        }
-        v.push(d.set("SH", if down { 40 } else { 30 }).note(if rows > 0 {
-            "SH is the height of a step, DH1 the size of the holes."
-        } else {
-            "SH is the height of a step."
-        }));
-    }
-    // Compartments made of two combs.
-    for (no, title, side) in [(158, "Counter display with compartments", Side::Slanted), (159, "Counter display with compartments, curved sides", Side::Curved)]
-    {
-        let mut d = open_tray(no, title, side, false, Some("40"));
+/// What stands in a tray.
+#[derive(Clone, Copy, PartialEq)]
+pub(super) enum Insert {
+    /// A stair with so many steps.
+    Steps(usize),
+    /// A floor that lifts the goods up.
+    Raised,
+    /// The same with rows of holes.
+    Holes,
+    /// Two steps with a row of holes each.
+    StepsWithHoles,
+    /// Two combs that make cells.
+    Cells,
+}
+
+/// A tray for the counter with something inside.
+pub(super) fn filled_tray(no: u32, title: &str, side: Side, double: bool, header: Option<&str>, what: Insert) -> Design {
+    let mut d = open_tray(no, title, side, double, header);
+    let back = if header.is_some() { "BH" } else { "H" };
+    if what == Insert::Cells {
         let mut part = 0;
         for (i, (length, slots, up)) in [("L-1", 3, "No"), ("B-1", 1, "Yes")].into_iter().enumerate() {
-            d = d.on("beyond", part, &if i == 0 { ["tl", "tr"] } else { ["l0", "r0"] }).with("OFF", if i == 0 { "BH+40" } else { "HF+25" });
+            d = d.on("beyond", part, &if i == 0 { ["tl", "tr"] } else { ["l0", "r0"] }).with("OFF", if i == 0 { format!("{back}+40") } else { "HF+25".into() });
             let line = d.last();
             d = d.on("divider", line, &["s", "e"]).with("DL", length).with("DN", slots).with("DH2", "HF-2").with("DU", up);
             part = d.last();
             d.pieces += 1;
         }
-        v.push(d);
+        return d;
     }
-    v
+    let (width, text, down, rows) = match what {
+        Insert::Steps(n) => {
+            let mut t = format!("T pad=SH pad=B/{n}-1-d():a-90:s3");
+            for i in 1..n - 1 {
+                t += &format!(" pad=SH:s{} pad=B/{n}-1-d():a-90:s{}", 2 + 2 * i, 3 + 2 * i);
+            }
+            (format!("B/{n}"), t + " B pad=SH*0.5:a-90", false, 0)
+        }
+        Insert::StepsWithHoles => ("B/2".into(), "T pad=SH pad=B/2-1:a-90:s3 B pad=SH*0.5:a-90".into(), false, 1),
+        _ => ("B-2".into(), "T pad=SH:a90 B pad=SH:a90 L pad=SH:a90 R pad=SH:a90".into(), true, if what == Insert::Holes { 3 } else { 0 }),
+    };
+    let r = Reach { part: 0, up: back.into() };
+    let (mut d, r) = piece(d, Some(&r), &Piece { base: "panel", length: "L-2", width: &width, level: 0, upside_down: down, sides: &text });
+    if !down {
+        d.uses[r.part].binds.push(("PU", "SH*0.5".into()));
+    }
+    if rows > 0 {
+        let holes = |d: Design, part: usize, on: [&str; 2]| {
+            d.on("deck_holes", part, &on)
+                .with("NC", 6)
+                .with("NR", rows)
+                .with("DM", "L/6")
+                .with("DHR", "DH1")
+                .with("DPY", if rows == 3 { "(B-2)/3" } else { "B/2" })
+        };
+        d = holes(d, r.part, ["tl", "tr"]);
+        if what == Insert::StepsWithHoles {
+            // The upper step has holes too.
+            d = holes(d, r.part + 2, ["l1", "r1"]);
+        }
+        d = d.set("DH1", 24);
+    }
+    d.set("SH", if down { 40 } else { 30 }).note(if rows > 0 {
+        "SH is the height of a step, DH1 the size of the holes."
+    } else {
+        "SH is the height of a step."
+    })
+}
+
+fn inserts() -> Vec<Design> {
+    [
+        (150, "Counter display with four steps", Side::Slanted, Insert::Steps(4)),
+        (151, "Counter display with a raised floor", Side::Slanted, Insert::Raised),
+        (152, "Counter display with holes for tubes", Side::Slanted, Insert::Holes),
+        (153, "Counter display with two steps and holes", Side::Slanted, Insert::StepsWithHoles),
+        (158, "Counter display with compartments", Side::Slanted, Insert::Cells),
+        (159, "Counter display with compartments, curved sides", Side::Curved, Insert::Cells),
+    ]
+    .into_iter()
+    .map(|(no, title, side, what)| filled_tray(no, title, side, false, Some("40"), what))
+    .collect()
 }
 
 /// Boxes for the way to the shop whose lid becomes the header.

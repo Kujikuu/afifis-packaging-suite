@@ -10,7 +10,7 @@ use crate::{files, paint2d};
 use eframe::egui::{self, pos2, vec2, FontId, Margin, Rect, Sense, TextEdit, Ui, Vec2};
 use tayya_library::{designs, popular, Design, Wish, USES};
 use tayya_model::expr::show as num;
-use tayya_model::{Material, Project};
+use tayya_model::{Material, ParamTable, Project};
 
 /// Group that holds the person's own designs.
 pub const MINE: &str = "My designs";
@@ -25,11 +25,24 @@ pub struct Browser {
     pub choice: Option<Source>,
     /// What was made of the search text, until the text changes.
     wish: Option<(String, std::sync::Arc<Wish>)>,
+    /// The box that others are compared with, in the folder `SIMILAR`.
+    like: Option<Like>,
 }
+
+/// A box, its sizes and its board.
+#[derive(Clone)]
+struct Like {
+    design: &'static Design,
+    params: ParamTable,
+    board: Material,
+}
+
+/// Folder of the designs that are like the open box.
+const SIMILAR: &str = "Similar boxes";
 
 impl Default for Browser {
     fn default() -> Browser {
-        Browser { folder: POPULAR.into(), search: String::new(), choice: None, wish: None }
+        Browser { folder: POPULAR.into(), search: String::new(), choice: None, wish: None, like: None }
     }
 }
 
@@ -80,6 +93,19 @@ impl Browser {
         Browser { folder: folder.into(), ..Default::default() }
     }
 
+    /// Shows what is like this box. It is known by the code that its drawing started with.
+    pub fn like(&mut self, code: &str, params: ParamTable, board: Material) {
+        let Some(design) = designs().iter().find(|d| d.code == code) else { return };
+        self.like = Some(Like { design, params, board });
+        self.folder = SIMILAR.into();
+        self.search.clear();
+    }
+
+    /// What the designs are like, while they are the similar ones of a box.
+    pub fn like_what(&self) -> Option<&'static str> {
+        self.like.as_ref().filter(|_| self.folder == SIMILAR).map(|l| l.design.everyday())
+    }
+
     /// What the search asks for, when it describes a product or a size.
     fn wish(&mut self) -> Option<std::sync::Arc<Wish>> {
         if self.wish.as_ref().is_none_or(|w| w.0 != self.search) {
@@ -92,6 +118,13 @@ impl Browser {
     pub fn open(&mut self, s: &Source, board: Option<&Material>) -> Result<(Project, u32, bool), String> {
         let wish = self.wish().filter(|w| w.size.is_some());
         let mut fits = true;
+        if let (Source::Library(d), Some(l), None) = (s, self.like.as_ref().filter(|_| self.folder == SIMILAR), &wish) {
+            let board = if d.board == l.design.board { l.board.clone() } else { crate::thumbs::default_material(d.board) };
+            if let Some((p, id)) = tayya_library::open_like(d, board, &l.params) {
+                return Ok((p, id, true));
+            }
+            fits = false;
+        }
         if let (Source::Library(d), Some(w)) = (s, wish) {
             let board = board.cloned().unwrap_or_else(|| crate::thumbs::default_material(d.board));
             if let Some((p, id)) = tayya_library::open_for(&w, d, board) {
@@ -135,6 +168,9 @@ impl Browser {
         if self.folder == POPULAR && words.is_empty() {
             return popular().into_iter().map(Source::Library).collect();
         }
+        if let Some(l) = self.like.as_ref().filter(|_| self.folder == SIMILAR && words.is_empty()) {
+            return tayya_library::similar(l.design).into_iter().map(Source::Library).collect();
+        }
         let text = |d: &Design| {
             let uses = USES.iter().filter(|u| u.is_for(d)).map(|u| format!("{} {} {} {}", u.name, u.words, tr(u.name), tr(u.words)));
             let names = [&d.code, &d.title, &d.note, &d.folder, d.everyday()].map(|t: &str| format!("{t} {}", tr(t)));
@@ -144,7 +180,7 @@ impl Browser {
         let exact = !words.is_empty() && designs().iter().any(|d| d.code.to_lowercase() == self.search.trim().to_lowercase());
         if let Some(w) = wish.filter(|_| !exact && self.folder != MINE) {
             let group = USES.iter().find(|u| u.name == self.folder);
-            let here = |d: &Design| group.map_or(self.folder == POPULAR || inside(&d.folder, &self.folder), |u| u.is_for(d));
+            let here = |d: &Design| group.map_or(self.folder == POPULAR || self.folder == SIMILAR || inside(&d.folder, &self.folder), |u| u.is_for(d));
             let mut found: Vec<_> = w.designs().into_iter().filter(|d| here(d)).collect();
             // Words that aren't products can still be in the names.
             found.sort_by_cached_key(|d| !w.rest.iter().all(|r| text(d).contains(r)));
@@ -154,7 +190,7 @@ impl Browser {
         if let Some(u) = USES.iter().find(|u| u.name == self.folder) {
             return u.designs().into_iter().filter(|d| fits(text(d))).map(Source::Library).collect();
         }
-        let folder = if self.folder == POPULAR { "" } else { &self.folder };
+        let folder = if self.folder == POPULAR || self.folder == SIMILAR { "" } else { &self.folder };
         let mut out: Vec<Source> = if folder.is_empty() || folder == MINE {
             files::my_designs().into_iter().map(Source::File).filter(|s| fits(s.name().to_lowercase())).collect()
         } else {
@@ -219,6 +255,27 @@ impl Browser {
         let r = theme::field(ui, |ui| crate::rtl::edit(ui, id, &text, edit));
         let at = Rect::from_center_size(r.rect.left_center() + vec2(18.0, 0.0), Vec2::splat(16.0));
         crate::icons::draw_in(ui.painter(), at, "search", pal(ui).muted);
+    }
+
+    /// The kinds of boxes by what they are for, one below the other.
+    pub fn uses(&mut self, ui: &mut Ui) {
+        let c = pal(ui);
+        ui.spacing_mut().item_spacing.y = 1.0;
+        let all = [(POPULAR, POPULAR)].into_iter().chain(tayya_library::USES.iter().map(|u| (u.name, u.name)));
+        for (name, path) in all.chain([("All designs", ""), (MINE, MINE)]) {
+            let on = self.folder == path;
+            let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 32.0), Sense::click());
+            if on || resp.hovered() {
+                ui.painter().rect_filled(r, 5.0, if on { c.accent_soft } else { c.hover });
+            }
+            let g = crate::rtl::line(ui.painter(), &tr(name), FontId::proportional(theme::LARGE), if on { c.accent } else { c.ink });
+            ui.painter().galley(pos2(r.left() + 10.0, r.center().y - g.size().y / 2.0), g, c.ink);
+            resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, name));
+            if resp.clicked() {
+                self.folder = path.into();
+                self.search.clear();
+            }
+        }
     }
 
     /// Pictures of the designs. Gives the one that was clicked, and whether it was a double click.

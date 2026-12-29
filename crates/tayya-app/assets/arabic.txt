@@ -4825,3 +4825,181 @@ Safety copies of your work, pasting from other programs, and a cursor that follo
 4. راجع نتيجة الفحص
 If something could go wrong in print, a button under the artwork says how many places to look at, and shows them.
 إذا كان هناك ما قد يفسد في الطباعة، يظهر زر تحت التصميم المطبوع بعدد الأماكن التي تحتاج إلى مراجعة، ويعرضها لك.
+Another box or part
+علبة أو قطعة أخرى
+Another box or part...
+علبة أو قطعة أخرى...
+Puts a tray, a divider or whole boxes in this box, on it or beside it.
+يضع صينية أو فاصلًا أو علبًا كاملة داخل هذه العلبة أو فوقها أو بجوارها.
+It gets its own drawing, sizes, board and artwork.
+سيكون لها رسم ومقاسات وكرتون وتصميم مطبوع خاص بها.
+Inside
+في الداخل
+On top
+فوقها
+Beside
+بجوارها
+How many: in length, in width, on top of each other
+العدد: بالطول، بالعرض، فوق بعضها
+Turn it
+لفّها
+Fit the box to it
+اضبط مقاس العلبة عليها
+Its sizes and artwork
+مقاساتها وتصميمها المطبوع
+Take it out
+إزالتها
+In and around the box
+داخل العلبة وحولها
+Glue areas
+مناطق اللصق
+Shows where glue goes and what it sticks to, on the flat box and in 3D.
+يُظهر أين يوضع الغراء وبماذا يلتصق، على العلبة المفرودة وفي 3D.
+Show where glue goes
+إظهار أماكن اللصق
+Distance from the edges
+المسافة من الحواف
+Distance of the glue
+مسافة الغراء
+Glued area
+مساحة الغراء
+Glue areas of one box
+مناطق اللصق لعلبة واحدة
+For the folding and gluing machine, on their own layer.
+لماكينة الطي واللصق، على لاير مستقل.
+Glue, printed side
+غراء، الوجه المطبوع
+Glue, inner side
+غراء، الوجه الداخلي
+glue
+لصق
+Rolls and machine
+الرولات والماكينة
+Board from a roll
+كرتون من رول
+Machine
+الماكينة
+Roll width
+عرض الرول
+Shortest cut
+أقل طول للقص
+Longest cut
+أكبر طول للقص
+Lanes
+عدد الشرائح
+Add a roll
+إضافة رول
+The board is cut as short as the boxes allow, so less is wasted.
+يُقص الكرتون بأقصر طول تسمح به العلب، فيقل الهالك.
+Any machine
+أي ماكينة
+Largest sheet, width
+أكبر فرخ، العرض
+Largest sheet, depth
+أكبر فرخ، العمق
+Smallest sheet, width
+أصغر فرخ، العرض
+Smallest sheet, depth
+أصغر فرخ، العمق
+These are usual limits. Type those of your own machine once.
+هذه حدود معتادة. اكتب حدود ماكينتك مرة واحدة.
+Only sheets for {}
+الأفرخ المناسبة لـ {} فقط
+Cut every
+القص كل
+Length of the roll
+طول الرول
+{} on every {} mm, {}% waste
+{} كل {} مم، الهالك {}%
+The sheet is too big for {}. Its limit is {} x {} mm
+الفرخ أكبر مما تتحمله {}. حدها الأقصى {} × {} مم
+The sheet is too small for {}. Its limit is {} x {} mm
+الفرخ أصغر مما تتحمله {}. حدها الأدنى {} × {} مم
+Roll {}
+رول {}
+Roll {}, {} lanes
+رول {}، {} شرائح
+Press {} x {}
+ماكينة طباعة {} × {}
+Die cutter {} x {}
+ماكينة داي كت {} × {}
+Find objects
+البحث عن العناصر
+Counts and measures lines by style and length, and selects them.
+يعد الخطوط ويقيسها حسب نوعها وطولها، ثم يحددها.
+Points
+نقاط
+Texts
+نصوص
+Pictures
+صور
+Codes
+أكواد
+Hatches
+تهشير
+Length from
+الطول من
+to
+إلى
+mm. 0 is any length.
+مم. الصفر يعني أي طول.
+Kind
+النوع
+Count
+العدد
+{} objects, {} mm together
+{} عنصرًا، مجموع أطوالها {} مم
+Similar boxes in this size
+علب مشابهة بنفس المقاس
+Similar boxes
+علب مشابهة
+Like {}
+علب تشبه: {}
+Thin wood between rules: {}, {} mm at the least
+خشب رفيع بين السكاكين: {}، أقلها {} مم
+1 place
+موضع واحد
+{} places
+{} مواضع
+Wood under 3 mm breaks out. Ask the die maker for a metal strip there, or move the lines apart.
+الخشب الأرفع من 3 مم ينكسر. اطلب من صانع الداي كت شريحة معدنية هناك، أو أبعد الخطوط عن بعضها.
+Add a number of your own
+إضافة قيمة خاصة
+Keep any value with the board, like its strength or its supplier's price, and use it in formulas.
+احتفظ بأي قيمة مع الكرتون، مثل متانته أو سعر المورد، واستخدمها في المعادلات.
+3D PDF
+PDF ثلاثي الأبعاد
+Outside
+الوجه الخارجي
+Cut edges
+حواف القص
+The box turns in Adobe Acrobat Reader on a computer. Other programs show a picture of it.
+تدور العلبة في Adobe Acrobat Reader على الكمبيوتر، وتظهر صورتها في البرامج الأخرى.
+Open this page in Adobe Acrobat Reader on a computer, then click the box to turn it.
+افتح هذه الصفحة في Adobe Acrobat Reader على الكمبيوتر، ثم اضغط على العلبة لتديرها.
+More than 2,100 boxes
+أكثر من 2100 علبة
+Over 600 new ones: displays, food boxes, shipping boxes, bags, folders, inserts and rigid boxes. Each one folds in 3D.
+أكثر من 600 علبة جديدة: ستاندات وعلب طعام وعلب شحن وأكياس وفولدرات وحشوات داخلية وعلب هارد. وكلها تُطوى في عرض الـ 3D.
+Boxes that belong together
+علب تكمل بعضها
+Put other boxes in, on or beside your box: a stand with its shelves, or a gift box with its insert.
+ضع علبًا أخرى داخل علبتك أو فوقها أو بجانبها: ستاند مع رفوفه، أو علبة هدايا مع حشوتها.
+Not sure about the design? See others like it with your sizes already filled in.
+هل تتردد في اختيار التصميم؟ شاهد تصميمات تشبهه بمقاساتك نفسها.
+Where the glue goes
+أماكن اللصق
+Glue areas show on the flat box and in 3D, and have a file of their own for the gluing machine.
+تظهر مناطق اللصق على العلبة المفرودة وفي عرض الـ 3D، ولها ملف خاص بماكينة اللصق.
+The sheet can be as long as you need, and it stays within the limits of your machine.
+يمتد الفرخ بالطول الذي تحتاجه، ويبقى في حدود ماكينتك.
+The customer turns the box inside a PDF, in Adobe Acrobat. Other programs show a picture of it.
+يدير العميل العلبة داخل ملف PDF في Adobe Acrobat، وتظهر صورتها في البرامج الأخرى.
+Rules that stand too close
+سكاكين متقاربة أكثر من اللازم
+The dieboard marks them before the board goes to the workshop.
+يحددها الداي كت قبل إرساله إلى الورشة.
+A picture, a film, or a web page where the box turns and folds. It also opens on a phone. A 3D PDF turns in Adobe Acrobat.
+صورة أو فيديو أو صفحة ويب تدور فيها العلبة وتُطوى، وتُفتح على الهاتف أيضًا. أما ملف PDF ثلاثي الأبعاد فتدور العلبة فيه داخل Adobe Acrobat.
+Similar boxes in the same size
+علب مشابهة بنفس المقاس

@@ -31,8 +31,22 @@ pub struct OneUp {
     /// Bleed distance in mm. Zero means none.
     #[serde(default)]
     pub bleed: f64,
+    #[serde(default)]
+    pub show_glue: bool,
+    /// How far glue stays from the edges of a flap, in mm. `None` is the usual 2 mm.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub glue_gap: Option<f64>,
     /// Next id for hand-drawn objects and for components.
     pub next: u64,
+    /// Sizes of its own, for the second part and all others. The first box uses those of the project.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub own: Option<crate::ParamTable>,
+}
+
+impl OneUp {
+    pub fn glue_gap(&self) -> f64 {
+        self.glue_gap.unwrap_or(2.0)
+    }
 }
 
 /// Names a fold line: the crease it came from and its number along that crease.
@@ -127,9 +141,52 @@ pub struct Sheet {
     pub h: f64,
     /// Bottom, left, top, right.
     pub margins: [f64; 4],
+    /// Set when the board comes from a roll. Then `w` is where it is cut, as short as the boxes allow.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub roll: Option<Roll>,
+}
+
+/// A roll of board that is cut into sheets, and slit into lanes when it is wide.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Roll {
+    pub width: f64,
+    /// Lengths that the machine can cut, in mm.
+    pub shortest: f64,
+    pub longest: f64,
+    /// Sheets side by side.
+    pub lanes: u32,
+}
+
+/// What a press or a die cutter takes: width along the gripper, then depth, in mm.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Machine {
+    pub name: String,
+    pub most: [f64; 2],
+    pub least: [f64; 2],
+}
+
+impl Machine {
+    /// Why a sheet can't run on it.
+    pub fn refuses(&self, s: &Sheet) -> Option<String> {
+        let size = [s.w, s.h];
+        let past = |i: usize| size[i] > self.most[i] + 0.01;
+        let short = |i: usize| size[i] < self.least[i] - 0.01;
+        let say = |what: &str, limit: [f64; 2]| format!("The sheet is too {what} for {}. Its limit is {:.0} x {:.0} mm", self.name, limit[0], limit[1]);
+        if past(0) || past(1) {
+            Some(say("big", self.most))
+        } else if short(0) || short(1) {
+            Some(say("small", self.least))
+        } else {
+            None
+        }
+    }
 }
 
 impl Sheet {
+    /// A roll with one lane, cut at its longest.
+    pub fn from_roll(name: &str, roll: Roll, margins: [f64; 4]) -> Sheet {
+        Sheet { name: name.into(), w: roll.longest, h: roll.width / f64::from(roll.lanes.max(1)), margins, roll: Some(roll) }
+    }
     pub fn inner_w(&self) -> f64 {
         self.w - self.margins[1] - self.margins[3]
     }
@@ -140,7 +197,7 @@ impl Sheet {
 
 impl Default for Sheet {
     fn default() -> Self {
-        Sheet { name: "700 x 1000".into(), w: 1000.0, h: 700.0, margins: [12.0, 8.0, 8.0, 8.0] }
+        Sheet { name: "700 x 1000".into(), w: 1000.0, h: 700.0, margins: [12.0, 8.0, 8.0, 8.0], roll: None }
     }
 }
 

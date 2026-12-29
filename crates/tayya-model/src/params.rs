@@ -27,6 +27,11 @@ pub struct ParamTable {
     pub rows: Vec<Param>,
 }
 
+/// Stands in front of a name of the main box in the formulas of another part: `main_L`.
+pub const MAIN: &str = "main_";
+/// The same for the numbers that somebody gave the board: `board_ECT`.
+pub const BOARD: &str = "board_";
+
 /// Result for one row: its value, or why there isn't one.
 pub type RowResult = Result<f64, String>;
 
@@ -53,9 +58,15 @@ impl ParamTable {
 
     /// Works out every row. Rows may refer to each other in any order.
     pub fn evaluate(&self, thickness: f64) -> (Values, Vec<RowResult>) {
-        let solver = Solver { table: self, thickness, done: RefCell::default(), busy: RefCell::default() };
+        self.evaluate_with(thickness, &Values::default())
+    }
+
+    /// The same with values from outside that the formulas can use: those of the main box behind
+    /// [`MAIN`], and those of the board behind [`BOARD`].
+    pub fn evaluate_with(&self, thickness: f64, outside: &Values) -> (Values, Vec<RowResult>) {
+        let solver = Solver { table: self, thickness, outside, done: RefCell::default(), busy: RefCell::default() };
         let results: Vec<RowResult> = self.rows.iter().map(|p| solver.row(p)).collect();
-        let mut values = Values { thickness, ..Default::default() };
+        let mut values = Values { thickness, vars: outside.vars.clone(), ..Default::default() };
         for (p, r) in self.rows.iter().zip(&results) {
             if let Ok(v) = r {
                 values.vars.insert(p.name.clone(), *v);
@@ -68,6 +79,7 @@ impl ParamTable {
 struct Solver<'a> {
     table: &'a ParamTable,
     thickness: f64,
+    outside: &'a Values,
     done: RefCell<HashMap<String, RowResult>>,
     busy: RefCell<Vec<String>>,
 }
@@ -106,8 +118,10 @@ impl Solver<'_> {
 
 impl Scope for Solver<'_> {
     fn var(&self, name: &str) -> Result<f64, String> {
-        let p = self.table.get(name).ok_or_else(|| format!("{name} is not defined"))?;
-        self.row(p)
+        if let Some(p) = self.table.get(name) {
+            return self.row(p);
+        }
+        self.outside.vars.get(name).copied().ok_or_else(|| format!("{name} is not defined"))
     }
     fn call(&self, name: &str, args: &[f64]) -> Option<f64> {
         thickness_functions(name, args, self.thickness)
@@ -127,6 +141,14 @@ mod tests {
         let (v, r) = table(&[("C", "A+B"), ("A", "B*2"), ("B", "10+d()")]).evaluate(0.5);
         assert!(r.iter().all(Result::is_ok));
         assert_eq!(v.vars["C"], 31.5);
+    }
+
+    #[test]
+    fn a_part_can_follow_the_main_box() {
+        let main = Values { vars: [("main_L".to_string(), 200.0)].into(), ..Default::default() };
+        let (v, r) = table(&[("L", "main_L-2*d()"), ("B", "main_X")]).evaluate_with(3.0, &main);
+        assert_eq!(v.vars["L"], 194.0);
+        assert!(r[1].as_ref().unwrap_err().contains("not defined"));
     }
 
     #[test]

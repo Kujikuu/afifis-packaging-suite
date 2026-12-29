@@ -197,7 +197,7 @@ impl Topic {
             Topic::Files => &[
                 ("print", "The printer", "The whole sheet with the artwork, in real size, as PDF or Illustrator."),
                 ("dieboard", "The die maker", "Cutting and creasing lines as DXF, DWG, CF2 or PDF, and the bending list for the steel."),
-                ("eye", "The customer", "A picture, a film, or a web page where the box turns and folds. It also opens on a phone."),
+                ("eye", "The customer", "A picture, a film, or a web page where the box turns and folds. It also opens on a phone. A 3D PDF turns in Adobe Acrobat."),
                 ("warning", "Before a large job", "Cut and fold one sample first, and check its sizes with the real product."),
             ],
             Topic::Own => &[
@@ -219,12 +219,13 @@ impl Topic {
 /// What this version brought, the most useful first.
 #[rustfmt::skip]
 const NEWS: &[(&str, &str, &str)] = &[
-    ("search", "Describe the product, find the box", "Write \"perfume bottle, 12 cm high\" or \"6 cupcakes\". The box opens in the right size."),
-    ("inspect", "The artwork is checked before print", "Missing bleed, blurred pictures, texts and codes on a fold: each one is shown on the box itself, flat and in 3D."),
-    ("image", "A picture for the client", "Your box as if it stood in a photo studio: from the front and the back, or open next to closed."),
-    ("library", "More than 600 new boxes", "Windows, tear strips, takeaway food, bottle carriers, displays, rigid boxes, bags, cards and inserts."),
-    ("measure", "The inside is as big as you ask", "Trays with double walls and boxes with a tucked lid were a little too narrow. A box you saved earlier keeps its old size."),
-    ("save", "Safer and easier to type in", "Safety copies of your work, pasting from other programs, and a cursor that follows Arabic."),
+    ("library", "More than 2,100 boxes", "Over 600 new ones: displays, food boxes, shipping boxes, bags, folders, inserts and rigid boxes. Each one folds in 3D."),
+    ("product", "Boxes that belong together", "Put other boxes in, on or beside your box: a stand with its shelves, or a gift box with its insert."),
+    ("search", "Similar boxes in the same size", "Not sure about the design? See others like it with your sizes already filled in."),
+    ("glue", "Where the glue goes", "Glue areas show on the flat box and in 3D, and have a file of their own for the gluing machine."),
+    ("layout", "Board from a roll", "The sheet can be as long as you need, and it stays within the limits of your machine."),
+    ("box3d", "3D PDF", "The customer turns the box inside a PDF, in Adobe Acrobat. Other programs show a picture of it."),
+    ("dieboard", "Rules that stand too close", "The dieboard marks them before the board goes to the workshop."),
 ];
 
 pub fn guide(app: &mut App, ctx: &egui::Context, topic: &mut Topic) -> bool {

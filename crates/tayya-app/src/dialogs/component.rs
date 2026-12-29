@@ -48,10 +48,10 @@ impl ComponentParams {
         let (id, inst, mirror) = (self.drawing, self.instance, self.mirror);
         // A part that no longer has its own formula needs the project parameter again.
         let missing: Vec<Param> =
-            self.rows.iter().filter(|r| r.own.is_none() && !r.local && d.project.params.get(&r.param.name).is_none()).map(|r| r.param.clone()).collect();
+            self.rows.iter().filter(|r| r.own.is_none() && !r.local && d.table().get(&r.param.name).is_none()).map(|r| r.param.clone()).collect();
         d.change("Component parameters", |p| {
             for m in missing {
-                p.params.add(m);
+                p.table_mut(id).add(m);
             }
             let Some(i) = p.one_up_mut(id).and_then(|o| o.instances.iter_mut().find(|i| i.id == inst)) else { return };
             i.binds = binds;
@@ -103,7 +103,7 @@ impl ComponentParams {
         let (values, gaps, known) = app
             .with_doc(|_, d| {
                 let ev = d.eval(self.drawing);
-                let known: Vec<String> = d.project.params.rows.iter().map(|r| r.name.clone()).collect();
+                let known: Vec<String> = d.table().rows.iter().map(|r| r.name.clone()).collect();
                 (ev.values.clone(), ev.gaps.get(&self.instance).cloned().unwrap_or_default(), known)
             })
             .unwrap_or_default();

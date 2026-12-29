@@ -165,12 +165,14 @@ cut: M r*cos(p) r*sin(p) L r*cos(q) r*sin(q)
 point p r*cos(p) r*sin(p)
 end
 dim r*cos(270-180/N) r*sin(270-180/N) r*cos(270+180/N) r*sin(270+180/N) S*0.25 S=S
+let e r*0.93
+let o 270-180/N
 if PT
-stand 0 0 0 1 90 PV PU
-panel 0 0 Lid
+stand e*cos(o) e*sin(o) 0 1 90 PV PU
+panel e*cos(o) e*sin(o) Lid
 else
-stand 0 0 0 -1 -90 PV PU
-panel 0 0 Base
+stand e*cos(o) e*sin(o) 0 -1 -90 PV PU
+panel e*cos(o) e*sin(o) Base
 end
 ===
 component pyramid

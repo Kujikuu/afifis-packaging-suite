@@ -17,6 +17,38 @@ pub struct Goods {
     pub count: [u32; 3],
     pub gap: f64,
     pub hidden: bool,
+    /// What follows the sizes of the box: a value of this product, and its formula.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub rules: Vec<(Value, String)>,
+    /// Where it stands. `at` moves it from there.
+    #[serde(default)]
+    pub spot: Spot,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Spot {
+    /// On the inner floor, in the middle.
+    #[default]
+    Inside,
+    /// On top of the closed box.
+    OnTop,
+    /// To the right of the box.
+    Beside,
+}
+
+/// A value of a product that can follow the box.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Value {
+    X,
+    Y,
+    Z,
+    CountX,
+    CountY,
+    CountZ,
+    /// Length or diameter, width, and height of the simple shapes.
+    Length,
+    Width,
+    Height,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -37,6 +69,8 @@ pub enum Shape {
     },
     /// A model from another program, in millimetres with Z up.
     Model(Arc<Solid>),
+    /// Another box of the project, folded: the number of its 3D drawing.
+    Part(crate::project::DrawingId),
 }
 
 /// Triangles of an imported model.
@@ -47,34 +81,85 @@ pub struct Solid {
 
 impl Goods {
     pub fn new(name: &str, shape: Shape) -> Goods {
-        Goods { name: name.into(), shape, color: [214, 224, 232], at: [0.0; 3], turn: [0.0; 3], scale: 1.0, count: [1; 3], gap: 1.0, hidden: false }
+        Goods {
+            name: name.into(),
+            shape,
+            color: [214, 224, 232],
+            at: [0.0; 3],
+            turn: [0.0; 3],
+            scale: 1.0,
+            count: [1; 3],
+            gap: 1.0,
+            hidden: false,
+            rules: vec![],
+            spot: Spot::Inside,
+        }
     }
 
-    /// Triangles of one product, turned and scaled, with its lowest point at 0 and its middle above it.
-    pub fn one(&self) -> Vec<[[f64; 3]; 3]> {
+    /// The product with everything that follows the box worked out.
+    pub fn ruled(&self, box_values: &crate::expr::Values) -> Goods {
+        let mut g = self.clone();
+        for (what, formula) in &self.rules {
+            let Ok(v) = crate::expr::eval(formula, box_values) else { continue };
+            if let Some(n) = g.count_of(*what) {
+                *n = v.round().clamp(1.0, 50.0) as u32;
+            } else if let Some(x) = g.value_of(*what).filter(|_| v.is_finite()) {
+                *x = v;
+            }
+        }
+        g
+    }
+
+    fn count_of(&mut self, v: Value) -> Option<&mut u32> {
+        [Value::CountX, Value::CountY, Value::CountZ].iter().position(|x| *x == v).map(|i| &mut self.count[i])
+    }
+    fn value_of(&mut self, v: Value) -> Option<&mut f64> {
+        match (v, &mut self.shape) {
+            (Value::X, _) => Some(&mut self.at[0]),
+            (Value::Y, _) => Some(&mut self.at[1]),
+            (Value::Z, _) => Some(&mut self.at[2]),
+            (Value::Length, Shape::Block { l: x, .. } | Shape::Can { d: x, .. } | Shape::Bottle { d: x, .. }) => Some(x),
+            (Value::Width, Shape::Block { b: x, .. }) => Some(x),
+            (Value::Height, Shape::Block { h: x, .. } | Shape::Can { h: x, .. } | Shape::Bottle { h: x, .. }) => Some(x),
+            _ => None,
+        }
+    }
+
+    /// Forgets the formula of every value that is no longer what it was: somebody typed a number there.
+    pub fn free_changed(&mut self, before: &Goods) {
+        let mut old = before.clone();
+        let mut now = self.clone();
+        self.rules
+            .retain(|(v, _)| old.count_of(*v).map(|n| *n) == now.count_of(*v).map(|n| *n) && old.value_of(*v).map(|x| *x) == now.value_of(*v).map(|x| *x));
+    }
+
+    /// Turns a direction the way the product is turned.
+    pub fn turned(&self) -> impl Fn([f64; 3]) -> [f64; 3] {
         let [x, y, z] = self.turn.map(|a| a.to_radians().sin_cos());
-        let turn = |p: [f64; 3]| {
-            let p = p.map(|v| v * self.scale);
+        move |p| {
             let p = [p[0], p[1] * x.1 - p[2] * x.0, p[1] * x.0 + p[2] * x.1];
             let p = [p[0] * y.1 + p[2] * y.0, p[1], p[2] * y.1 - p[0] * y.0];
             [p[0] * z.1 - p[1] * z.0, p[0] * z.0 + p[1] * z.1, p[2]]
-        };
-        let mut out: Vec<[[f64; 3]; 3]> = self.shape.triangles().into_iter().map(|t| t.map(turn)).collect();
+        }
+    }
+
+    /// Turned and scaled, with the lowest point at 0 and the middle above it.
+    pub fn stood(&self, tris: impl Iterator<Item = [[f64; 3]; 3]>) -> Vec<[[f64; 3]; 3]> {
+        let turn = self.turned();
+        let mut out: Vec<_> = tris.map(|t| t.map(|p| turn(p.map(|v| v * self.scale)))).collect();
         let (lo, hi) = bounds(&out);
         let middle = [(lo[0] + hi[0]) / 2.0, (lo[1] + hi[1]) / 2.0, lo[2]];
         out.iter_mut().flatten().for_each(|p| (0..3).for_each(|i| p[i] -= middle[i]));
         out
     }
 
-    /// Length, width and height of one product as it stands.
-    pub fn size(&self) -> [f64; 3] {
-        let (lo, hi) = bounds(&self.one());
-        [0, 1, 2].map(|i| (hi[i] - lo[i]).max(0.0))
+    /// Triangles of one product as it stands. A part of the project has none here: they come from its folding.
+    pub fn one(&self) -> Vec<[[f64; 3]; 3]> {
+        self.stood(self.shape.triangles().into_iter())
     }
 
-    /// Length, width and height of the whole group.
-    pub fn group_size(&self) -> [f64; 3] {
-        let one = self.size();
+    /// Length, width and height of the whole group, when one is as big as `one`.
+    pub fn group_size(&self, one: [f64; 3]) -> [f64; 3] {
         [0, 1, 2].map(|i| {
             let n = f64::from(self.count[i].max(1));
             one[i] * n + self.gap * (n - 1.0)
@@ -82,8 +167,8 @@ impl Goods {
     }
 
     /// Place of every product in the group.
-    pub fn places(&self) -> Vec<[f64; 3]> {
-        let (one, all) = (self.size(), self.group_size());
+    pub fn places(&self, one: [f64; 3]) -> Vec<[f64; 3]> {
+        let all = self.group_size(one);
         let n = self.count.map(|n| n.max(1));
         let mut out = Vec::new();
         for k in 0..n[2] {
@@ -97,6 +182,12 @@ impl Goods {
         }
         out
     }
+}
+
+/// Length, width and height that triangles take up.
+pub fn size_of(tris: &[[[f64; 3]; 3]]) -> [f64; 3] {
+    let (lo, hi) = bounds(tris);
+    [0, 1, 2].map(|i| (hi[i] - lo[i]).max(0.0))
 }
 
 pub fn bounds(tris: &[[[f64; 3]; 3]]) -> ([f64; 3], [f64; 3]) {
@@ -140,6 +231,7 @@ impl Shape {
                 turned(&line)
             }
             Shape::Model(m) => m.tris.iter().map(|t| t.map(|p| p.map(f64::from))).collect(),
+            Shape::Part(_) => vec![],
         }
     }
 }
@@ -193,18 +285,32 @@ mod tests {
         let mut g = Goods::new("Soap", Shape::Block { l: 80.0, b: 50.0, h: 20.0 });
         g.turn = [0.0, 90.0, 0.0];
         let near = |a: [f64; 3], b: [f64; 3]| (0..3).all(|i| (a[i] - b[i]).abs() < 1e-9);
-        assert!(near(g.size(), [20.0, 50.0, 80.0]), "{:?}", g.size());
+        assert!(near(size_of(&g.one()), [20.0, 50.0, 80.0]), "{:?}", size_of(&g.one()));
         (g.count, g.gap) = ([3, 2, 1], 2.0);
-        assert!(near(g.group_size(), [64.0, 102.0, 80.0]), "{:?}", g.group_size());
-        let places = g.places();
+        assert!(near(g.group_size(size_of(&g.one())), [64.0, 102.0, 80.0]), "{:?}", g.group_size(size_of(&g.one())));
+        let places = g.places(size_of(&g.one()));
         assert_eq!(places.len(), 6);
         assert!(near(places[0], [-22.0, -26.0, 0.0]) && near(places[5], [22.0, 26.0, 0.0]), "{places:?}");
     }
 
     #[test]
+    fn a_product_can_follow_the_box() {
+        let mut g = Goods::new("Soap", Shape::Block { l: 80.0, b: 50.0, h: 20.0 });
+        g.rules = vec![(Value::CountX, "NX".into()), (Value::Z, "H*2".into()), (Value::Length, "L/4".into()), (Value::Y, "nothing".into())];
+        let vars = [("NX", 3.0), ("H", 30.0), ("L", 100.0)].map(|(n, v)| (n.to_string(), v)).into();
+        let now = g.ruled(&crate::expr::Values { vars, ..Default::default() });
+        assert_eq!((now.count[0], now.at, size_of(&now.one())[0]), (3, [0.0, 0.0, 60.0], 25.0));
+        // A number that is typed takes the place of the formula. The others stay.
+        let mut typed = now.clone();
+        typed.count[0] = 5;
+        typed.free_changed(&now);
+        assert_eq!(typed.rules.len(), 3);
+    }
+
+    #[test]
     fn round_shapes_have_their_size_and_a_model_is_kept_in_the_file() {
         let bottle = Goods::new("Bottle", Shape::Bottle { d: 60.0, h: 200.0, neck: 25.0 });
-        let s = bottle.size();
+        let s = size_of(&bottle.one());
         assert!((s[0] - 60.0).abs() < 0.1 && (s[2] - 200.0).abs() < 1e-9, "{s:?}");
         let solid = Solid { tris: vec![[[1.5, 2.0, 3.0], [4.0, 5.25, 6.0], [7.0, 8.0, -9.0]]] };
         let g = Goods::new("Part", Shape::Model(Arc::new(solid)));

@@ -273,3 +273,14 @@ Licensed under the SIL Open Font License, Version 1.1. The full text of the lice
 
 Somar Sans, designed and published by Baianat (https://www.baianat.com/). The installers that Ahmed Afifi
 publishes show Arabic in it, with permission. It is not open source, and not part of the source.
+
+
+==== Asymptote ====
+
+The files for 3D PDF follow the PRC writer of Asymptote (crates/tayya-fold/src/prc.rs).
+
+Copyright (C) 2008 Orest Shardt and Michail Vidiassov
+
+It is free software under the terms of the GNU Lesser General Public License, version 3 or later, as
+published by the Free Software Foundation. That licence adds permissions to the GNU General Public
+License at the end of this file: https://www.gnu.org/licenses/lgpl-3.0.html

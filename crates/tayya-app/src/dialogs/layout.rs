@@ -211,6 +211,7 @@ impl ArrayLayout {
 // ---- Automatic --------------------------------------------------------------------------------
 
 pub struct AutoLayout {
+    machine: Option<tayya_model::Machine>,
     source: DrawingId,
     blank: Blank,
     gap: (f64, f64),
@@ -226,14 +227,31 @@ impl AutoLayout {
     pub fn open(app: &App, d: &mut Doc) -> Option<AutoLayout> {
         let (source, blank) = blank_of(d)?;
         // Paper formats are for the plotter, not for the press.
-        let sheets = app.prefs.all_sheets().into_iter().filter(|s| !s.name.starts_with(['A', 'B'])).map(|s| s.name).collect();
-        Some(AutoLayout { source, blank, gap: (app.prefs.gap, app.prefs.gap), turn: true, sheets, run: 5000.0, found: vec![], pick: 0, key: String::new() })
+        let machine = d.project.machine.clone();
+        let sheets = app.prefs.press_sheets(machine.as_ref()).into_iter().map(|s| s.name).collect();
+        Some(AutoLayout {
+            machine,
+            source,
+            blank,
+            gap: (app.prefs.gap, app.prefs.gap),
+            turn: true,
+            sheets,
+            run: 5000.0,
+            found: vec![],
+            pick: 0,
+            key: String::new(),
+        })
+    }
+
+    /// Every sheet that the machine takes.
+    fn all(&self, app: &App) -> Vec<Sheet> {
+        tayya_produce::for_machine(app.prefs.all_sheets(), self.machine.as_ref())
     }
 
     pub fn show(&mut self, app: &mut App, ctx: &egui::Context) -> bool {
         let key = format!("{:?} {} {:?}", self.gap, self.turn, self.sheets);
         if key != self.key {
-            let list: Vec<Sheet> = app.prefs.all_sheets().into_iter().filter(|s| self.sheets.contains(&s.name)).collect();
+            let list: Vec<Sheet> = self.all(app).into_iter().filter(|s| self.sheets.contains(&s.name)).collect();
             self.found = automatic(&self.blank, &list, self.gap, self.turn);
             self.found.truncate(60);
             (self.pick, self.key) = (0, key);
@@ -256,7 +274,7 @@ impl AutoLayout {
                     });
                     section(ui, "Sheets");
                     egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
-                        for s in app.prefs.all_sheets() {
+                        for s in self.all(app) {
                             let mut on = self.sheets.contains(&s.name);
                             if crate::widgets::check(ui, &mut on, &s.name).changed() {
                                 if on {
@@ -396,7 +414,7 @@ impl Nesting {
         let (sheet, gap, turns, doc) = (self.sheet.clone(), self.gap, self.turns, app.at);
         let name = format!("{}_Nest", self.items.iter().find(|x| x.3 > 0.0).map_or("Box", |x| x.1.as_str()));
         app.jobs.start(ctx, "Nesting", move |stop| {
-            let r = tayya_produce::nest(&blanks, &wanted, &sheet, gap, turns, stop);
+            let (r, sheet) = tayya_produce::nest_on(&blanks, &wanted, &sheet, gap, turns, stop);
             if r.sheets.is_empty() {
                 return Err("None of the boxes fits on this sheet".into());
             }
@@ -404,7 +422,7 @@ impl Nesting {
                 .sheets
                 .into_iter()
                 .map(|placed| Layout {
-                    sheet: sheet.clone(),
+                    sheet: tayya_produce::trimmed(&sheet, &placed, &blanks),
                     gap_x: gap,
                     gap_y: gap,
                     source: placed.first().map_or(wanted[0].0, |p| p.source),

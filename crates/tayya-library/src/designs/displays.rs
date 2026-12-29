@@ -100,7 +100,7 @@ pub(super) fn floor(no: u32, title: &str, shelves: usize, kind: Sides, header: b
 }
 
 /// Column with equal sides and a lid.
-fn totem(no: u32, title: &str, sides: usize, side: i32) -> Design {
+pub(super) fn totem(no: u32, title: &str, sides: usize, side: i32) -> Design {
     let turn = 360.0 / sides as f64;
     let d = new(no, title, SIGNS).base("strip").with("N", sides).with("PW", "S").with("FA", turn);
     let mut d = d.on("glue_flap", 0, &["b1", "t1"]).with("FA", turn).set("GL", 35);

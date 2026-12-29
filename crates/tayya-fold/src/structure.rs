@@ -48,6 +48,8 @@ pub struct Structure {
     pub pieces: usize,
     /// Lines on the surface that don't separate panels: half cuts, perforations.
     pub surface_lines: Vec<(usize, P2, P2)>,
+    /// Cuts that end inside a panel, such as the slits for a card.
+    pub slits: Vec<(usize, P2, P2)>,
     pub problems: Vec<String>,
     /// Panels that stay still while the box folds, and how they stand, as their components say.
     pub stands: Vec<(usize, tayya_model::component::Stand)>,
@@ -210,6 +212,12 @@ impl Structure {
         if out.panels.is_empty() && !curves.is_empty() {
             out.problems.push("The drawing has no closed contour, so there is nothing to fold. Close the gaps between the cut lines.".into());
         }
+        for (e, _) in g.edges.iter().zip(&sides).filter(|(e, s)| s.iter().all(Option::is_none) && from[e.source].1.is_cut()) {
+            let (a, b) = (g.nodes[e.a], g.nodes[e.b]);
+            if let Some(i) = out.panels.iter().position(|p| p.region.contains(a.lerp(b, 0.5))) {
+                out.slits.push((i, a, b));
+            }
+        }
         // Lines drawn on the surface.
         for (c, f) in curves.iter().zip(&from) {
             if matches!(f.1, Process::Perforate | Process::HalfCut) {
@@ -232,10 +240,19 @@ impl Structure {
     pub fn name_panels(&mut self, known: &[(String, P2)]) {
         let roots: Vec<usize> = (0..self.pieces).filter_map(|p| self.best_root(p)).collect();
         let base_area = |s: &Structure, piece: usize| roots.iter().find(|r| s.panels[**r].piece == piece).map_or(0.0, |r| s.panels[*r].area);
+        // The last name wins: a part that was added to a panel knows better what it cut out of it.
+        let mut picks: Vec<Option<usize>> = self.panels.iter().map(|p| known.iter().rposition(|k| p.region.contains(k.1))).collect();
+        // A name whose point lies in a window, or in such a part, belongs to the panel around it.
+        for (p, i) in self.panels.iter().zip(0..) {
+            if picks[i].is_none() {
+                let b = BBox::of(p.region.outer.iter().copied());
+                picks[i] = (0..known.len()).find(|k| b.contains(known[*k].1) && !picks.contains(&Some(*k)));
+            }
+        }
         let mut list: Vec<(String, P2)> = Vec::new();
         for (i, p) in self.panels.iter().enumerate() {
-            let b = tayya_geom::BBox::of(p.region.outer.iter().copied());
-            let name = known.iter().find(|k| p.region.contains(k.1)).map(|k| k.0.clone()).unwrap_or_else(|| {
+            let b = BBox::of(p.region.outer.iter().copied());
+            let name = picks[i].map(|k| known[k].0.clone()).unwrap_or_else(|| {
                 let kind = if roots.contains(&i) {
                     "Base"
                 } else if p.area < base_area(self, p.piece) * 0.3 {

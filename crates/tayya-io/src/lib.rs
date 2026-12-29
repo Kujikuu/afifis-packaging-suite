@@ -18,6 +18,7 @@ mod guess;
 mod hpgl;
 mod nc_in;
 pub mod page_look;
+pub mod pdf_3d;
 mod pdf_file;
 mod pdf_in;
 mod pdf_out;

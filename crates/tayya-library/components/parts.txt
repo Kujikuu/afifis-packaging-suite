@@ -849,6 +849,7 @@ open: M c-t SR H c+t
 cut: M c-t 0 V SR L c-t+3 g r=2 H c+t-3 r=2 L c+t SR V 0
 panel W*0.1 SR/2 Wall top
 panel W*0.9 SR/2 Wall top
+panel W/2 SR/2 Outer wall
 ===
 component stack_notch
 title Stacking notch

@@ -159,6 +159,18 @@ pub fn opened(s: &Structure, setup: &Setup, closed: &Angles, body: &Mesh, t: f64
     any.then_some(out)
 }
 
+/// How far a small picture folds the box, from 0 to 1. Closed boxes all look alike, so those with
+/// flaps that close stay a little open, and show how their ends work. `closed` is the finished box.
+pub fn telling(s: &Structure, setup: &Setup, closed: &Angles, body: &Mesh) -> f64 {
+    const CLOSING: [&str; 7] = ["Tuck flap", "Lid front", "Lid ear", "Tongue", "Outer seal flap", "Outer flap", "Lid flap"];
+    let closes = s.pieces == 1 && s.panels.iter().any(|p| CLOSING.iter().any(|c| p.name.starts_with(c)));
+    if closes && opened(s, setup, closed, body, 0.0).is_some() {
+        0.9
+    } else {
+        1.0
+    }
+}
+
 /// Every piece on its own.
 pub fn pieces(mesh: &Mesh, piece_of: &[usize]) -> Vec<Mesh> {
     let last = piece_of.iter().copied().max().unwrap_or(0);

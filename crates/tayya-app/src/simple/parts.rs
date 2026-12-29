@@ -44,7 +44,7 @@ fn back(ui: &mut Ui) -> bool {
 pub fn has_sizes(d: &mut Doc, id: u32) -> bool {
     let name = d.project.one_up(d.active).and_then(|o| o.instances.iter().find(|i| i.id == id)).map(|i| i.component.clone());
     let Some(def) = name.and_then(|n| d.component(&n)) else { return false };
-    let main = |n: &str| d.project.params.get(n).is_some_and(|r| r.group == "Main");
+    let main = |n: &str| d.table().get(n).is_some_and(|r| r.group == "Main");
     def.params.iter().any(|p| shown(&def, p) && !main(&p.name))
 }
 
@@ -67,7 +67,7 @@ fn part(ui: &mut Ui, d: &mut Doc, id: u32) -> bool {
     for p in def.params.iter().filter(|p| shown(&def, p)) {
         let Some(v) = now.get(&p.name).copied() else { continue };
         // The three sizes of the box itself belong to the whole box.
-        if d.project.params.get(&p.name).is_some_and(|r| r.group == "Main") {
+        if d.table().get(&p.name).is_some_and(|r| r.group == "Main") {
             continue;
         }
         any = true;

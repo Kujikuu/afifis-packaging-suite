@@ -1432,3 +1432,899 @@ Triangular mailing tube
 أنبوب شحن مثلث
 Tuck top with tongue lock
 غطاء بلسان إغلاق وقفل لسان
+Sets
+أطقم جاهزة
+Shipping carton with 12 boxes
+كرتونة شحن بداخلها 12 علبة
+Type the size of one box and how many there are. The carton follows.
+اكتب مقاس العلبة الواحدة وعدد العلب، ويتبعها مقاس الكرتونة.
+Shelf tray with 10 boxes
+صينية رف عليها 10 علب
+Type the size of one box and how many there are. The tray follows.
+اكتب مقاس العلبة الواحدة وعدد العلب، ويتبعها مقاس الصينية.
+Counter display with 12 boxes
+ستاند كاونتر عليه 12 علبة
+Type the size of one box and how many there are. The display follows.
+اكتب مقاس العلبة الواحدة وعدد العلب، ويتبعها مقاس الستاند.
+Gift box with a jar in a platform
+علبة هدايا وبرطمان في منصة
+The platform holds the jar in the middle. Both follow the size of the box.
+تثبّت المنصة البرطمان في المنتصف، وكلاهما يتبع مقاس العلبة.
+Mailer with two boxes on a raised floor
+علبة شحن بعلبتين فوق قاع مرتفع
+The raised floor keeps the boxes away from the bottom of the mailer.
+يبعد القاع المرتفع العلب عن أسفل علبة الشحن.
+Pallet with cartons
+باليت عليها كراتين
+The cartons share the pallet evenly. The sheet between them and the pallet is the first drawing.
+تتوزع الكراتين على الباليت بالتساوي، والرسم الأول هو الفرخ الفاصل بينها وبين الباليت.
+Length of one box
+طول العلبة الواحدة
+Width of one box
+عرض العلبة الواحدة
+Height of one box
+ارتفاع العلبة الواحدة
+Number in length
+العدد بالطول
+Number in width
+العدد بالعرض
+Number of layers
+عدد الطبقات
+Diameter of the jar
+قطر البرطمان
+Height of the jar
+ارتفاع البرطمان
+Height of the raised floor
+ارتفاع القاع المرتفع
+Length of the pallet
+طول الباليت
+Width of the pallet
+عرض الباليت
+Height of a carton
+ارتفاع الكرتونة
+Platform
+منصة
+Jar
+برطمان
+Raised floor
+قاع مرتفع
+Pallet
+باليت
+Carton
+كرتونة
+A narrower end with a hole for a string, as on luggage tags.
+طرف أضيق بثقب للخيط، كما في بطاقات الحقائب.
+A perforated corner at the bottom. When it is torn out, the goods come out one by one.
+ركن سفلي ببيرفوريشن. بعد نزعه تخرج البضاعة قطعة بعد قطعة.
+A row of upright slots that let steam or air out. Attach it to the top edge of a panel.
+صف فتحات رأسية يخرج منها البخار أو الهواء. ثبّته على الحافة العليا لأحد الأوجه.
+Air slot distance from the edge
+بُعد فتحات التهوية عن الحافة
+Air slot height
+ارتفاع فتحة التهوية
+Air slot width
+عرض فتحة التهوية
+Air slots
+فتحات تهوية
+Air slots in the sides
+فتحات تهوية في الجوانب
+Bag for warm food
+كيس للطعام الساخن
+air slots in the front
+فتحات تهوية في الواجهة
+Bag with a flap
+حقيبة ورقية بلسان
+Bag with a pointed flap over the front
+حقيبة ورقية بلسان مدبب فوق الواجهة
+Bag with a pointed flap
+حقيبة ورقية بلسان مدبب
+Bag with cord handles
+حقيبة ورقية بمقابض من الحبل
+heart window
+نافذة على شكل قلب
+round window
+نافذة دائرية
+Bag with cord holes
+حقيبة ورقية بثقوب للحبل
+Bag with cut-out handles
+حقيبة ورقية بفتحات لليد
+oval window
+نافذة بيضاوية
+Band around a jar
+حزام حول برطمان
+seal over the lid
+يمر فوق الغطاء
+Belly band with a round window
+حزام ورقي بنافذة دائرية
+Belly band with a tear strip
+حزام ورقي بشريط نزع
+Bin with a crash-lock bottom
+سلة عرض بقاع كراش لوك
+Bin with a crash-lock bottom and a lowered front
+سلة عرض بقاع كراش لوك ووجه أمامي منخفض
+Bin with a crash-lock bottom and a round header
+سلة عرض بقاع كراش لوك وهيدر دائري
+Bin with a slotted bottom
+سلة عرض بقاع مشقوق
+Bin with a snap-lock bottom and a header
+سلة عرض بقاع سناب لوك وهيدر
+Bin with a tuck lid and a round opening
+سلة بغطاء بلسان إغلاق وفتحة دائرية
+Bin with a window in the front
+سلة عرض بنافذة أمامية
+Bin with hand holes
+سلة عرض بفتحات لليد
+Blister card with a doubled lower edge
+كارت بليستر بحافة سفلية مزدوجة
+Blister card with a round window
+كارت بليستر بنافذة دائرية
+Bookmark that folds over the page
+فاصل كتب ينطوي فوق الصفحة
+Bookmark with a round end and a hole
+فاصل كتب بطرف دائري وثقب
+eight cells
+ثماني خانات
+fifteen cells
+خمس عشرة خانة
+twenty cells
+عشرون خانة
+twenty-four cells
+أربع وعشرون خانة
+Bottle shipper for one bottle
+كرتونة شحن لزجاجة واحدة
+Box for one bottle
+علبة لزجاجة واحدة
+neck through the lid
+الرقبة تخرج من الغطاء
+tall window
+نافذة طويلة
+Box for under a bed
+علبة تخزين تحت السرير
+folds shut at the top
+تُغلق بالطي من الأعلى
+lid with a heart window
+غطاء بنافذة على شكل قلب
+lid with a round window
+غطاء بنافذة دائرية
+pointed flap over the front
+لسان مدبب فوق الواجهة
+two lids that meet
+غطاءان يلتقيان
+Box with hollow side walls
+علبة بجوانب مفرغة
+Bread bag with a tall window
+كيس خبز بنافذة طويلة
+Bucket with a cord and a round window
+دلو بحبل ونافذة دائرية
+Bucket with hand holes
+دلو بفتحات لليد
+Cake slice board with a handle
+قاعدة لقطعة كيك بمقبض
+Card for a necklace
+كارت لسلسلة
+Card for hair clips
+كارت لدبابيس الشعر
+Card that holds a tube or a pen in two slits
+كارت يثبّت أنبوبًا أو قلمًا في شقين
+Card that stands with two wings
+كارت قائم بجناحين
+Card with a pocket below
+كارت بجيب سفلي
+Card with a reply card
+كارت مع كارت للرد
+Card with three coupons
+كارت بثلاثة كوبونات
+Card with three panels
+كارت بثلاثة أوجه
+window with a round top
+نافذة بقمة دائرية
+Cash envelope with a round flap
+ظرف نقود بلسان دائري
+Ceiling cube with holes for a cord
+مكعب سقف بثقوب للحبل
+Ceiling sign with a fold at the top
+لافتة سقف بثنية علوية
+Ceiling sign
+لافتة سقف
+folded in half
+مطوية من المنتصف
+Chocolate box
+علبة شوكولاتة
+lid with two flaps
+غطاء بلسانين
+Coin slot
+فتحة عملات
+Coin slot in the lid
+فتحة عملات في الغطاء
+Collar for a jar lid
+طوق لغطاء برطمان
+Column with eight sides
+عمود بثمانية أضلاع
+Column with five sides
+عمود بخمسة أضلاع
+Corner post with a folded core
+عمود ركن بقلب مطوي
+Cradle with two walls and round openings
+حامل بجدارين وفتحات دائرية
+Cross in carton
+فاصل متقاطع من الكرتون
+handles on both sides
+مقابض من الجانبين
+Cup tray with feet turned in
+صينية أكواب بأرجل مثنية إلى الداخل
+Cup tray
+صينية أكواب
+DH1 is the size of the holes.
+DH1 مقاس الثقوب.
+DM is the room for one piece, ND its hole, HI the height of the insert.
+DM المساحة لكل قطعة، وND ثقبها، وHI ارتفاع الحشوة.
+Display cube
+مكعب عرض
+Divider shaped like an H
+فاصل على شكل حرف H
+Document box with a window for a label
+علبة مستندات بنافذة للملصق
+Document wallet with a tuck flap
+محفظة مستندات بلسان إغلاق
+Donut box
+علبة دونات
+long
+طويلة
+with a window
+بنافذة
+Double wall that stands by itself
+جدار مزدوج يقف وحده
+sleeve closed at the back
+سليف مغلق من الخلف
+sleeve with a heart window
+سليف بنافذة على شكل قلب
+sleeve with a round window
+سليف بنافذة دائرية
+Edge protector in the shape of a U
+واقي حواف على شكل حرف U
+Edge protector in the shape of an L
+واقي حواف على شكل حرف L
+Egg box for six
+علبة لست بيضات
+with a lid
+بغطاء
+Egg box for ten
+علبة لعشر بيضات
+Egg tray for twelve
+صينية لاثنتي عشرة بيضة
+Eight-sided bin with a header
+سلة بثمانية جوانب وهيدر
+Eight-sided prism with a window
+منشور بثمانية أضلاع ونافذة
+Envelope with a heart window
+ظرف بنافذة على شكل قلب
+Envelope with a reply card on the flap
+ظرف بكارت رد على اللسان
+Envelope with a seam in the middle
+ظرف بلحام في المنتصف
+Envelope with a seam in the middle and a window
+ظرف بلحام في المنتصف ونافذة
+square flap
+لسان مربع
+Envelope with a string closure
+ظرف يُغلق بخيط
+Envelope with a window across the front
+ظرف بنافذة بعرض الواجهة
+Fish and chips tray
+صينية سمك وبطاطس
+high back
+ظهر عالٍ
+Five-sided bin
+سلة بخمسة جوانب
+Five-sided prism with a window
+منشور بخمسة أضلاع ونافذة
+Flat bag with a hanging hole
+كيس مسطح بثقب تعليق
+Flat bag with a heart window
+كيس مسطح بنافذة على شكل قلب
+Flat bag with a round window
+كيس مسطح بنافذة دائرية
+Flat bag with a square flap
+كيس مسطح بلسان مربع
+Flat bag with a tear strip below the flap
+كيس مسطح بشريط نزع تحت اللسان
+Flat bag with a thumb cut
+كيس مسطح بقصة إبهام
+Flat bag with a window
+كيس مسطح بنافذة
+Flat mailer for a picture
+علبة شحن مسطحة للوحة
+double layers
+طبقات مزدوجة
+Flower tray with holes for pots
+صينية زهور بثقوب للأصص
+Folder for an elastic band
+فولدر يُغلق بشريط مطاطي
+Folder with a round window and a pocket
+فولدر بنافذة دائرية وجيب
+Folder with a spine and a closing flap
+فولدر بكعب ولسان إغلاق
+Folder with a window and a pocket
+فولدر بنافذة وجيب
+Four-sided cut-off pyramid with a window
+هرم مقطوع بأربعة أضلاع ونافذة
+Frame with four walls
+إطار بأربعة جدران
+Fruit punnet with round holes
+سلة فاكهة صغيرة بثقوب دائرية
+Fruit punnet
+سلة فاكهة صغيرة
+Fruit tray with air slots
+صينية فاكهة بفتحات تهوية
+Fruit tray with air slots and a lid
+صينية فاكهة بفتحات تهوية وغطاء
+Fruit tray with high ends and hand holes
+صينية فاكهة بنهايات عالية وفتحات لليد
+Greeting card with a heart window
+كارت معايدة بنافذة على شكل قلب
+Greeting card with a round window
+كارت معايدة بنافذة دائرية
+Greeting card with a window with a round top
+كارت معايدة بنافذة ذات قمة دائرية
+Greeting card with an oval window
+كارت معايدة بنافذة بيضاوية
+Grid in carton
+شبكة فواصل من الكرتون
+sixteen cells
+ست عشرة خانة
+HB is the height of the tray and of the lid.
+HB ارتفاع الصينية والغطاء.
+Hang tag with a heart window
+تيكت معلق بنافذة على شكل قلب
+Hang tag with a narrower end
+تيكت معلق بطرف أضيق
+Hang tag with a price that tears off
+تيكت معلق بسعر قابل للنزع
+Hang tag with a round end
+تيكت معلق بطرف دائري
+folded at the top
+مطوي من الأعلى
+Header card with a window
+كارت علوي بنافذة
+Header card with an outline above the hook
+كارت علوي بحدود دائرية فوق الخطاف
+Heart distance from the edge
+بُعد القلب عن الحافة
+Heart width
+عرض القلب
+Heart window
+نافذة على شكل قلب
+Heart window in the front
+نافذة على شكل قلب في الواجهة
+Height of the tag end
+ارتفاع طرف التيكت
+Holder for a phone
+حامل هاتف
+Holder for a round tin
+حامل لعلبة معدنية دائرية
+holes above and below
+ثقوب من الأعلى والأسفل
+Holder for business cards
+حامل كروت شخصية
+Holder for one leaflet and business cards
+حامل فلاير وكروت شخصية
+Hot dog tray
+صينية هوت دوج
+Invitation with a gate fold and a pocket
+دعوة بمصراعين وجيب
+Invitation
+دعوة
+four flaps over each other
+أربعة ألسنة بعضها فوق بعض
+LH0 is the height of the lid, HI of what lies in the base.
+LH0 ارتفاع الغطاء، وHI ارتفاع ما بداخل القاعدة.
+Laundry box with air slots
+علبة غسيل بفتحات تهوية
+Leaflet holder with a round header
+حامل فلايرات بهيدر دائري
+Leaflet holder with a thumb cut
+حامل فلايرات بقصة إبهام
+Leaflet holder with a window with a round top
+حامل فلايرات بنافذة ذات قمة دائرية
+Leaflet with five panels
+مطوية بخمسة أوجه
+Leaflet with a gate fold
+مطوية بمصراعين
+Leaflet with short panels
+مطوية بأوجه قصيرة
+each a step longer
+كل وجه أطول من سابقه
+Leaflet with six panels
+مطوية بستة أوجه
+Letter that is its own envelope
+خطاب يعمل كظرف
+folded in three
+مطوي على ثلاثة
+Letter with a reply card that tears off
+خطاب بكارت رد قابل للنزع
+Lid and base with a frame
+غطاء وقاعدة بإطار داخلي
+Lid and base with a platform for a card
+غطاء وقاعدة بمنصة لكارت
+Lid and base with a platform for one jar
+غطاء وقاعدة بمنصة لبرطمان واحد
+Lid and base with a raised floor
+غطاء وقاعدة بأرضية مرتفعة
+Lid and base with a tray that lifts out
+غطاء وقاعدة بصينية تُرفع
+divider inside
+فاصل بالداخل
+neck inside
+رقبة بالداخل
+platform with holes
+منصة بثقوب
+lid with thumb cuts
+غطاء بقصات للإبهام
+Lid with a heart window
+غطاء بنافذة على شكل قلب
+Lid with a pointed flap over the front
+غطاء بلسان مدبب فوق الواجهة
+Lid with a round window
+غطاء بنافذة دائرية
+Lid with an oval window
+غطاء بنافذة بيضاوية
+Liner for four sides
+بطانة لأربعة جوانب
+Liner for three sides
+بطانة لثلاثة جوانب
+Low tray that lifts out
+صينية منخفضة تُرفع
+with two handles
+بمقبضين
+Lunch box with a handle on the lid
+علبة وجبات بمقبض على الغطاء
+Macaron drawer
+درج ماكرون
+Mailer for a laptop
+علبة شحن للابتوب
+high cushions
+وسائد عالية
+Mailer with a coin slot
+علبة شحن بفتحة عملات
+Mailer with a handle strap in the lid
+علبة شحن بمقبض شريطي في الغطاء
+Mailer with a heart window
+علبة شحن بنافذة على شكل قلب
+Mailer with a platform for jars
+علبة شحن بمنصة للبرطمانات
+Mailer with a raised floor
+علبة شحن بأرضية مرتفعة
+Mailer with a round window
+علبة شحن بنافذة دائرية
+Mailer with a tear-out opening in the lid
+علبة شحن بفتحة قابلة للنزع في الغطاء
+Mailer with a tray inside
+علبة شحن بصينية داخلية
+Mailer with air slots in the lid
+علبة شحن بفتحات تهوية في الغطاء
+Mailer with cells
+علبة شحن بخانات
+Mailer with cushions at both ends
+علبة شحن بوسائد في الطرفين
+Mailer with thick sides and a tear strip
+ظرف شحن بجوانب سميكة وشريط نزع
+Mailer with thick sides and a window
+ظرف شحن بجوانب سميكة ونافذة
+Mailer with thick sides
+ظرف شحن بجوانب سميكة
+Mailer with two lids that meet
+علبة شحن بغطاءين يلتقيان
+Meal box with a round window
+علبة وجبات بنافذة دائرية
+Meal box with air slots in the lid
+علبة وجبات بفتحات تهوية في الغطاء
+Menu with three panels and corner slits
+منيو بثلاثة أوجه وشقوق في الأركان
+Moving box with a window for a label
+كرتونة نقل أثاث بنافذة للملصق
+Mushroom tray with a rim turned in
+صينية فطر بحافة مثنية إلى الداخل
+Nacho tray with a place for a dip
+صينية ناتشوز بمكان للصوص
+Neck carrier for four bottles in a square
+حامل رقاب لأربع زجاجات في مربع
+open sides
+جوانب مفتوحة
+with a hand hole
+بفتحة لليد
+Noodle box with a heart window
+علبة نودلز بنافذة على شكل قلب
+Noodle box with air slots
+علبة نودلز بفتحات تهوية
+One perforated line from side to side, for tickets, coupons and reply cards.
+خط بيرفوريشن واحد من جانب إلى جانب، للتذاكر والكوبونات وكروت الرد.
+One window that starts in a panel and goes on in the lid that hangs on it.
+نافذة واحدة تبدأ في أحد الأوجه وتمتد إلى الغطاء المتصل به.
+Open bag
+حقيبة ورقية مفتوحة
+Oval window
+نافذة بيضاوية
+Oval window in the front
+نافذة بيضاوية في الواجهة
+Pallet sleeve
+سليف باليت
+Pallet sleeve with a door
+سليف باليت بباب
+Pallet tray that stacks
+صينية باليت قابلة للرص
+Pallet tray with a low front and hand holes
+صينية باليت بوجه أمامي منخفض وفتحات لليد
+Pallet tray with double walls
+صينية باليت بجدران مزدوجة
+Perforated line
+خط بيرفوريشن
+Perforated line distance from the edge
+بُعد خط البيرفوريشن عن الحافة
+Photo board with a hole for the face
+لوحة تصوير بفتحة للوجه
+Photo strip that folds
+شريط صور مطوي
+five pictures
+خمس صور
+Pillow pack with a hanging hole
+علبة وسادة بثقب تعليق
+Pillow pack with a heart window
+علبة وسادة بنافذة على شكل قلب
+Pillow pack with a round window
+علبة وسادة بنافذة دائرية
+Pillow pack with an oval window
+علبة وسادة بنافذة بيضاوية
+Pizza box for half a pizza
+علبة لنصف بيتزا
+Pizza box with a heart window
+علبة بيتزا بنافذة على شكل قلب
+Pizza box with air slots at the back
+علبة بيتزا بفتحات تهوية خلفية
+Plant box with air slots and a window
+علبة نبات بفتحات تهوية ونافذة
+Platform for four jars
+منصة لأربعة برطمانات
+Platform for nine chocolates
+منصة لتسع قطع شوكولاتة
+Platform for two jars
+منصة لبرطمانين
+Platform with a coin slot
+منصة بفتحة عملات
+Platform with a handle strap
+منصة بمقبض شريطي
+Platform with a heart opening
+منصة بفتحة على شكل قلب
+Platform with an oval opening
+منصة بفتحة بيضاوية
+Platform with one square opening
+منصة بفتحة مربعة واحدة
+Pop-up card with a stage
+كارت مجسم بمسرح
+Pop-up card with five towers
+كارت مجسم بخمسة أبراج
+Pop-up card with two steps
+كارت مجسم بدرجتين
+Popcorn box with a low front
+علبة فشار بوجه أمامي منخفض
+Price rail with a pocket
+شريط أسعار بجيب
+Round window in the front
+نافذة دائرية في الواجهة
+Screen with four boards
+حاجز بأربع لوحات
+Screen with four panels
+حاجز بأربعة أوجه
+Screen with three boards
+حاجز بثلاث لوحات
+Screen with windows with round tops
+حاجز بنوافذ ذات قمم دائرية
+Seed packet with a window
+كيس بذور بنافذة
+Shelf bin with a finger hole and a label window
+درج رف بفتحة للإصبع ونافذة للملصق
+Shelf bin with a low front
+درج رف بوجه أمامي منخفض
+Shelf bin with double side walls
+درج رف بجوانب مزدوجة
+Shelf divider
+فاصل رف
+Shelf divider with a flag at the front
+فاصل رف بلافتة أمامية
+Shelf talker with a round end
+كارت رف بطرف دائري
+Shelf talker with a window
+كارت رف بنافذة
+Shelf tray with a rim and stacking tabs
+صينية رف ببروزات للرص
+Shelf tray with a thumb cut in the front
+صينية رف بقصة إبهام في الواجهة
+Shelf tray with a window in the front
+صينية رف بنافذة في الواجهة
+Shelf tray with locking corners
+صينية رف بأركان قفل
+Shelf tray with slanted sides
+صينية رف بجوانب مائلة مستقيمة
+Shelf tray with stepped sides
+صينية رف بجوانب مدرجة
+Shelf tray with webbed corners
+صينية رف بأركان متصلة
+Sign with a round top and a box foot
+لافتة بقمة دائرية وقاعدة صندوقية
+Six-sided bin with a round header
+سلة بستة جوانب وهيدر دائري
+Six-sided cut-off pyramid with a window
+هرم مقطوع بستة أضلاع ونافذة
+air slots in the sides
+فتحات تهوية في الجوانب
+open at the bottom
+مفتوح من الأسفل
+with a tear strip
+بشريط نزع
+thumb cut at the other
+وقصة إبهام في الطرف الآخر
+Sleeve for papers with a thumb cut
+سليف أوراق بقصة إبهام
+Sleeve that opens with a perforated line
+سليف يُفتح بخط بيرفوريشن
+Sleeve with a coin slot
+سليف بفتحة عملات
+Sleeve with a handle strap
+سليف بمقبض شريطي
+Sleeve with a header and a hanging hole
+سليف بهيدر وثقب تعليق
+Sleeve with a heart window
+سليف بنافذة على شكل قلب
+Sleeve with a round window
+سليف بنافذة دائرية
+Sleeve with a tear-out opening
+سليف بفتحة قابلة للنزع
+Sleeve with a window
+سليف بنافذة
+Sleeve with a window with a round top
+سليف بنافذة ذات قمة دائرية
+Sleeve with air slots in the sides
+سليف بفتحات تهوية في الجوانب
+Sleeve with an oval window
+سليف بنافذة بيضاوية
+Sleeve with ends turned in
+سليف بأطراف مثنية إلى الداخل
+Sleeve with five sides
+سليف بخمسة جوانب
+like a house
+على شكل بيت
+Sleeve with six sides
+سليف بستة جوانب
+Sleeve with three sides
+سليف بثلاثة جوانب
+Slot distance from the fold
+بُعد الفتحة عن الثنية
+Slot for coins or cards in the middle of a lid. Attach it to the fold of the lid.
+فتحة للعملات أو الكروت في منتصف الغطاء. ثبّتها على ثنية الغطاء.
+Slot length
+طول الفتحة
+Soap band with a window
+حزام صابونة بنافذة
+Splits into two boxes
+تنقسم إلى علبتين
+Standing board with folded sides and a window
+لوحة قائمة بجوانب مطوية ونافذة
+Storage box with a full depth lid
+علبة تخزين بغطاء كامل العمق
+Storage box with a hinged lid and hand holes
+علبة تخزين بغطاء بمفصلة وفتحات لليد
+Storage box with a lid and a window for a label
+علبة تخزين بغطاء ونافذة للملصق
+round window in the lid
+نافذة دائرية في الغطاء
+Storage drawer with a thumb cut
+درج تخزين بقصة إبهام
+in a sleeve
+في سليف
+Storage drawer with a window
+درج تخزين بنافذة
+Strap handle in the lid
+مقبض شريطي في الغطاء
+Strip of vouchers that tear off
+شريط قسائم قابلة للنزع
+Sushi tray with a sleeve
+صينية سوشي بسليف
+Sushi tray with low walls and a rim
+صينية سوشي بجدران منخفضة وحافة
+Table cube for a menu
+مكعب طاولة للمنيو
+Table front with two sides
+واجهة طاولة بجانبين
+Table pyramid with three sides
+هرم طاولة بثلاثة جوانب
+Tag end with a hole
+طرف تيكت بثقب
+Tall lid and base for a bottle
+غطاء وقاعدة عالية لزجاجة
+Tall lid and base for a candle
+غطاء وقاعدة عالية لشمعة
+Tear-out corner
+ركن قابل للنزع
+Tear-out corner at the bottom
+ركن سفلي قابل للنزع
+Television box
+كرتونة تلفزيون
+flat and wide
+مسطحة وعريضة
+Ten sides
+عشرة أضلاع
+Ten-sided cup
+كوب بعشرة أضلاع
+Ten-sided cut-off pyramid
+هرم مقطوع بعشرة أضلاع
+Ten-sided prism
+منشور بعشرة أضلاع
+Ten-sided pyramid
+هرم بعشرة أضلاع
+Tent card with a window
+كارت هرمي بنافذة
+The neck is a third part. It is glued into the base and guides the lid.
+الرقبة قطعة ثالثة تُلصق داخل القاعدة وتوجّه الغطاء.
+The string goes around two buttons, or an elastic band goes through.
+يلتف الخيط حول زرين، أو يمر شريط مطاطي من الثقبين.
+Three-sided bin with a header
+سلة بثلاثة جوانب وهيدر
+Thumb cut in the front
+قصة إبهام في الواجهة
+Ticket with a stub that tears off
+تذكرة بكعب قابل للنزع
+Toy box with round windows and hand holes
+علبة ألعاب بنوافذ دائرية وفتحات لليد
+Tuck end with a carry handle
+إغلاق بلسان مع مقبض للحمل
+Twelve-sided cut-off pyramid
+هرم مقطوع باثني عشر ضلعًا
+Twelve-sided pyramid
+هرم باثني عشر ضلعًا
+Two bases on each other and a lid
+قاعدتان إحداهما فوق الأخرى وغطاء
+Two holes for a string
+ثقبان للخيط
+Vegetable crate with hand holes
+قفص خضار بفتحات لليد
+double long walls
+جدران طويلة مزدوجة
+Wall with two wings
+جدار بجناحين
+Wallet with two pockets
+محفظة بجيبين
+Window depth in the lid
+عمق النافذة في الغطاء
+Window depth in the panel
+عمق النافذة في الوجه
+Window in the lid
+نافذة في الغطاء
+Window in the shape of a heart, for gifts and sweets.
+نافذة على شكل قلب للهدايا والحلوى.
+Window in the shape of an egg lying in the middle of a panel.
+نافذة بيضاوية أفقية في منتصف الوجه.
+Window like a gate: straight at the bottom and round at the top.
+نافذة كالبوابة: مستقيمة من الأسفل ودائرية من الأعلى.
+Window over an edge
+نافذة فوق حافة
+Window over the front and the lid
+نافذة ممتدة على الواجهة والغطاء
+Window with a round top
+نافذة بقمة دائرية
+Window with a round top in the front
+نافذة بقمة دائرية في الواجهة
+Wrap for a sandwich with a tear strip
+غلاف ساندويتش بشريط نزع
+Wrap for a sandwich
+غلاف ساندويتش
+Wrap for one book
+غلاف لكتاب واحد
+folds from four sides
+يُطوى من أربع جهات
+Wrap with a tear strip across the top
+غلاف بشريط نزع أعلى العلبة
+seven cells
+سبع خانات
+Disc case with four panels
+حافظة أسطوانة بأربعة أوجه
+Distance between the holes
+المسافة بين الثقوب
+Distance between the rows
+المسافة بين الصفوف
+Distance between the slits
+المسافة بين الشقوق
+Folder with double panels
+فولدر بأوجه مزدوجة
+Folder with four panels
+فولدر بأربعة أوجه
+Hang tag with three panels
+تيكت معلق بثلاثة أوجه
+Opening distance from the bottom
+بُعد الفتحة عن الأسفل
+Opening in the first panel
+عرض الفتحة في الوجه الأول
+Opening in the second panel
+عرض الفتحة في الوجه الثاني
+Screen with three panels
+حاجز بثلاثة أوجه
+Strip with {} panels
+شريط مطوي، عدد الأوجه {}
+Height of the lid
+ارتفاع الغطاء
+Height of the base
+ارتفاع القاعدة
+Height of the body
+ارتفاع الجسم
+Height of the header
+ارتفاع الهيدر
+Height of the back
+ارتفاع الظهر
+Height of the handle
+ارتفاع اليد
+Height of the platform
+ارتفاع الأرضية
+Height of the upper platform
+ارتفاع الأرضية العليا
+Height of the lower platform
+ارتفاع الأرضية السفلى
+Height of the foot
+ارتفاع القدم
+Height of the edges
+ارتفاع الحواف
+Height of the ends
+ارتفاع الطرفين
+Height of the runners
+ارتفاع العوارض
+Width of the runners
+عرض العوارض
+Height of a step
+ارتفاع الدرجة
+Height of the shelf edges
+ارتفاع حواف الرفوف
+Depth of one pocket
+عمق الجيب الواحد
+Width of the posts
+عرض الأعمدة
+Height of the pocket
+ارتفاع الجيب
+Depth of the pen tray
+عمق مكان الأقلام
+Width of one panel
+عرض الوجه الواحد
+Width of the hollow walls
+عرض الجدران المفرغة
+Width of one cell
+عرض الخانة الواحدة
+Depth of the foot
+عمق القدم
+Height of the closing flap
+ارتفاع لسان الإغلاق
+Thickness of the spine
+سمك الكعب
+Overlap of the flaps
+تداخل الألسنة
+Width of the glue flap
+عرض لسان اللصق
+Length of the folded ends
+طول الطرفين المطويين
+Depth of the sunken top
+عمق السطح الغاطس
+Side of a groove
+ضلع المجرى
+Bottom of a groove
+قاع المجرى
+Size of the holes
+مقاس الفتحات
+Number in a row
+العدد في الصف
+Number of rows
+عدد الصفوف
+Thickness of the grey board
+سمك الكرتون الرمادي
+Paper turned in at the edges
+الورق المطوي حول الحواف
+Width of one item
+عرض القطعة الواحدة
+Height of one item
+ارتفاع القطعة الواحدة
+Details
+تفاصيل

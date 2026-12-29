@@ -4,7 +4,7 @@ use crate::command::Cmd;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
-use tayya_model::{Material, Sheet};
+use tayya_model::{Machine, Material, Sheet};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -33,6 +33,10 @@ pub struct Prefs {
     /// Boards and sheets added to the built-in ones.
     pub materials: Vec<Material>,
     pub sheets: Vec<Sheet>,
+    /// Machines with limits of their own. They stand in for the built-in ones of the same name.
+    pub machines: Vec<Machine>,
+    /// The one that new boxes have to run on.
+    pub machine: Option<Machine>,
     pub last_material: Option<Material>,
     /// Sheet that the easy view lays a new box out on.
     pub last_sheet: String,
@@ -68,6 +72,8 @@ impl Default for Prefs {
             recent: vec![],
             materials: vec![],
             sheets: vec![],
+            machines: vec![],
+            machine: None,
             last_material: None,
             last_sheet: String::new(),
             prices: BTreeMap::new(),
@@ -161,6 +167,16 @@ impl Prefs {
     pub fn all_sheets(&self) -> Vec<Sheet> {
         let mut v = self.sheets.clone();
         v.extend(tayya_library::sheets());
+        v
+    }
+    /// What is printed on, without the paper formats of a plotter.
+    pub fn press_sheets(&self, machine: Option<&Machine>) -> Vec<Sheet> {
+        let all = self.all_sheets().into_iter().filter(|s| !s.name.starts_with(['A', 'B'])).collect();
+        tayya_produce::for_machine(all, machine)
+    }
+    pub fn all_machines(&self) -> Vec<Machine> {
+        let mut v = self.machines.clone();
+        v.extend(tayya_library::machines().into_iter().filter(|m| self.machines.iter().all(|o| o.name != m.name)));
         v
     }
 }

@@ -97,6 +97,7 @@ pub fn show(app: &mut App, ui: &mut Ui) {
     app.mouse = pick.map(|p| p.p);
 
     // Drawing.
+    let glue = doc.project.one_up(id).is_some_and(|o| o.show_glue).then(|| doc.glue(id));
     let brush = Brush { p: &p, s: screen, project: &doc.project, dark, weight: 1.0 };
     let seen = screen.seen().grow(screen.mm(20.0));
     let page = derived.page;
@@ -121,7 +122,7 @@ pub fn show(app: &mut App, ui: &mut Ui) {
         if let (Geom::Dim(d), true, true) = (&o.geom, simple && editable, o.is_generated()) {
             // The easy view shows only the main sizes, by their names.
             let shown = |r: &&tayya_model::Param| r.name == d.label && r.group == "Main" && app.simple.step == crate::simple::Step::Size;
-            let Some(row) = doc.project.params.rows.iter().find(shown) else { continue };
+            let Some(row) = doc.table().rows.iter().find(shown) else { continue };
             let value = tayya_model::expr::show(d.shape(1.0).value, 2);
             plain = Some(Object { geom: Geom::Dim(tayya_model::Dim { label: format!("{} {value}", tr(&row.note)), ..d.clone() }), ..o.clone() });
         }
@@ -143,6 +144,15 @@ pub fn show(app: &mut App, ui: &mut Ui) {
             Look::Normal
         };
         brush.object(o, look, Some(&mut app.pictures));
+    }
+    if let Some(g) = &glue {
+        crate::glue::paint(&brush, g);
+    }
+    if let Some(w) = &derived.die {
+        // Rules with too little wood between them.
+        for t in &w.tight {
+            brush.line(t.line.iter().map(|p| screen.to(*p)).collect(), Stroke::new(7.0, c.warn.gamma_multiply(0.45)), &[]);
+        }
     }
     if let Some(plan) = &derived.plan {
         tool_path(&brush, plan, c);

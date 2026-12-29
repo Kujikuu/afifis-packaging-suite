@@ -250,6 +250,14 @@ pub fn build_in_parts(s: &Structure, setup: &Setup, angles: &Angles, t: f64, hid
             run += len;
         }
     }
+    for (i, a, b) in s.slits.iter().filter(|l| !hidden.contains(&s.panels[l.0].key)) {
+        let place = &m.places[*i];
+        for part in place.slice(&[*a, *b]) {
+            for z in [0.02, -t - 0.02] {
+                m.wires.push(Wire { a: place.at(part[0], z), b: place.at(part[1], z), fold: false, on: [*i, *i] });
+            }
+        }
+    }
     for (i, a, b) in &s.surface_lines {
         if !hidden.contains(&s.panels[*i].key) {
             let place = &m.places[*i];

@@ -1,4 +1,5 @@
 //! Folds designs and saves one picture with all of them: `cargo run --example boxes -- out.png [filter] [time 0..1]`
+//! Without a time, each one is as open as in the library.
 use std::collections::BTreeSet;
 use tayya_fold::{
     mesh::{build, Setup},
@@ -10,7 +11,7 @@ use tayya_model::{project::DefCache, Camera, Shading};
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let only = a.get(2).cloned().unwrap_or_default();
-    let when: f64 = a.get(3).and_then(|t| t.parse().ok()).unwrap_or(1.0);
+    let when: Option<f64> = a.get(3).and_then(|t| t.parse().ok());
     let list: Vec<_> = designs().iter().filter(|d| matches(&d.code, &only)).collect();
     let cols = (list.len() as f64).sqrt().ceil() as usize;
     let cell = if list.len() == 1 {
@@ -30,7 +31,10 @@ fn main() {
         s.describe(&ev);
         let phases = auto_phases(&s, &|i| s.panels[i].name.clone());
         let setup = Setup::new(&s, None);
-        let mesh = build(&s, &setup, &state_at(&phases, total_time(&phases) * when), m.real_thickness, &BTreeSet::new());
+        let at = |part: f64| state_at(&phases, total_time(&phases) * part);
+        let whole = build(&s, &setup, &at(1.0), m.real_thickness, &BTreeSet::new());
+        let when = when.unwrap_or_else(|| photo::telling(&s, &setup, &at(1.0), &whole));
+        let mesh = build(&s, &setup, &at(when), m.real_thickness, &BTreeSet::new());
         let t0 = std::time::Instant::now();
         let r = (mesh.max - mesh.min).len() / 2.0;
         let view = View::new(&Camera::default(), (mesh.min + mesh.max) * 0.5, r, cell as f64, cell as f64);

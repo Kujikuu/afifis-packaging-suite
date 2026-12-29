@@ -18,6 +18,15 @@ pub fn png(f: &Frame) -> Result<Vec<u8>, String> {
     Ok(out.into_inner())
 }
 
+/// Without a see-through background, because a JPEG has none.
+pub fn jpeg(f: &Frame) -> Result<Vec<u8>, String> {
+    let rgb: Vec<u8> = f.rgba.chunks_exact(4).flat_map(|c| [c[0], c[1], c[2]]).collect();
+    let mut out = Vec::new();
+    let mut e = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, 90);
+    e.encode(&rgb, f.w as u32, f.h as u32, image::ExtendedColorType::Rgb8).map_err(|e| e.to_string())?;
+    Ok(out)
+}
+
 /// Animated GIF. `frame` draws the picture for a moment between 0 and 1.
 pub fn gif(count: usize, delay_ms: u32, mut frame: impl FnMut(f64) -> Frame) -> Result<Vec<u8>, String> {
     use image::codecs::gif::{GifEncoder, Repeat};
@@ -240,6 +249,28 @@ pub fn glb(
         roots.push(nodes.len());
         nodes.push(json!({"name": format!("Product {}", i + 1), "mesh": meshes.len() - 1}));
         goods.push(*colour);
+    }
+    // Other boxes that stand in this one: all in one piece, with their own artwork.
+    let other = |t: &&crate::mesh::Tri| t.panel >= crate::goods::OTHERS;
+    if let (Some(m), Some((tree, _))) = (closed.filter(|m| m.tris.iter().any(|t| other(&t))), setup.trees.first()) {
+        let at = nodes[tree.root]["translation"].as_array().map(|v| [0, 1, 2].map(|k| v[k].as_f64().unwrap_or(0.0) / M)).unwrap_or_default();
+        let from = m.places[tree.root].pose.o;
+        let mut prims = Vec::new();
+        for (k, side) in [crate::Surface::Front, crate::Surface::Back, crate::Surface::Edge].into_iter().enumerate() {
+            let mine = || m.tris.iter().filter(other).filter(|t| t.surface == side);
+            if mine().next().is_none() {
+                continue;
+            }
+            let places: Vec<f32> =
+                mine().flat_map(|t| t.p).flat_map(|p| [p.x - from.x + at[0], p.y - from.y + at[1], p.z - from.z + at[2]].map(|v| (v * M) as f32)).collect();
+            let ways: Vec<f32> = mine().flat_map(|t| t.n).flat_map(|n| [n.x, n.y, n.z].map(|v| v as f32)).collect();
+            let on: Vec<f32> = mine().flat_map(|t| t.uv).map(uv).flat_map(|p| [p.x as f32, p.y as f32]).collect();
+            let (p, n, u) = (g.floats(&places, "VEC3", 3, true), g.floats(&ways, "VEC3", 3, true), g.floats(&on, "VEC2", 2, true));
+            prims.push(json!({"attributes": {"POSITION": p, "NORMAL": n, "TEXCOORD_0": u}, "material": k}));
+        }
+        meshes.push(json!({"primitives": prims}));
+        roots.push(nodes.len());
+        nodes.push(json!({"name": "Other parts", "mesh": meshes.len() - 1}));
     }
     let top = nodes.len();
     let half = std::f64::consts::FRAC_1_SQRT_2;

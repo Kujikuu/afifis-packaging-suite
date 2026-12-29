@@ -140,7 +140,7 @@ pub fn compose(project: &Project, p: &Print, objects: &[Object], material: Optio
     // Tables stand in a column on the right.
     let rows: Vec<(String, String)> = match (p.show_table, values) {
         (true, Some(ev)) => project
-            .params
+            .table(p.source)
             .rows
             .iter()
             .zip(&ev.rows)

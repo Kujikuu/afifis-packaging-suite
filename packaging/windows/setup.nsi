@@ -9,7 +9,7 @@ ManifestSupportedOS all
 !include "WinMessages.nsh"
 !include "LogicLib.nsh"
 !define NAME "Afifi's Packaging Suite"
-!define VERSION "0.7.0"
+!define VERSION "0.8.0"
 !define EXE "PackagingSuite.exe"
 !define KINDS "Software\Classes"
 !define UNINSTALL "Software\Microsoft\Windows\CurrentVersion\Uninstall"

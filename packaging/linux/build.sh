@@ -17,7 +17,7 @@ install -Dm644 packaging/licenses.txt "$root/usr/share/doc/afifis-packaging-suit
 mkdir -p "$root/DEBIAN" dist/linux
 cat > "$root/DEBIAN/control" <<EOF
 Package: afifis-packaging-suite
-Version: 0.7.0
+Version: 0.8.0
 Architecture: amd64
 Maintainer: Afifi's Packaging Suite <packaging-suite@localhost>
 Depends: libc6, libxkbcommon0, libxkbcommon-x11-0, libgl1, libx11-6, libxcursor1, libxi6
@@ -25,4 +25,4 @@ Conflicts: tayya
 Replaces: tayya
 Description: Boxes and displays, from drawing to die
 EOF
-dpkg-deb --root-owner-group --build "$root" dist/linux/afifis-packaging-suite_0.7.0_amd64.deb
+dpkg-deb --root-owner-group --build "$root" dist/linux/afifis-packaging-suite_0.8.0_amd64.deb

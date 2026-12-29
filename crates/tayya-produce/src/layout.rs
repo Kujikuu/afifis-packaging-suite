@@ -1,7 +1,7 @@
 //! Repeats one box over a sheet, checks a sheet, and draws it.
 
 use crate::blank::Blank;
-use crate::nest::nest;
+use crate::nest::{nest, Nested};
 use crate::profile::Profile;
 use crate::shape::{aux_box, aux_line, move_poly, note, number, on_layer, quarter, shape_box, solid};
 use rayon::prelude::*;
@@ -9,7 +9,7 @@ use std::sync::atomic::AtomicBool;
 use tayya_geom::poly::{self, Poly, Region};
 use tayya_geom::{pt, BBox, Curve, Xf, P2};
 use tayya_model::style;
-use tayya_model::{Geom, Layer, Layout, Method, Object, Pattern, Placed, Project, Sheet};
+use tayya_model::{DrawingId, Geom, Layer, Layout, Machine, Method, Object, Pattern, Placed, Project, Roll, Sheet};
 
 #[derive(Clone, Debug)]
 pub struct Candidate {
@@ -179,22 +179,21 @@ impl Packer {
                 self.grid(vec![start], plain.x, plain.y),
             ];
         }
-        let mut out = Vec::new();
-        for lift in self.lifts() {
+        let near = |lift: f64| {
             // Boxes as close as they go along the line, then the lines as close as they go.
             let there = self.push_right(0, 1, lift);
             let along = (there + self.push_right(1, 0, -lift)).max(self.push_right(0, 0, 0.0));
             let cell = vec![start, pt(there, lift)];
             let across = self.line_step(&cell, along);
-            out.push(self.grid(cell, along, across));
             // The other way round: tight columns first, or columns with whole boxes.
-            for across in [alone_up, plain.y] {
+            let columns = |across: f64| {
                 let there = self.column_step(0, 1, lift, across);
                 let along = (there + self.column_step(1, 0, -lift, across)).max(self.column_step(0, 0, 0.0, across));
-                out.push(self.grid(vec![start, pt(there, lift)], along, across));
-            }
-        }
-        out
+                self.grid(vec![start, pt(there, lift)], along, across)
+            };
+            [self.grid(cell, along, across), columns(alone_up), columns(plain.y)]
+        };
+        self.lifts().into_par_iter().map(near).collect::<Vec<_>>().into_iter().flatten().collect()
     }
     /// Sideways shifts to try for the upside-down box.
     fn lifts(&self) -> Vec<f64> {
@@ -214,16 +213,13 @@ impl Packer {
     }
 }
 
+/// More edges than this take long to try, and change next to nothing.
+const EDGES: usize = 28;
+
 fn flap_levels(shape: &[Poly]) -> Vec<f64> {
-    let mut v = Vec::new();
-    for p in shape {
-        for i in 0..p.len() {
-            let (a, b) = (p[i], p[(i + 1) % p.len()]);
-            if a.dist(b) > 3.0 {
-                v.extend([a.y, b.y]);
-            }
-        }
-    }
+    let mut edges: Vec<(P2, P2)> = shape.iter().flat_map(|p| (0..p.len()).map(|i| (p[i], p[(i + 1) % p.len()]))).filter(|(a, b)| a.dist(*b) > 3.0).collect();
+    edges.sort_by(|a, b| b.0.dist(b.1).total_cmp(&a.0.dist(a.1)));
+    let mut v: Vec<f64> = edges.into_iter().take(EDGES).flat_map(|(a, b)| [a.y, b.y]).collect();
     v.sort_by(f64::total_cmp);
     v.dedup_by(|a, b| (*a - *b).abs() < 0.05);
     v
@@ -307,6 +303,33 @@ impl Plan<'_> {
             ups,
         }
     }
+    /// Every number of columns that a cut of the roll can hold, each cut as short as it goes.
+    fn on_roll(&self, sheet: &Sheet) -> Vec<Candidate> {
+        let mut out: Vec<Candidate> = Vec::new();
+        let mut long = longest(sheet);
+        while out.len() < 80 {
+            let found = self.on_sheet(&long, None);
+            if found.ups == 0 {
+                break;
+            }
+            let cut = cut_to(&long, needed(&found, self.blank));
+            let c = self.on_sheet(&cut, None);
+            // Rounding never costs a box.
+            let c = if c.ups >= found.ups { c } else { found };
+            let w = c.sheet.w;
+            if out.last().is_some_and(|l| l.ups == c.ups) {
+                out.pop();
+            }
+            out.push(c);
+            // A little shorter, and one column less fits.
+            let next = cut_to(&long, w - 1.0);
+            if next.w >= long.w {
+                break;
+            }
+            long = next;
+        }
+        out
+    }
     /// The layout stands on the gripper margin and in the middle of the sheet's width.
     fn put(&self, g: &Grid, along: u32, across: u32, sheet: &Sheet) -> Vec<Placed> {
         let room = g.room(along, across);
@@ -332,7 +355,86 @@ impl Plan<'_> {
 /// Repeats the pattern. `counts` None fills the sheet, Some((rows, cols)) uses these numbers
 /// even when it doesn't fit.
 pub fn array(b: &Blank, sheet: &Sheet, gap: (f64, f64), pattern: Pattern, turned: bool, counts: Option<(u32, u32)>) -> Candidate {
-    Plan::new(b, gap, pattern, turned).on_sheet(sheet, counts)
+    let plan = Plan::new(b, gap, pattern, turned);
+    match (sheet.roll, counts) {
+        (None, _) => plan.on_sheet(sheet, counts),
+        (Some(_), None) => plan.on_roll(sheet).into_iter().min_by(|a, b| a.waste.total_cmp(&b.waste)).unwrap_or_else(|| plan.on_sheet(&longest(sheet), None)),
+        (Some(_), Some(_)) => {
+            let long = longest(sheet);
+            let c = plan.on_sheet(&long, counts);
+            plan.on_sheet(&cut_to(&long, needed(&c, b)), counts)
+        }
+    }
+}
+
+/// A sheet of a roll before anyone knows where it is cut.
+fn longest(s: &Sheet) -> Sheet {
+    s.roll.map_or_else(|| s.clone(), |r| Sheet { w: r.longest.max(r.shortest), ..s.clone() })
+}
+
+/// The same roll, cut at `w` or the next length that the machine can cut. Whole millimetres.
+fn cut_to(s: &Sheet, w: f64) -> Sheet {
+    let r = s.roll.expect("only rolls are cut");
+    Sheet { w: (w - 1e-6).ceil().clamp(r.shortest.min(r.longest), r.longest), ..s.clone() }
+}
+
+/// Cuts a roll right after its last box. A sheet stays as it is.
+pub fn trimmed(sheet: &Sheet, placed: &[Placed], blanks: &[Blank]) -> Sheet {
+    if sheet.roll.is_none() || placed.is_empty() {
+        return sheet.clone();
+    }
+    let boxes = placed.iter().filter_map(|p| Some((blanks.iter().find(|b| b.id == p.source)?, p)));
+    let end = boxes.flat_map(|(b, p)| b.outlines.iter().map(move |o| BBox::of(move_poly(o, &p.place)).max.x)).fold(0.0, f64::max);
+    cut_to(sheet, end + sheet.margins[3])
+}
+
+/// Fits the boxes on sheets. When one cut of a roll holds them all, it gets as short as it can be.
+pub fn nest_on(blanks: &[Blank], wanted: &[(DrawingId, u32)], sheet: &Sheet, gap: f64, turns: bool, stop: &AtomicBool) -> (Nested, Sheet) {
+    let long = longest(sheet);
+    let mut best = nest(blanks, wanted, &long, gap, turns, stop);
+    if sheet.roll.is_none() || best.sheets.len() != 1 {
+        return (best, long);
+    }
+    let mut cut = trimmed(&long, &best.sheets[0], blanks);
+    let mut low = sheet.roll.map_or(0.0, |r| r.shortest);
+    while cut.w - low > 2.0 && !stop.load(std::sync::atomic::Ordering::Relaxed) {
+        let half = cut_to(&long, (low + cut.w) / 2.0);
+        let n = nest(blanks, wanted, &half, gap, turns, stop);
+        if n.sheets.len() == 1 && n.left_out.len() == best.left_out.len() {
+            cut = trimmed(&half, &n.sheets[0], blanks);
+            best = n;
+        } else {
+            low = half.w;
+        }
+    }
+    (best, cut)
+}
+
+/// The sheets that a machine takes. A roll is slit into every number of lanes that it takes.
+pub fn for_machine(sheets: Vec<Sheet>, machine: Option<&Machine>) -> Vec<Sheet> {
+    let Some(m) = machine else { return sheets };
+    let mut out = Vec::new();
+    for s in sheets {
+        let Some(r) = s.roll else {
+            out.extend(Some(s).filter(|s| m.refuses(s).is_none()));
+            continue;
+        };
+        let roll = Roll { shortest: r.shortest.max(m.least[0]), longest: r.longest.min(m.most[0]), ..r };
+        for lanes in 1..=12 {
+            let name = if lanes == 1 { s.name.clone() } else { format!("{}, {lanes} lanes", s.name) };
+            let lane = Sheet::from_roll(&name, Roll { lanes, ..roll }, s.margins);
+            if roll.shortest <= roll.longest && m.refuses(&lane).is_none() {
+                out.push(lane);
+            }
+        }
+    }
+    out
+}
+
+/// How long a sheet has to be for the boxes on it.
+fn needed(c: &Candidate, b: &Blank) -> f64 {
+    let all: Vec<Poly> = c.placed.iter().flat_map(|p| b.outlines.iter().map(|o| move_poly(o, &p.place))).collect();
+    shape_box(&all).w().max(0.0) + c.sheet.margins[1] + c.sheet.margins[3]
 }
 
 /// All sheets, patterns and both directions, least waste first. Runs on several threads.
@@ -348,12 +450,19 @@ pub fn automatic(b: &Blank, sheets: &[Sheet], gap: (f64, f64), allow_turn: bool)
         .par_iter()
         .flat_map(|&(pattern, turned)| {
             let plan = Plan::new(b, gap, pattern, turned);
-            sheets.par_iter().map(|s| plan.on_sheet(s, None)).filter(|c| c.ups > 0).collect::<Vec<_>>()
+            let on = |s: &Sheet| if s.roll.is_some() { plan.on_roll(s) } else { vec![plan.on_sheet(s, None)] };
+            sheets.par_iter().flat_map_iter(on).filter(|c| c.ups > 0).collect::<Vec<_>>()
         })
         .collect();
     // Equal waste keeps the order above, so the simplest pattern comes first.
     out.sort_by(|a, b| (a.waste * 1e6).round().total_cmp(&(b.waste * 1e6).round()));
     out
+}
+
+/// Most boxes on a sheet, and the least waste on a roll, where more boxes only make a longer sheet.
+pub fn better(a: &Candidate, b: &Candidate) -> std::cmp::Ordering {
+    let ups = if a.sheet.roll.is_some() { std::cmp::Ordering::Equal } else { a.ups.cmp(&b.ups) };
+    ups.then(b.waste.total_cmp(&a.waste))
 }
 
 /// Puts the boxes on the sheet again and says in words what went wrong.
@@ -376,11 +485,13 @@ pub fn refill(layout: &mut Layout, blanks: &[Blank]) -> Vec<String> {
             } else {
                 problems.extend(too_big(&c, b));
             }
+            layout.sheet = c.sheet;
             layout.placed = c.placed;
         }
         Method::Nest { wanted, turns } => {
             let gap = layout.gap_x.max(layout.gap_y);
-            let n = nest(blanks, wanted, &layout.sheet, gap, *turns, &AtomicBool::new(false));
+            let (n, sheet) = nest_on(blanks, wanted, &layout.sheet, gap, *turns, &AtomicBool::new(false));
+            layout.sheet = sheet;
             let asked: u32 = wanted.iter().map(|w| w.1).sum();
             let missing: u32 = n.left_out.iter().map(|l| l.1).sum();
             if missing > 0 {
@@ -454,6 +565,8 @@ pub struct Stats {
     pub waste: f64,
     /// Sheets for the whole run.
     pub sheets: u32,
+    /// Metres of the roll for the whole run, when there is one.
+    pub roll: Option<f64>,
     /// Lengths on one sheet. A cut that two boxes share counts once.
     pub cut_len: f64,
     pub crease_len: f64,
@@ -467,12 +580,14 @@ pub fn stats(layout: &Layout, blanks: &[Blank]) -> Stats {
     // The lengths of the blanks are right for their styles; only shared lines have to go.
     let total = |f: fn(&Blank) -> f64| layout.placed.iter().filter_map(of).map(f).sum::<f64>();
     let twice = shared_lengths(layout, blanks);
+    let sheets = if ups > 0 { layout.run.div_ceil(ups as u32) } else { 0 };
     Stats {
+        roll: layout.sheet.roll.map(|r| f64::from(sheets.div_ceil(r.lanes.max(1))) * layout.sheet.w / 1000.0),
         ups,
         used_area,
         sheet_area,
         waste: if sheet_area > 0.0 { 1.0 - used_area / sheet_area } else { 0.0 },
-        sheets: if ups > 0 { layout.run.div_ceil(ups as u32) } else { 0 },
+        sheets,
         cut_len: total(|b| b.cut_len) - twice,
         crease_len: total(|b| b.crease_len),
     }
@@ -590,6 +705,46 @@ mod tests {
         assert_eq!((c.cols, c.rows), (9, 9));
         assert!((c.waste - (1.0 - 81.0 * 5000.0 / 500_000.0)).abs() < 1e-9);
         assert!((closest(&c.placed, &[b]) - 5.0).abs() < 1e-6);
+    }
+
+    fn roll(width: f64, shortest: f64, longest: f64) -> Sheet {
+        Sheet::from_roll("Roll", Roll { width, shortest, longest, lanes: 1 }, [0.0; 4])
+    }
+
+    #[test]
+    fn a_roll_is_cut_right_after_the_boxes() {
+        let b = cut_shape(1, &[(0.0, 0.0), (130.0, 0.0), (130.0, 50.0), (0.0, 50.0)]);
+        // Seven columns take 910 of the 1000 mm, and nothing is left over.
+        let c = array(&b, &roll(500.0, 300.0, 1000.0), (0.0, 0.0), Pattern::Straight, false, None);
+        assert!(c.sheet.w % 130.0 < 1e-6 && c.waste.abs() < 1e-9 && c.ups as f64 == c.sheet.w / 13.0, "{} {}", c.sheet.w, c.ups);
+        // Every number of columns between the shortest and the longest cut.
+        let all = automatic(&b, &[roll(500.0, 300.0, 1000.0)], (0.0, 0.0), false);
+        let mut cuts: Vec<f64> = all.iter().filter(|c| c.pattern == Pattern::Straight).map(|c| c.sheet.w).collect();
+        cuts.sort_by(f64::total_cmp);
+        assert_eq!(cuts, [300.0, 390.0, 520.0, 650.0, 780.0, 910.0]);
+        // A fixed number of columns, and what the whole job takes.
+        let c = array(&b, &roll(500.0, 300.0, 1000.0), (0.0, 0.0), Pattern::Straight, false, Some((10, 3)));
+        assert_eq!((c.sheet.w, c.ups), (390.0, 30));
+        let l = Layout { run: 3000, ..layout_of(&c, 1) };
+        assert_eq!(stats(&l, std::slice::from_ref(&b)).roll, Some(39.0));
+        // After a change it finds its length again, also when it is nested.
+        let mut l = Layout { method: Method::Nest { wanted: vec![(1, 20)], turns: false }, ..l };
+        assert!(refill(&mut l, std::slice::from_ref(&b)).is_empty());
+        assert_eq!((l.placed.len(), l.sheet.w), (20, 300.0));
+        assert!(check(&l, &[b]).is_empty());
+    }
+
+    #[test]
+    fn a_machine_leaves_out_what_it_cant_take() {
+        let m = tayya_library::machines().into_iter().find(|m| m.name == "Press 530 x 740").unwrap();
+        let fits = for_machine(tayya_library::sheets(), Some(&m));
+        assert!(fits.iter().any(|s| s.name == "500 x 700") && fits.iter().all(|s| s.w <= 740.0 && s.h <= 530.0));
+        // A wide roll is slit until it fits, and cut where the machine likes it.
+        let wide = for_machine(vec![roll(1200.0, 200.0, 2000.0)], Some(&m));
+        assert_eq!(wide.iter().map(|s| s.h).collect::<Vec<_>>(), [400.0, 300.0, 240.0]);
+        assert!(wide.iter().all(|s| s.roll.is_some_and(|r| r.longest == 740.0 && r.shortest == 297.0)));
+        assert!(m.refuses(&sheet(800.0, 500.0, 0.0)).unwrap().contains("too big"));
+        assert!(m.refuses(&sheet(250.0, 300.0, 0.0)).unwrap().contains("too small"));
     }
 
     #[test]

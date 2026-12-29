@@ -1,4 +1,4 @@
-//! Draws production results as SVG, to look them over: `cargo run --example look layout A20.20.03.01 > a.svg`
+//! Draws production results as SVG, to look them over: `cargo run --example look_sheets layout A20.20.03.01 > a.svg`
 //! The first word is one of: layout, nest, die, male, female, plate, cam.
 
 use std::sync::atomic::AtomicBool;

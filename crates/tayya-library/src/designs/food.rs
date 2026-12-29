@@ -99,6 +99,22 @@ const TAPERS: &[Taper] = &[
     (114, "Bucket with a cord, glued bottom", End::Open, End::Glued, [110, 90, 140, 120, 130]),
     (115, "Popcorn box with hand holes", End::Open, End::Glued, [120, 100, 170, 140, 190]),
     (116, "Noodle box with a window", End::Tuck, End::Glued, [75, 60, 100, 85, 100]),
+    (117, "Noodle box, lids that meet, tuck bottom", End::Meet, End::Tuck, [75, 60, 100, 85, 100]),
+    (118, "Noodle box, lids that meet, round window", End::Meet, End::Glued, [75, 60, 100, 85, 100]),
+    (119, "Noodle box, tuck ends", End::Tuck, End::Tuck, [75, 60, 100, 85, 100]),
+    (120, "Noodle box with a heart window", End::Tuck, End::Glued, [75, 60, 100, 85, 100]),
+    (121, "Noodle box with air slots", End::Tuck, End::Glued, [75, 60, 100, 85, 100]),
+    (122, "Popcorn box, wavy edge, window with a round top", End::Wavy, End::Glued, [90, 90, 125, 125, 170]),
+    (123, "Popcorn box, wavy edge, round window", End::Wavy, End::Tuck, [90, 90, 125, 125, 170]),
+    (124, "Popcorn box with a low front, glued bottom", End::Reach, End::Glued, [90, 90, 125, 125, 170]),
+    (125, "Bucket with a cord, tuck bottom", End::Open, End::Tuck, [110, 90, 140, 120, 130]),
+    (126, "Bucket with hand holes, tuck bottom", End::Open, End::Tuck, [120, 100, 170, 140, 190]),
+    (127, "Bucket with a cord and a round window", End::Open, End::Glued, [110, 90, 140, 120, 130]),
+    (128, "Tower box, narrower at the top, window with a round top", End::Tuck, End::Tuck, [90, 90, 60, 60, 150]),
+    (129, "Tower box, narrower at the top, heart window", End::Tuck, End::Glued, [90, 90, 60, 60, 150]),
+    (130, "Tower box, narrower at the top, lids that meet", End::Meet, End::Glued, [90, 90, 60, 60, 150]),
+    (131, "Box that leans at the front and the back, glued bottom", End::Tuck, End::Glued, [120, 40, 120, 80, 100]),
+    (132, "Box that leans at the front and the back, window", End::Tuck, End::Tuck, [120, 40, 120, 80, 100]),
 ];
 
 fn tapers() -> Vec<Design> {
@@ -109,13 +125,21 @@ fn tapers() -> Vec<Design> {
         d = d.on("glue_flap", 0, &["b1", "t1"]).with("FA", turn);
         d = close(close(d, *bottom, true), *top, false);
         d = match no {
-            114 => {
+            114 | 125 | 127 => {
                 for i in [2, 4] {
                     d = on(d, "round_hole", false, i).with("RY", -12).with("RDM", 6);
                 }
+                if *no == 127 {
+                    d = on(d, "round_hole", false, 1).with("RY", "0-H*0.5").with("RDM", "W*0.45");
+                }
                 d
             }
-            115 => on(on(d, "hand_hole", false, 2), "hand_hole", false, 4).set("HE", 25).set("HW", 70),
+            118 | 123 => on(d, "round_hole", false, 1).with("RY", "0-H*0.52").with("RDM", "W*0.5"),
+            120 | 129 => on(d, "heart_window", false, 1).with("HTW", "W*0.45").with("HTY", "H*0.3"),
+            121 => on(on(d, "vent_slots", false, 2), "vent_slots", false, 4).with("VSY", "H*0.15").with("VSH", "H*0.2"),
+            122 | 128 => on(d, "arch_window", false, 1).with("AWW", "W*0.5").with("AWH", "H*0.5").with("AWY", "H*0.25"),
+            132 => on(d, "window", false, 1).with("WW", "W*0.7").with("WH", "H*0.5").with("WY", "H*0.25"),
+            115 | 126 => on(on(d, "hand_hole", false, 2), "hand_hole", false, 4).set("HE", 25).set("HW", 70),
             116 => on(d, "window", false, 1).with("WW", "W*0.55").with("WH", "H*0.5").with("WY", "H*0.25"),
             _ => d,
         };
@@ -327,6 +351,139 @@ fn bottle_boxes() -> Vec<Design> {
     v
 }
 
+/// Trays and boxes for meals: number, title, sides, sizes. They start from a flat panel.
+type Row = (u32, &'static str, &'static str, &'static [(&'static str, &'static str)]);
+
+#[rustfmt::skip]
+const MEALS: &[Row] = &[
+    (400, "Meal box with air slots in the lid", "T wall=H {tab=20} lid=B-d() vents=B*0.25:hB*0.3 {ear=30:r9:o2} tuck=25:r9 B wall=H {tab=20} L wall=H R wall=H", &[("L", "180"), ("B", "130"), ("H", "55")]),
+    (401, "Meal box with a round window", "T wall=H {tab=20} lid=B-d() round=B*0.65:yB*0.5 {ear=30:r9:o2} tuck=25:r9 B wall=H {tab=20} L wall=H R wall=H", &[("L", "180"), ("B", "130"), ("H", "55")]),
+    (403, "Pizza box for half a pizza", "T wall=H {tab=25} lid=B-d() {ear=H:q2:r4:o2} tuck=H-1:r8 B wall=H {tab=25} L wall=H R wall=H", &[("L", "320"), ("B", "170"), ("H", "40")]),
+    (404, "Pizza box with air slots at the back", "T wall=H {tab=30} vents=H*0.2:hH*0.5 lid=B-d() {ear=H:q2:r4:o2} tuck=H-1:r8 B wall=H {tab=30} L wall=H R wall=H", &[("L", "320"), ("B", "320"), ("H", "40")]),
+    (405, "Pizza box with a heart window", "T wall=H {tab=30} lid=B-d() heart=B*0.3:wB*0.4 {ear=H:q2:r4:o2} tuck=H-1:r8 B wall=H {tab=30} L wall=H R wall=H", &[("L", "320"), ("B", "320"), ("H", "40")]),
+    (406, "Hot dog tray, open ends", "T wall=H:a75:r6 B wall=H:a75:r6", &[("L", "180"), ("B", "50"), ("H", "45")]),
+    (407, "Hot dog tray, glued ends", "T wall=H {tab=20} B wall=H {tab=20} L wall=H*0.6:r8 R wall=H*0.6:r8", &[("L", "200"), ("B", "60"), ("H", "45")]),
+    (408, "Donut box, long, with a window", "T wall=H {tab=20} lid=B-d() window=B*0.2 {ear=30:r9:o2} tuck=25:r9 B wall=H {tab=20} L wall=H R wall=H", &[("L", "300"), ("B", "100"), ("H", "50"), ("WW", "L*0.8"), ("WH", "B*0.6")]),
+    (409, "Donut box, two lids that meet", "T wall=H {tab=20} lid=B/2-0.5 {ear=30:r9:o2} B wall=H {tab=20} lid=B/2-0.5 L wall=H R wall=H", &[("L", "250"), ("B", "250"), ("H", "50")]),
+    (410, "Chocolate box, lid with two flaps", "T wall=H {tab=12} lid=B+d() {ear=H-1:q1:r2:o-1} cover=H-1:o-1 B wall=H {tab=12} L wall=H R wall=H", &[("L", "160"), ("B", "100"), ("H", "25")]),
+    (411, "Sushi tray with low walls and a rim", "T wall=H {tab=12} pad=10:a-90:s4:q10 B wall=H {tab=12} pad=10:a-90:s4:q10 L wall=H pad=10:a-90:s4:q10 R wall=H pad=10:a-90:s4:q10", &[("L", "210"), ("B", "130"), ("H", "22")]),
+    (412, "Cake slice board with a handle", "L wall=70:a90:r12 hand=18", &[("L", "120"), ("B", "80"), ("HW", "50"), ("HH", "18")]),
+    (413, "Wrap for a sandwich, open ends", "T wall=H lid=B wall=H:s10 glue=B*0.6:s11:o-1", &[("L", "120"), ("B", "110"), ("H", "50")]),
+    (414, "Wrap for a sandwich with a tear strip", "T wall=H lid=B strip=B*0.4 wall=H:s10 glue=B*0.6:s11:o-1 L wall=H:s12:i1 tuck=15:s13 R wall=H:s12:i1 tuck=15:s13", &[("L", "120"), ("B", "110"), ("H", "50")]),
+    (415, "Lunch box with a handle on the lid", "T wall=H {tab=25} lid=B-d() strap=B*0.5 {ear=30:r9:o2} tuck=25:r9 B wall=H {tab=25} L wall=H R wall=H", &[("L", "220"), ("B", "140"), ("H", "80")]),
+    (416, "Fish and chips tray, high back", "T wall=H*1.6 {tab=20} B wall=H {tab=20} L wall=H R wall=H", &[("L", "220"), ("B", "130"), ("H", "35")]),
+];
+
+fn meals() -> Vec<Design> {
+    let mut v = Vec::new();
+    for (no, title, sides, sizes) in MEALS {
+        let mut d = tray(food(*no, title), "L", "B", sides);
+        for (n, e) in *sizes {
+            d = d.set(n, e);
+        }
+        v.push(d);
+    }
+    // Things that lie in a tray: a wall across for a dip, holes for eggs, and small round cakes.
+    let open = "T wall=H {tab=20} B wall=H {tab=20} L wall=H R wall=H";
+    let lidded = "T wall=H {tab=20} lid=B-d() {ear=30:r9:o2} tuck=25:r9 B wall=H {tab=20} L wall=H R wall=H";
+    let deck = |rows: u8| format!("T holes=DM:n{rows} pad=HI:a90 B pad=HI:a90 L pad=HI:a90 R pad=HI:a90");
+    let words = "DM is the room for one piece, ND its hole, HI the height of the insert.";
+    let eggs = |no: u32, title: &str, outer: &str, across: u8, rows: u8| {
+        let d = with_insert(food(no, title), outer, "L-2", "B-2", &deck(rows));
+        let d = d.set("L", format!("{across}*DM+4")).set("B", format!("{rows}*DM+4")).set("H", 70);
+        d.set("DM", 48).set("ND", "DM*0.75").set("HI", 30).note(words)
+    };
+    v.push(eggs(420, "Egg box for six, with a lid", lidded, 3, 2));
+    v.push(eggs(421, "Egg box for ten, with a lid", lidded, 5, 2));
+    v.push(eggs(422, "Egg tray for twelve, open", open, 4, 3));
+    let d = with_insert(food(423, "Nacho tray with a place for a dip"), open, "20", "B-2", "T pad=H-3:a90 B pad=H-3:a90");
+    v.push(d.set("L", 220).set("B", 130).set("H", 40));
+    // A tray that slides into a sleeve.
+    for (no, title, hole) in [
+        (430, "Macaron drawer, sleeve with a window", "window=B*0.2"),
+        (431, "Macaron drawer, sleeve with a round window", "round=B*0.7:yB*0.5"),
+        (432, "Sushi tray with a sleeve", ""),
+    ] {
+        let inner = if no == 432 { "T wall=H {tab=12} B wall=H {tab=12} L wall=H R wall=H" } else { "T roll=H {tab=12} B roll=H {tab=12} L wall=H R wall=H" };
+        let (d, r) = piece(food(no, title), None, &Piece { base: "panel", length: "L", width: "B+2*d()", level: 0, upside_down: false, sides: inner });
+        let around = format!("T wall=H+2 lid=B+4*d()+1 {hole} wall=H+2:s10 glue=15:s11:o-1");
+        let length = if no == 432 { "L*0.6" } else { "L" };
+        let (d, _) = piece(d, Some(&r), &Piece { base: "panel", length, width: "B+4*d()+1", level: 1, upside_down: false, sides: &around });
+        v.push(d.set("L", 200).set("B", 60).set("H", 45).set("WW", "L*0.75").set("WH", "B*0.6"));
+    }
+    v
+}
+
+/// More carriers for bottles, cans and cups.
+fn more_carriers() -> Vec<Design> {
+    let top = |no: u32, title: &str, width: &str, sides: &str| {
+        piece(carrier(no, title), None, &Piece { base: "panel", length: "NC*DM", width, level: -1, upside_down: true, sides }).0
+    };
+    let neck = "ND is the size of the holes for the necks, HS the height of the edges.";
+    let necks = |d: Design| rows(d, 3, 65).set("ND", "DM*0.45").set("HS", 32).note(neck);
+    let mut v = vec![
+        necks(top(104, "Neck carrier, two rows, with a hand hole", "2*DM", "T holes=DM:n2 pad=HS:s2 {tab=16} B pad=HS:s2 {tab=16} L pad=HS R pad=HS").on(
+            "strap",
+            0,
+            &["tl", "tr"],
+        )),
+        necks(top(
+            105,
+            "Neck carrier, two rows, handles on both sides",
+            "2*DM",
+            "T holes=DM:n2 pad=HA:a-90:s2:r12 hand=HA*0.45 B pad=HA:a-90:s2:r12 hand=HA*0.45",
+        ))
+        .set("HA", 60),
+        necks(top(106, "Neck carrier, open sides", "DM", "T holes=DM pad=HS:a75 B pad=HS:a75")),
+        necks(top(107, "Neck carrier for four bottles in a square", "2*DM", "T holes=DM:n2 pad=HS:s2 {tab=16} B pad=HS:s2 {tab=16} L pad=HS R pad=HS"))
+            .set("NC", 2),
+    ];
+    let cup = "DM is the room for one cup, ND its hole, HC the height.";
+    let cups = |d: Design, n: i32| rows(d, n, 100).set("ND", "DM*0.78").set("HC", 60).note(cup);
+    v.push(cups(top(133, "Cup tray, legs on four sides, one row", "DM", "T holes=DM wall=HC {tab=20} B wall=HC {tab=20} L wall=HC R wall=HC"), 2));
+    v.push(cups(top(134, "Cup tray, legs on four sides, two rows", "2*DM", "T holes=DM:n2 wall=HC {tab=20} B wall=HC {tab=20} L wall=HC R wall=HC"), 2));
+    v.push(cups(top(135, "Cup tray with feet turned in", "2*DM", "T holes=DM:n2 wall=HC pad=20:s3 B wall=HC pad=20:s3"), 3));
+    v.push(
+        cups(
+            top(
+                136,
+                "Cup carrier, two rows, handles on both sides",
+                "2*DM",
+                "T holes=DM:n2 wall=HA:a-90:r14 hand=30 B wall=HA:a-90:r14 hand=30 L wall=HC R wall=HC",
+            ),
+            2,
+        )
+        .set("HA", 95),
+    );
+    // Boxes for one bottle.
+    let body = |no: u32, title: &str| carrier(no, title).base("base4").on("glue_flap", 0, &["b0", "t0"]);
+    for (no, title, bottom, window, neck) in [
+        (144, "Box for one bottle, tuck top, crash-lock bottom", "crash_lock", "", false),
+        (145, "Box for one bottle, tall window", "crash_lock", "arch", false),
+        (146, "Box for one bottle, round window", "snap_lock", "round", false),
+        (147, "Box for one bottle, heart window", "crash_lock", "heart", false),
+        (148, "Box for one bottle, neck through the lid", "crash_lock", "", true),
+        (149, "Box for one bottle, neck through the lid, snap-lock bottom", "snap_lock", "", true),
+    ] {
+        let mut d = body(no, title).on(bottom, 0, BOTTOM).mirrored().with("LP", 3).on("tuck_top", 0, TOP).with("LP", 3);
+        // Short dust flaps stay clear of the neck.
+        d = if neck { d.with("DH", "B*0.25") } else { d };
+        let front = ["t0", "t1"];
+        d = match window {
+            "arch" => d.on("arch_window", 0, &front).with("AWW", "W*0.5").with("AWH", "H*0.6").with("AWY", "H*0.2"),
+            "round" => d.on("round_hole", 0, &front).with("RY", "0-H*0.6").with("RDM", "W*0.6"),
+            "heart" => d.on("heart_window", 0, &front).with("HTW", "W*0.6").with("HTY", "H*0.45"),
+            _ => d,
+        };
+        if neck {
+            d = d.on("round_hole", 0, &["t2", "t3"]).with("RY", "B/2").with("RDM", "min(A,B)*0.42");
+        }
+        d = d.on("front_here", 0, &front).set("A", 88).set("B", 88).set("H", if neck { 230 } else { 320 });
+        v.push(d);
+    }
+    v
+}
+
 pub fn all() -> Vec<Design> {
-    [tapers(), slices(), inserts(), carriers()].concat()
+    [tapers(), meals(), more_carriers(), slices(), inserts(), carriers()].concat()
 }

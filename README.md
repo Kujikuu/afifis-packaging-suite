@@ -7,9 +7,9 @@ Linux, in English and Arabic. [Read about it and download it](https://afifistudi
 
 Five steps lead from an idea to the files for the printer:
 
-1. **Box size:** take one of 1,483 designs and type the size you need. The drawing follows.
+1. **Box size:** take one of more than 2,100 designs and type the size you need. The drawing follows.
 2. **Artwork:** put a PDF, Illustrator, SVG or picture file on the box.
-3. **3D:** fold the box, put the product inside, and save a picture, a film or a web page.
+3. **3D:** fold the box, put the product inside, and save a picture, a film, a web page or a 3D PDF.
 4. **Sheet and cost:** see how many boxes fit on each sheet, and what they cost.
 5. **Files:** save what the printer, the die maker and the designer need: PDF, DXF, DWG, CF2, AI, EPS, SVG.
 

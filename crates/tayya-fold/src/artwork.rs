@@ -41,6 +41,54 @@ impl Artwork {
         Artwork { area, front: side(false), back: side(true) }
     }
 
+    /// One sheet with the artwork of several boxes side by side, and how far each one moved. The
+    /// first stays where it is. `boards` are the colours of a box, front and back, where it has a
+    /// board of its own.
+    pub fn joined(list: &[(&Artwork, Option<[[u8; 3]; 2]>)], max_px: usize) -> (Artwork, Vec<P2>) {
+        const GAP: f64 = 5.0;
+        let Some((first, others)) = list.split_first() else { return Default::default() };
+        let (mut area, mut moves) = (first.0.area, vec![pt(0.0, 0.0)]);
+        for (a, _) in others {
+            let to = pt(area.max.x + GAP, first.0.area.min.y) - a.area.min;
+            area = area.union(BBox { min: a.area.min + to, max: a.area.max + to });
+            moves.push(to);
+        }
+        // As sharp as the sharpest one, if there is room for that.
+        let sharp = |a: &Artwork| a.front.iter().chain(&a.back).map(|t| t.levels[0].w as f64 / a.area.w().max(1e-9)).fold(0.2, f64::max);
+        let k = list.iter().map(|a| sharp(a.0)).fold(0.0, f64::max).min(max_px as f64 / area.w().max(area.h()).max(1e-6));
+        let (w, h) = (((area.w() * k).ceil() as usize).max(1), ((area.h() * k).ceil() as usize).max(1));
+        let side = |back: bool| {
+            let of = |a: &'_ Artwork| if back { a.back.is_some() } else { a.front.is_some() };
+            if !list.iter().any(|(a, b)| of(a) || b.is_some()) {
+                return None;
+            }
+            let mut px = vec![[0u8; 4]; w * h];
+            px.par_chunks_mut(w).enumerate().for_each(|(y, row)| {
+                let py = area.max.y - (y as f64 + 0.5) / k;
+                for ((a, board), to) in list.iter().zip(&moves) {
+                    let own = BBox { min: a.area.min + *to, max: a.area.max + *to };
+                    // A little over the edge, so that nothing shines through there.
+                    if py < own.min.y - 1.0 || py > own.max.y + 1.0 {
+                        continue;
+                    }
+                    let col = |v: f64| (((v - area.min.x) * k).max(0.0) as usize).min(w);
+                    let tex = if back { a.back.as_ref() } else { a.front.as_ref() };
+                    for (x, dst) in row.iter_mut().enumerate().take(col(own.max.x + 1.0)).skip(col(own.min.x - 1.0)) {
+                        if let Some(b) = board {
+                            let c = b[usize::from(back)];
+                            *dst = [c[0], c[1], c[2], 255];
+                        }
+                        if let Some(t) = tex {
+                            over(dst, a.sample(t, pt(area.min.x + (x as f64 + 0.5) / k, py) - *to, 1.0 / k));
+                        }
+                    }
+                }
+            });
+            Some(shrink(Level { w, h, px }))
+        };
+        (Artwork { area, front: side(false), back: side(true) }, moves)
+    }
+
     /// A copy with marks on the printed side: areas, or lines when `lines` is set.
     pub fn marked(&self, places: &[Vec<P2>], lines: bool, color: [u8; 3]) -> Artwork {
         let Some(first) = self.front.as_ref().and_then(|t| t.levels.first()) else { return self.clone() };

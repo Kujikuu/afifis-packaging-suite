@@ -79,7 +79,7 @@ pub(crate) fn refs(list: &[usize]) -> String {
 }
 
 /// Text for titles and layer names; other letters than ASCII are written as UTF-16.
-fn string(s: &str) -> String {
+pub(crate) fn string(s: &str) -> String {
     if s.is_ascii() {
         let safe: String = s.chars().filter(|c| !c.is_control()).collect();
         format!("({})", safe.replace('\\', "\\\\").replace('(', "\\(").replace(')', "\\)"))

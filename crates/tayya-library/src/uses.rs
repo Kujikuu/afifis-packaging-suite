@@ -16,17 +16,17 @@ pub const USES: &[Use] = &[
     Use { name: "Products on a shelf", words: "medicine pharmacy cosmetics perfume cream soap tea electronics phone toy", codes: &[
         "A20.20.03.03", "A20.20.03.01", "A55.20.01.03", "A60.20.00.03", "A20.21", "A55.21", "A10.10.03.03", "A60.10", "A20.80", "F10.82", "F20.41", "F10.11", "A", "FC"] },
     Use { name: "Food and drinks", words: "burger pizza fries popcorn chips cereal rice sugar cake sweets chocolate restaurant takeaway juice milk cans bottles", codes: &[
-        "F40", "FEFCO 0426", "CV 103", "CV 105", "CV 104", "A10.75", "A10.10.03.03", "D10.21.04.00", "CV 101", "BG 108", "E1", "E2", "E3", "E4", "FB", "BC", "A55.75", "A60.75", "A10.10", "D10", "D20"] },
+        "F40", "FEFCO 0426", "CV 103", "CV 105", "CV 104", "A10.75", "A10.10.03.03", "D10.21.04.00", "CV 101", "BG 108", "FB", "BC", "E1", "E2", "E3", "E4", "A55.75", "A60.75", "A10.10", "D10", "D20"] },
     Use { name: "Shipping", words: "online shop delivery post moving storage courier", codes: &[
-        "FEFCO 0427", "FEFCO 0201", "FEFCO 0711", "FEFCO 0215", "FEFCO 0713", "FEFCO 0429", "FEFCO 0421", "FEFCO 0409", "FEFCO 0300", "EN 107",
+        "FEFCO 0427", "FEFCO 0201", "FEFCO 0711", "FEFCO 0215", "FEFCO 0713", "FEFCO 0429", "FEFCO 0421", "FEFCO 0409", "FEFCO 0300", "EN 107", "ST 101", "ST 106", "ST 105",
         "FEFCO 02", "FEFCO 07", "FEFCO 03", "FEFCO 04", "FEFCO 05", "FEFCO 06", "CR"] },
     Use { name: "Gifts and luxury", words: "wedding favor party jewellery watch perfume chocolate ribbon luxury", codes: &[
-        "RB", "B20.02.00.55", "F70.01", "CV 102", "CV 106", "CV 107", "CV 108", "CV 109", "CV 110", "BG 105", "BG 104", "C10.40", "A82.82", "A82.40", "C30", "C20", "C10", "PR", "D20.40", "D20.50", "A82", "A20.40"] },
+        "RB", "ST 104", "B20.02.00.55", "F70.01", "CV 102", "CV 106", "CV 107", "CV 108", "CV 109", "CV 11", "BG 105", "BG 104", "C10.40", "A82.82", "A82.40", "C30", "C20", "C10", "PR", "D20.40", "D20.50", "A82", "A20.40"] },
     Use { name: "Trays and flat boxes", words: "shoes shirt clothes sweets pastry fruit vegetables crate drawer", codes: &[
         "B20.02.00.55", "B15.06.00.55", "B20.02.00.00", "B10.02.00.00", "B40.20.00.00", "F20.60", "TR", "B", "D10", "D20", "FEFCO 042", "FEFCO 043", "FEFCO 045", "FEFCO 077", "FEFCO 0759"] },
-    Use { name: "Display stands", words: "shop counter shelf floor pallet exhibition leaflet poster", codes: &["DS", "F50.01"] },
-    Use { name: "Bags", words: "shopping carrier paper bag", codes: &["BG"] },
-    Use { name: "Envelopes, folders and cards", words: "letter post office paper invitation greeting leaflet brochure disc", codes: &["EN", "FD", "F60"] },
+    Use { name: "Display stands", words: "shop counter shelf floor pallet exhibition leaflet poster", codes: &["DS 101", "DS 110", "ST 103", "DS 203", "ST 102", "DS 180", "DS 1", "DS 2", "DS", "F50.01"] },
+    Use { name: "Bags", words: "shopping carrier paper bag", codes: &["BG 101", "BG 104", "BG 105", "BG 108", "BG"] },
+    Use { name: "Envelopes, folders and cards", words: "letter post office paper invitation greeting leaflet brochure disc", codes: &["EN 102", "FD 101", "EN", "FD", "F60"] },
     Use { name: "Cards, tags and bands", words: "header blister label tag hang hook band sleeve cup jewellery socks", codes: &["CT", "SL", "DS 32", "DS 33", "F80.5"] },
     Use { name: "Dividers and inserts", words: "bottles glass cups protection inside partition padding", codes: &["IN", "F80", "FEFCO 09"] },
 ];
@@ -36,7 +36,9 @@ impl Use {
     pub fn designs(&self) -> Vec<&'static Design> {
         let mut out: Vec<&'static Design> = Vec::new();
         for c in self.codes {
-            let more: Vec<_> = designs().iter().filter(|d| d.code.starts_with(c) && !out.iter().any(|o| std::ptr::eq(*o, *d))).collect();
+            let mut more: Vec<_> = designs().iter().filter(|d| d.code.starts_with(c) && !out.iter().any(|o| std::ptr::eq(*o, *d))).collect();
+            // The plain boxes have the low numbers, and special ones follow.
+            more.sort_by_key(|d| &d.code);
             out.extend(more);
         }
         out

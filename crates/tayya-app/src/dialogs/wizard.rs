@@ -10,7 +10,7 @@ use crate::thumbs::Source;
 use crate::widgets::{list_row, note, number, plain, primary, section};
 use eframe::egui::{self, pos2, vec2, FontId, Frame, Id, Margin, Panel, Sense, Stroke, TextEdit, Ui};
 use tayya_library::Board;
-use tayya_model::{project::blank_project, project::Info, Material, Model3D};
+use tayya_model::{project::blank_project, project::Info, Material};
 
 #[derive(Clone, Copy, PartialEq)]
 enum Start {
@@ -261,8 +261,7 @@ impl Wizard {
         }
         let mut open = id;
         if self.start != Start::Blank {
-            let flat = p.drawing(id).map_or(String::new(), |d| d.name.clone());
-            let three = p.add_drawing(&format!("{flat}_3D"), tayya_model::DrawingKind::Model3D(Model3D::new(id)));
+            let three = p.make_model(id);
             if self.open_3d {
                 open = three;
             }

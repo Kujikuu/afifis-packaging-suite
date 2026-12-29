@@ -3,8 +3,10 @@
 mod component;
 mod editor;
 pub mod export;
+mod find;
 mod help;
 mod layout;
+pub mod part;
 mod plan;
 mod prefs;
 mod props;
@@ -15,6 +17,7 @@ mod wizard;
 pub use component::ComponentParams;
 pub use editor::{my_components, Editor};
 pub use export::{print_pdf, run_from_command_line, Export, Imported, Kind};
+pub use find::Find;
 pub use help::{About, Topic, VERSION};
 pub use layout::{ArrayLayout, AutoLayout, Nesting};
 pub use plan::RunPlanner;
@@ -42,10 +45,12 @@ pub enum Dialog {
     Plan(RunPlanner),
     Export(Export),
     Studio(Box<studio::ClientPicture>),
+    Part(Box<part::AddPart>),
     Imported(Imported),
     Preferences(Page),
     Editor(Box<Editor>),
     Contour(f64),
+    Find(Find),
     Check(Vec<Finding>),
     Unsaved,
     Rescue(Vec<PathBuf>),
@@ -69,9 +74,11 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
         Dialog::Plan(l) => l.show(app, ctx),
         Dialog::Export(e) => e.show(app, ctx),
         Dialog::Studio(s) => s.show(app, ctx),
+        Dialog::Part(p) => p.show(app, ctx),
         Dialog::Imported(i) => i.show(app, ctx),
         Dialog::Preferences(p) => prefs::show(app, ctx, p),
         Dialog::Editor(e) => e.show(app, ctx),
+        Dialog::Find(f) => f.show(app, ctx),
         Dialog::Contour(v) => small::contour(app, ctx, v),
         Dialog::Check(list) => small::findings(app, ctx, list),
         Dialog::Unsaved => small::unsaved(app, ctx),

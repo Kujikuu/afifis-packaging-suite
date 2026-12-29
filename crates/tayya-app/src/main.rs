@@ -11,6 +11,7 @@ mod dialogs;
 mod doc;
 mod files;
 mod gallery;
+mod glue;
 mod icons;
 mod intro;
 mod jobs;

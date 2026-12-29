@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Arc;
-use tayya_library::{Board, Design};
+use tayya_library::Design;
 use tayya_model::{Camera, Material, Model3D, Object, Project};
 
 /// A design opened with its starting sizes.
@@ -43,10 +43,7 @@ impl PartialEq for Source {
     }
 }
 
-pub fn default_material(b: Board) -> Material {
-    let name = if b == Board::Corrugated { "B flute" } else { "GC1 300" };
-    tayya_library::materials().into_iter().find(|m| m.name == name).unwrap_or_default()
-}
+pub use tayya_library::board_for as default_material;
 
 impl Source {
     pub fn key(&self) -> String {
@@ -117,10 +114,12 @@ impl Thumbs {
 fn make(s: &Source) -> Option<(Opened, ColorImage)> {
     let (project, id) = s.open(None).ok()?;
     let mut doc = Doc::new(project, id);
-    let m = doc.project.add_drawing("3D", tayya_model::DrawingKind::Model3D(Model3D::new(id)));
+    let m = doc.project.make_model(id);
     let f = doc.fold(m)?;
     let model = Model3D::new(id);
-    let pic = view3d::picture(&model, &f, f64::MAX, SIZE, SIZE, None, &Camera { zoom: 0.94, ..Default::default() });
+    // A project of the user looks as it was left. A design shows how it works.
+    let body = if matches!(s, Source::Library(_)) { view3d::body_in_library(&model, &f) } else { view3d::body_to_show(&model, &f) };
+    let pic = view3d::picture_of(&body, &model, &f, None, SIZE, SIZE, None, &Camera { zoom: 0.94, ..Default::default() });
     let ev = doc.eval(id);
     let b = ev.bbox();
     let image = ColorImage::from_rgba_unmultiplied([pic.w, pic.h], &pic.rgba);

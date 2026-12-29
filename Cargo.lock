@@ -3749,7 +3749,7 @@ dependencies = [
 
 [[package]]
 name = "tayya"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "ab_glyph",
  "eframe",
@@ -3777,9 +3777,10 @@ dependencies = [
 
 [[package]]
 name = "tayya-fold"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "base64",
+ "flate2",
  "image",
  "openh264",
  "rayon",
@@ -3793,7 +3794,7 @@ dependencies = [
 
 [[package]]
 name = "tayya-geom"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "geo",
  "serde",
@@ -3801,7 +3802,7 @@ dependencies = [
 
 [[package]]
 name = "tayya-io"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "acadrust",
  "base64",
@@ -3819,7 +3820,7 @@ dependencies = [
 
 [[package]]
 name = "tayya-library"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "serde",
  "tayya-geom",
@@ -3828,7 +3829,7 @@ dependencies = [
 
 [[package]]
 name = "tayya-model"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "base64",
  "qrcode",
@@ -3839,7 +3840,7 @@ dependencies = [
 
 [[package]]
 name = "tayya-produce"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "geo",
  "image",
@@ -3852,7 +3853,7 @@ dependencies = [
 
 [[package]]
 name = "tayya-text"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "ab_glyph",
  "harfrust",

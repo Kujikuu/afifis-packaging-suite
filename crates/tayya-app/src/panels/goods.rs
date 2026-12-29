@@ -8,15 +8,16 @@ use crate::view3d::edit_model;
 use crate::widgets::{check, icon_button, list_row, note, number, plain, section};
 use eframe::egui::{self, Frame, Grid, Margin, Ui};
 use std::sync::Arc;
-use tayya_model::goods::{Goods, Shape};
-use tayya_model::{expr::show as num, Project};
+use tayya_fold::goods::Part;
+use tayya_model::goods::{Goods, Shape, Spot};
+use tayya_model::{expr::show as num, DrawingId, Project};
 
 /// Room between the product and the box, in every direction.
 const CLEARANCE: f64 = 2.0;
 
 pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
     let id = d.active;
-    let Some(list) = d.model(id).map(|m| m.goods.clone()) else { return };
+    let list = d.goods(id);
     let pick = egui::Id::unique("goods").with(id);
     let mut at = ui.data(|x| x.get_temp::<usize>(pick)).unwrap_or(0).min(list.len().saturating_sub(1));
 
@@ -31,6 +32,10 @@ pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
                         ui.close();
                     }
                 }
+                if ui.button(tr("Another box or part...")).clicked() {
+                    app.queue.push(crate::command::Cmd::AddPart);
+                    ui.close();
+                }
                 if ui.button(tr("3D model from a file...")).clicked() {
                     app.queue.push(crate::command::Cmd::ImportModel);
                     ui.close();
@@ -41,13 +46,16 @@ pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
                 at = list.len();
             }
             if ui.add_enabled_ui(!list.is_empty(), |ui| icon_button(ui, "delete", 26.0, false, "Delete product")).inner.clicked() {
-                d.change("Delete product", |p| edit_model(p, id, |m| drop(m.goods.remove(at))));
+                match list[at].shape {
+                    Shape::Part(m) => remove_part(d, at, m),
+                    _ => drop(d.change("Delete product", |p| edit_model(p, id, |m| drop(m.goods.remove(at))))),
+                }
                 at = at.saturating_sub(1);
             }
         });
     });
     // Adding and deleting changed the list.
-    let Some(list) = d.model(id).map(|m| m.goods.clone()) else { return };
+    let list = d.goods(id);
     ui.data_mut(|x| x.insert_temp(pick, at));
     if list.is_empty() {
         Frame::new().inner_margin(Margin::symmetric(12, 8)).show(ui, |ui| {
@@ -65,28 +73,41 @@ pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
             ui.spacing_mut().item_spacing.y = 5.0;
             let mut g = list[at.min(list.len() - 1)].clone();
             if fields(ui, &mut g) {
-                d.change_running("Change product", &format!("goods {at}"), |p| edit_model(p, id, |m| m.goods[at] = g));
+                set(d, at, g);
             }
-            let size = space_for(&list);
+            let size = d.fold(id).map_or([0.0; 3], |f| space_for(&list, &f.parts));
             section(ui, "Box");
             note(ui, &format!("The products need {} x {} x {} mm", num(size[0], 1), num(size[1], 1), num(size[2], 1)));
             if plain(ui, "Fit box to products").clicked() {
-                let t = d.fold(id).map_or(0.0, |f| f.material.real_thickness);
-                let done = d.change("Fit box to products", |p| fit_box(p, size, t));
-                if !done {
-                    app.fail("This box has no length, width and height to change");
-                }
+                fit(app, d, &list);
             }
         });
     });
 }
 
-/// The product in the easy view: which one, how big, and a box that fits it.
+/// What stands in the box or beside it, in the easy view: which one, how big, where, and a box that fits it.
 pub fn easy(app: &mut App, d: &mut Doc, ui: &mut Ui) {
-    use crate::simple::{size_box, wide_button};
+    use crate::simple::wide_button;
     let id = d.active;
-    let Some(list) = d.model(id).map(|m| m.goods.clone()) else { return };
-    let Some(first) = list.first() else {
+    let list = d.goods(id);
+    let pick = egui::Id::unique("easy goods").with(id);
+    let at = ui.data(|x| x.get_temp::<usize>(pick)).unwrap_or(usize::MAX).min(list.len().saturating_sub(1));
+    if list.len() > 1 {
+        for (i, g) in list.iter().enumerate() {
+            if list_row(ui, &g.name, "box3d", i == at, 0.0).clicked() {
+                ui.data_mut(|x| x.insert_temp(pick, i));
+            }
+        }
+    }
+    if let Some(g) = list.get(at) {
+        if let Shape::Part(m) = g.shape {
+            easy_part(app, d, ui, at, m);
+        } else {
+            easy_product(app, d, ui, at, &list);
+        }
+        ui.add_space(4.0);
+    }
+    if list.is_empty() {
         ui.columns(3, |col| {
             for (ui, (name, shape)) in col.iter_mut().zip(shapes()) {
                 if ui.add_sized([92.0, 30.0], egui::Button::new(tr(name))).clicked() {
@@ -97,11 +118,18 @@ pub fn easy(app: &mut App, d: &mut Doc, ui: &mut Ui) {
         if wide_button(ui, "import", "A 3D model from a file...").clicked() {
             app.queue.push(crate::command::Cmd::ImportModel);
         }
-        return;
-    };
-    let mut g = first.clone();
+    }
+    if wide_button(ui, "library", "Another box or part...").clicked() {
+        app.queue.push(crate::command::Cmd::AddPart);
+    }
+}
+
+fn easy_product(app: &mut App, d: &mut Doc, ui: &mut Ui, at: usize, list: &[Goods]) {
+    use crate::simple::{size_box, wide_button};
+    let id = d.active;
+    let mut g = list[at].clone();
     let size = |ui: &mut Ui, name: &str, v: &mut f64| {
-        if let Some(x) = size_box(ui, egui::Id::unique(("product", name)), name, *v, "mm", false) {
+        if let Some(x) = size_box(ui, egui::Id::unique(("product", at, name)), name, *v, "mm", false) {
             *v = x;
         }
     };
@@ -120,19 +148,79 @@ pub fn easy(app: &mut App, d: &mut Doc, ui: &mut Ui) {
             size(ui, "Height", h);
             size(ui, "Neck", neck);
         }
-        Shape::Model(_) => {}
+        Shape::Model(_) | Shape::Part(_) => {}
     }
-    if g != *first {
-        d.change_running("Change product", "goods 0", |p| edit_model(p, id, |m| m.goods[0] = g));
+    if g != list[at] {
+        set(d, at, g);
     }
     if wide_button(ui, "zoom-fit", "Fit the box to the product").clicked() {
-        let (need, t) = (space_for(&list), d.fold(id).map_or(0.0, |f| f.material.real_thickness));
-        if !d.change("Fit box to products", |p| fit_box(p, need, t)) {
-            app.fail("This box has no length, width and height to change");
-        }
+        fit(app, d, list);
     }
     if wide_button(ui, "delete", "Take the product out").clicked() {
-        d.change("Delete product", |p| edit_model(p, id, |m| m.goods.clear()));
+        d.change("Delete product", |p| edit_model(p, id, |m| drop(m.goods.remove(at))));
+    }
+}
+
+/// Another box of the project: where it stands and how many there are.
+fn easy_part(app: &mut App, d: &mut Doc, ui: &mut Ui, at: usize, model: DrawingId) {
+    use crate::simple::{choice, wide_button};
+    let list = d.goods(d.active);
+    let mut g = list[at].clone();
+    let spots = [Spot::Inside, Spot::OnTop, Spot::Beside];
+    let now = if g.at == [0.0; 3] { spots.iter().position(|s| *s == g.spot).unwrap_or(9) } else { 9 };
+    if let Some(i) = choice(ui, &["Inside", "On top", "Beside"], now) {
+        (g.spot, g.at) = (spots[i], [0.0; 3]);
+    }
+    note(ui, "How many: in length, in width, on top of each other");
+    ui.horizontal(|ui| {
+        for (i, n) in g.count.iter_mut().enumerate() {
+            let mut v = f64::from(*n);
+            number(ui, ui.scope_id().with(("easy count", at, i)), &mut v, 82.0);
+            *n = v.round().clamp(1.0, 50.0) as u32;
+        }
+    });
+    if wide_button(ui, "rotate", "Turn it").clicked() {
+        g.turn[2] = (g.turn[2] + 90.0) % 360.0;
+    }
+    if g != list[at] {
+        set(d, at, g.clone());
+    }
+    if g.spot == Spot::Inside && wide_button(ui, "zoom-fit", "Fit the box to it").clicked() {
+        fit(app, d, &list);
+    }
+    if wide_button(ui, "edit", "Its sizes and artwork").clicked() {
+        app.simple.go_to = d.project.root_one_up(model);
+    }
+    if wide_button(ui, "delete", "Take it out").clicked() {
+        remove_part(d, at, model);
+    }
+}
+
+/// Changes a product. A number that was typed takes the place of a formula.
+fn set(d: &mut Doc, at: usize, mut g: Goods) {
+    let id = d.active;
+    let Some(before) = d.goods(id).get(at).cloned() else { return };
+    g.free_changed(&before);
+    d.change_running("Change product", &format!("goods {at}"), |p| edit_model(p, id, |m| m.goods[at] = g));
+}
+
+/// Takes a part out of the picture, and out of the project when nothing else uses it.
+fn remove_part(d: &mut Doc, at: usize, model: DrawingId) {
+    let id = d.active;
+    d.change("Delete part", |p| {
+        edit_model(p, id, |m| drop(m.goods.remove(at)));
+        let used = |x: &tayya_model::Drawing| matches!(&x.kind, tayya_model::DrawingKind::Model3D(m) if m.goods.iter().any(|g| g.shape == Shape::Part(model)));
+        if let (false, Some(root)) = (p.drawings.iter().any(used), p.root_one_up(model)) {
+            p.delete_drawing(root);
+        }
+    });
+}
+
+fn fit(app: &mut App, d: &mut Doc, list: &[Goods]) {
+    let id = d.active;
+    let (need, t) = d.fold(id).map_or(([0.0; 3], 0.0), |f| (space_for(list, &f.parts), f.material.real_thickness));
+    if !d.change("Fit box to products", |p| fit_box(p, id, need, t)) {
+        app.fail("This box has no length, width and height to change");
     }
 }
 
@@ -176,6 +264,7 @@ fn fields(ui: &mut Ui, g: &mut Goods) -> bool {
                 row(ui, "Height", &mut [h], "mm");
                 row(ui, "Neck", &mut [neck], "mm");
             }
+            Shape::Part(_) => {}
             Shape::Model(_) => {
                 let mut percent = g.scale * 100.0;
                 row(ui, "Scale", &mut [&mut percent], "%");
@@ -189,6 +278,15 @@ fn fields(ui: &mut Ui, g: &mut Goods) -> bool {
         row(ui, "How many", &mut [x, y, z], "");
         g.count = count.map(|v| v.round().clamp(1.0, 50.0) as u32);
         row(ui, "Gap", &mut [&mut g.gap], "mm");
+        note(ui, "Place");
+        let spots = [(Spot::Inside, "Inside"), (Spot::OnTop, "On top"), (Spot::Beside, "Beside")];
+        let name = spots.iter().find(|s| s.0 == g.spot).map_or("", |s| s.1);
+        crate::widgets::combo("place of the product").width(110.0).selected_text(tr(name)).show_ui(ui, |ui| {
+            for (s, name) in spots {
+                ui.selectable_value(&mut g.spot, s, tr(name));
+            }
+        });
+        ui.end_row();
         let [x, y, z] = &mut g.at;
         row(ui, "Move", &mut [x, y, z], "mm");
     });
@@ -201,7 +299,7 @@ fn fields(ui: &mut Ui, g: &mut Goods) -> bool {
         Shape::Block { l, b, h } => [l, b, h].into_iter().for_each(least),
         Shape::Can { d, h } => [d, h].into_iter().for_each(least),
         Shape::Bottle { d, h, neck } => [d, h, neck].into_iter().for_each(least),
-        Shape::Model(_) => {}
+        Shape::Model(_) | Shape::Part(_) => {}
     }
     g.scale = g.scale.clamp(0.0001, 10_000.0);
     *g != before
@@ -219,24 +317,25 @@ pub fn add_model(d: &mut Doc, name: &str, solid: tayya_model::goods::Solid) {
 }
 
 /// Space that all products take up together.
-pub fn space_for(list: &[Goods]) -> [f64; 3] {
-    let shown = || list.iter().filter(|g| !g.hidden);
+pub fn space_for(list: &[Goods], parts: &[Part]) -> [f64; 3] {
+    let group = |g: &Goods| g.group_size(tayya_fold::goods::size(g, parts));
+    let shown = || list.iter().filter(|g| !g.hidden && g.spot == Spot::Inside);
     [0, 1, 2].map(|i| {
         // On the floor plan things sit around the middle, and upwards they start at the floor.
-        let half = shown().map(|g| g.at[i].abs() + g.group_size()[i] / 2.0).fold(0.0, f64::max) * 2.0;
+        let half = shown().map(|g| g.at[i].abs() + group(g)[i] / 2.0).fold(0.0, f64::max) * 2.0;
         if i < 2 {
             half
         } else {
-            shown().map(|g| g.at[2] + g.group_size()[2]).fold(0.0, f64::max)
+            shown().map(|g| g.at[2] + group(g)[2]).fold(0.0, f64::max)
         }
     })
 }
 
 /// Gives the main sizes of the box the space that is needed, plus the board and a little room.
-fn fit_box(p: &mut Project, size: [f64; 3], board: f64) -> bool {
+fn fit_box(p: &mut Project, id: DrawingId, size: [f64; 3], board: f64) -> bool {
     let mut found = 0;
     for (names, v) in [(["L", "A"], size[0]), (["B", "W"], size[1]), (["H", "H"], size[2])] {
-        let row = p.params.rows.iter_mut().find(|r| r.group == "Main" && names.contains(&r.name.as_str()));
+        let row = p.table_mut(id).rows.iter_mut().find(|r| r.group == "Main" && (!r.hidden || r.name == "A") && names.contains(&r.name.as_str()));
         if let Some(r) = row {
             r.expr = num((v + CLEARANCE + 2.0 * board).ceil(), 0);
             found += 1;

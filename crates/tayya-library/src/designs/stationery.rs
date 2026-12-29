@@ -5,15 +5,15 @@ use super::blank::{piece, tray, Piece};
 use super::ecma_a::{BOTTOM, TOP};
 use super::{Board, Design};
 
-type Sizes = &'static [(&'static str, &'static str)];
+pub(super) type Sizes = &'static [(&'static str, &'static str)];
 /// Number, title, base, length, width, sides, sizes.
-type Row = (&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, Sizes);
+pub(super) type Row = (&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, Sizes);
 
-fn new(no: &str, title: &str, folder: &str) -> Design {
+pub(super) fn new(no: &str, title: &str, folder: &str) -> Design {
     Design::new(no, title, folder, Board::Carton)
 }
 
-fn sized(mut d: Design, sizes: Sizes) -> Design {
+pub(super) fn sized(mut d: Design, sizes: Sizes) -> Design {
     for (n, v) in sizes {
         d = d.set(n, v);
     }
@@ -21,18 +21,27 @@ fn sized(mut d: Design, sizes: Sizes) -> Design {
 }
 
 /// Seams on both sides and the bottom for a bag of two panels.
-const FLAT_BAG: &str = "B wall=B-2:a180:s2:i0.5 L glue=12:a180:q6:r2 R glue=12:a180:q6:r2";
+pub(super) const FLAT_BAG: &str = "B wall=B-2:a180:s2:i0.5 L glue=12:a180:q6:r2 R glue=12:a180:q6:r2";
+
+/// A glued paper bag without a top: closed at the bottom, and with a crease in both sides.
+pub(super) fn bag(no: &str, title: &str, bottom: &'static str) -> Design {
+    let mut d = new(no, title, "Bags").base("base4").on("glue_flap", 0, &["b0", "t0"]).on(bottom, 0, BOTTOM).mirrored();
+    // The block bottom has no cuts.
+    if bottom != "web_seal" {
+        d = d.with("LP", 1);
+    }
+    d.on("bag_gusset", 0, &["t1", "t2"]).on("bag_gusset", 0, &["t3", "t4"]).set("SF", 20).set("GL", 18).set("GLA", 5)
+}
+
+/// A panel over the opening, and one more that goes down over the front.
+pub(super) fn over_the_front(d: Design) -> Design {
+    let d = d.on("leaf", 0, &["t2", "t3"]).with("LH", "B").with("LS", 6).with("LN", 1);
+    let lid = d.last();
+    d.on("leaf", lid, &["l1", "r1"])
+}
 
 fn bags() -> Vec<Design> {
     const FOLDER: &str = "Bags";
-    // Closed at the bottom without a cut, and with a crease in both sides.
-    let bag = |no: &str, title: &str, bottom: &'static str| {
-        let mut d = new(no, title, FOLDER).base("base4").on("glue_flap", 0, &["b0", "t0"]).on(bottom, 0, BOTTOM).mirrored();
-        if bottom != "web_seal" {
-            d = d.with("LP", 1);
-        }
-        d.on("bag_gusset", 0, &["t1", "t2"]).on("bag_gusset", 0, &["t3", "t4"]).set("SF", 20).set("GL", 18).set("GLA", 5)
-    };
     let front = |d: Design| d.on("front_here", 0, &["t0", "t1"]);
     let hands = |d: Design| d.on("hand_hole", 0, &["t0", "t1"]).on("hand_hole", 0, &["t2", "t3"]).set("HW", 80).set("HH", 25).set("HE", 40);
     let window = |d: Design| d.on("window", 0, &["t0", "t1"]).with("WW", "W*0.6").with("WH", "H*0.4").with("WY", "H*0.35");
@@ -43,7 +52,7 @@ fn bags() -> Vec<Design> {
         }
         d
     };
-    let flap = |d: Design, depth: &str| d.on("leaf", 0, &["t2", "t3"]).with("LH", depth).with("LA", 175).with("LS", 6).with("LR", 12).with("LN", 6);
+    let flap = |d: Design, depth: &str| over_the_front(d).with("LH", depth).with("LS", 7).with("LO", -1).with("LR", 12).with("LN", 6);
     let mut v = vec![
         front(window(bag("BG 109", "Carrier bag with cord handles and a window", "web_seal").on("bag_top", 0, TOP))),
         front(hands(bag("BG 110", "Carrier bag with cut-out handles, crash-lock bottom", "crash_lock"))),
@@ -122,7 +131,15 @@ fn envelopes() -> Vec<Design> {
             &[("L", "250"), ("B", "180"), ("H", "25"), ("TH", "60")],
         ),
         ("EN 118", "Money envelope with a tongue lock", "panel", "L", "B", "", &[("L", "90"), ("B", "170"), ("TH", "45")]),
-        ("EN 119", "Seed packet, open top", "panel", "L", "B", "R pad=L-1:a180:s2 {<glue=10:a180:s3} T lid=25:a180:s9:q4:r3:o-1", &[("L", "80"), ("B", "115")]),
+        (
+            "EN 119",
+            "Seed packet, open top",
+            "panel",
+            "L",
+            "B",
+            "R pad=L-1:a180:s2 {>glue=10:a180:s3} L glue=10:a180:s4:q4:o-1 T lid=25:a180:s9:q4:r3:o-2",
+            &[("L", "80"), ("B", "115")],
+        ),
         (
             "EN 120",
             "Envelope with a round window for a disc",
@@ -213,12 +230,12 @@ fn envelopes() -> Vec<Design> {
     v
 }
 
-const FOLDERS: &str = "Folders and cards";
+pub(super) const FOLDERS: &str = "Folders and cards";
 
 /// Folders for papers. `P` puts the first pocket below the left panel.
 fn folders() -> Vec<Design> {
-    const POCKET: &str = "B tuck=PH:a180:s4:o0:i0:r0 {<glue=15:a180:s3}";
-    const RIGHT: &str = "tuck=PH:a180:s4:o0:i0:r0";
+    const POCKET: &str = "B tuck=PH:a180:s4:o0:i0:r0 {>glue=15:a180:s3}";
+    const RIGHT: &str = "tuck=PH:a180:s4:o0:i0:r0[-,glue=15:a180:s3]";
     let rows: Vec<(&str, &str, String)> = vec![
         ("FD 111", "A4 folder with one pocket and card slits", format!("R pad=L:a160:s6 {POCKET}")),
         ("FD 112", "A4 folder with a slanted pocket", "R pad=L:a160:s6".into()),
@@ -230,7 +247,7 @@ fn folders() -> Vec<Design> {
         ("FD 118", "Folder with a closing flap", format!("R pad=L:a160:s6 pad=60:a160:s7:q20:r15 {POCKET}")),
         ("FD 119", "File folder with a tab", "R pad=L:a150:s6 T pad=0.5:a0".into()),
         ("FD 120", "Folder with a deep pocket for samples", "R pad=L:a85:s6 B wall=SP:s4 wall=PH:s5 {wall=SP:s3}".into()),
-        ("FD 121", "Folder with double panels", format!("R pad=L:a160:s6 B tuck=PH:a180:s4:o-1:i0:r0 {{<glue=15:a180:s3}} T inner=B*0.98:s2")),
+        ("FD 121", "Folder with double panels", format!("R pad=L:a160:s6 B tuck=PH:a180:s4:o-1:i0:r0 {{>glue=15:a180:s3}} T inner=B*0.98:s2")),
         ("FD 122", "Folder with an upright pocket", "R pad=L:a160:s6 L tuck=PH:a180:s4:o0:i0:r0 {glue=14:a180:s3}".into()),
         ("FD 123", "Wallet folder with three flaps", "R pad=SP:a90:s6 pad=L:a90:s7 B dust=70:a180:s5:q8 T dust=70:a180:s5:q8 L dust=70:a180:s4:q8:o2".into()),
         ("FD 124", "Menu holder with corner slits", "R pad=L:a160:s6".into()),
@@ -402,7 +419,7 @@ fn retail() -> Vec<Design> {
             "T wall=H lid=B window=B*0.2 wall=H:s10 glue=20:s11:o-1",
             &[("L", "120"), ("B", "160"), ("H", "40")],
         ),
-        ("CT 116", "Key card holder", "panel", "L", "B", "R pad=L:a165:s6 B tuck=B*0.5:a180:s4:o0:i0:r0 {<glue=8:a180:s3}", &[("L", "62"), ("B", "95")]),
+        ("CT 116", "Key card holder", "panel", "L", "B", "R pad=L:a165:s6 B tuck=B*0.5:a180:s4:o0:i0:r0 {>glue=8:a180:s3}", &[("L", "62"), ("B", "95")]),
     ];
     let mut v = Vec::new();
     for r in ROWS {

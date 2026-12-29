@@ -7,9 +7,9 @@ use crate::command::Cmd;
 use crate::doc::Doc;
 use crate::lang::tr;
 use crate::theme::pal;
-use eframe::egui::{pos2, vec2, Align2, FontId, Id, Sense, Ui};
+use eframe::egui::{pos2, vec2, Align2, FontId, Id, RichText, Sense, Ui};
 use tayya_model::{expr::show as num, DrawingId, DrawingKind, Layout, Method, Sheet};
-use tayya_produce::{automatic, Blank, Candidate, CostInput};
+use tayya_produce::{automatic, better, Blank, Candidate, CostInput};
 
 /// The best way for every sheet, worked out again when the box or the gap changes.
 #[derive(Default)]
@@ -21,19 +21,10 @@ pub struct Choices {
 /// Boxes to make when nobody said how many.
 const RUN: u32 = 5000;
 
-/// Paper formats are for the plotter, not for the press.
-fn press_sheets(app: &App) -> Vec<Sheet> {
-    app.prefs.all_sheets().into_iter().filter(|s| !s.name.starts_with(['A', 'B'])).collect()
-}
-
 /// The best candidate of every sheet, in the order of the list. Sheets that are too small are left out.
 fn best(blank: &Blank, sheets: &[Sheet], gap: f64) -> Vec<Candidate> {
     let all = automatic(blank, sheets, (gap, gap), true);
-    sheets
-        .iter()
-        .filter_map(|s| all.iter().filter(|c| c.sheet.name == s.name && c.ups > 0).max_by(|a, b| a.ups.cmp(&b.ups).then(b.waste.total_cmp(&a.waste))))
-        .cloned()
-        .collect()
+    sheets.iter().filter_map(|s| all.iter().filter(|c| c.sheet.name == s.name && c.ups > 0).max_by(|a, b| better(a, b))).cloned().collect()
 }
 
 fn layout(c: &Candidate, source: DrawingId, run: u32) -> Layout {
@@ -51,7 +42,8 @@ fn layout(c: &Candidate, source: DrawingId, run: u32) -> Layout {
 
 /// Lays the box out on the usual sheet, or on the next one that it fits on.
 pub fn first(app: &mut App, root: DrawingId) {
-    let (sheets, gap) = (press_sheets(app), app.prefs.gap);
+    let machine = app.prefs.machine.clone();
+    let (sheets, gap) = (app.prefs.press_sheets(machine.as_ref()), app.prefs.gap);
     let usual = app.prefs.last_sheet.clone();
     let made = app
         .with_doc(|_, d| {
@@ -60,7 +52,10 @@ pub fn first(app: &mut App, root: DrawingId) {
             let pick = list.iter().find(|c| c.sheet.name == usual).or_else(|| list.iter().find(|c| c.sheet.name == "700 x 1000")).or(list.first())?;
             let name = format!("{}_Layout", d.project.drawing(root).map_or("Box", |x| x.name.as_str()));
             let l = layout(pick, root, RUN);
-            Some(d.change("New layout", |p| p.add_drawing(&name, DrawingKind::Layout(l))))
+            Some(d.change("New layout", |p| {
+                p.machine = p.machine.take().or(machine);
+                p.add_drawing(&name, DrawingKind::Layout(l))
+            }))
         })
         .flatten();
     if made.is_none() {
@@ -91,6 +86,10 @@ pub fn show(app: &mut App, ui: &mut Ui) {
         ui.add_space(4.0);
         fact(ui, "Boxes on a sheet", &s.ups.to_string(), true);
         fact(ui, "Sheets for the job", &num(s.sheets as f64, 0), true);
+        if let Some(m) = s.roll {
+            fact(ui, "Cut every", &format!("{} mm", num(l.sheet.w, 0)), true);
+            fact(ui, "Length of the roll", &format!("{} m", num(m, 0)), true);
+        }
         fact(ui, "Waste", &format!("{}%", num(s.waste * 100.0, 1)), true);
         if let Some((one, total)) = price {
             fact(ui, "Cost of one box", &format!("{one:.3}"), true);
@@ -108,6 +107,9 @@ pub fn show(app: &mut App, ui: &mut Ui) {
     }
     if fold_out(ui, "Gap and margins") {
         gaps(app, ui, &l);
+    }
+    if fold_out(ui, "Rolls and machine") {
+        super::machine::show(app, ui);
     }
     if fold_out(ui, "More ways to fill a sheet") {
         hint(ui, "Try every sheet and pattern, put different boxes on one sheet, or plan several jobs together.");
@@ -150,12 +152,14 @@ fn price_on(d: &mut Doc, c: &Candidate, blank: &Blank, run: u32) -> Option<f64> 
 
 fn sheets(app: &mut App, ui: &mut Ui, l: &Layout) {
     let c = pal(ui);
-    let all = press_sheets(app);
+    let machine = app.doc().and_then(|d| d.project.machine.clone());
+    let all = app.prefs.press_sheets(machine.as_ref());
+    let refused = machine.as_ref().and_then(|m| m.refuses(&l.sheet));
     let mut kept = std::mem::take(&mut app.simple.sheets);
     let mut pick = None;
     app.with_doc(|_, d| {
         let blank = d.blank(l.source);
-        let key = format!("{} {} {} {:?} {}", blank.bbox.w(), blank.bbox.h(), blank.area, blank.outlines.len(), l.gap_x);
+        let key = format!("{} {} {} {:?} {}", blank.bbox.w(), blank.bbox.h(), blank.area, blank.outlines.len(), l.gap_x) + &format!("{all:?}");
         if kept.key != key {
             kept = Choices { key, list: best(&blank, &all, l.gap_x) };
         }
@@ -170,7 +174,11 @@ fn sheets(app: &mut App, ui: &mut Ui, l: &Layout) {
             let x = |f: f32, up: f32| pos2(r.left() + r.width() * f, r.center().y + up);
             let say = |at, side, t: String, size: f32, ink| ui.painter().text(at, side, tr(t), FontId::proportional(size), ink);
             say(x(0.03, -7.0), Align2::LEFT_CENTER, k.sheet.name.clone(), crate::theme::LARGE, c.ink);
-            say(x(0.03, 9.0), Align2::LEFT_CENTER, format!("{} on a sheet, {}% waste", k.ups, num(k.waste * 100.0, 0)), crate::theme::NOTE, c.muted);
+            let mut about = format!("{} on a sheet, {}% waste", k.ups, num(k.waste * 100.0, 0));
+            if k.sheet.roll.is_some() {
+                about = format!("{} on every {} mm, {}% waste", k.ups, num(k.sheet.w, 0), num(k.waste * 100.0, 0));
+            }
+            say(x(0.03, 9.0), Align2::LEFT_CENTER, about, crate::theme::NOTE, c.muted);
             if let Some(v) = cost {
                 let cheap = v <= least * 1.0001;
                 say(x(0.97, if cheap { -7.0 } else { 0.0 }), Align2::RIGHT_CENTER, format!("{v:.3}"), crate::theme::LARGE, c.ink);
@@ -188,6 +196,12 @@ fn sheets(app: &mut App, ui: &mut Ui, l: &Layout) {
             change(d, "Change sheet", |l| *l = Layout { marks: l.marks, ..new });
         }
     });
+    if let Some(m) = &machine {
+        if let Some(why) = refused {
+            ui.label(RichText::new(tr(why)).color(c.bad));
+        }
+        hint(ui, &format!("Only sheets for {}", tr(&m.name)));
+    }
     app.simple.sheets = kept;
     if let Some(k) = pick {
         app.prefs.last_sheet = k.sheet.name;

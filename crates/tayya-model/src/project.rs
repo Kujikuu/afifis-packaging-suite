@@ -3,7 +3,7 @@ use crate::drawing::*;
 use crate::expr::Values;
 use crate::material::Material;
 use crate::object::*;
-use crate::params::{ParamTable, RowResult};
+use crate::params::{ParamTable, RowResult, BOARD, MAIN};
 use crate::style::{system_styles, Style, StyleId};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
@@ -73,6 +73,9 @@ pub struct Project {
     pub drawings: Vec<Drawing>,
     pub cost: Vec<CostRow>,
     pub next_drawing: DrawingId,
+    /// The press or die cutter that the sheets have to run on.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub machine: Option<crate::Machine>,
 }
 
 /// A one-up after all its formulas are worked out.
@@ -124,6 +127,7 @@ impl Default for Project {
             drawings: vec![],
             cost: vec![],
             next_drawing: 1,
+            machine: None,
         }
     }
 }
@@ -172,6 +176,80 @@ impl Project {
         }
         None
     }
+    /// All boxes and parts, the main one first.
+    pub fn parts(&self) -> impl Iterator<Item = (DrawingId, &Drawing, &OneUp)> {
+        let one = |d| match d {
+            &Drawing { id, kind: DrawingKind::OneUp(ref o), .. } => Some((id, d, o)),
+            _ => None,
+        };
+        self.drawings.iter().filter_map(one)
+    }
+    /// The 3D drawing of a box, if it has one.
+    pub fn model_of(&self, one: DrawingId) -> Option<DrawingId> {
+        self.drawings.iter().find(|d| matches!(&d.kind, DrawingKind::Model3D(m) if m.source == one)).map(|d| d.id)
+    }
+    /// The same, and a new one when there is none yet.
+    pub fn make_model(&mut self, one: DrawingId) -> DrawingId {
+        self.model_of(one).unwrap_or_else(|| {
+            let name = format!("{}_3D", self.drawing(one).map_or("Box", |d| d.name.as_str()));
+            self.add_drawing(&name, DrawingKind::Model3D(Model3D::new(one)))
+        })
+    }
+
+    /// The parameters that a drawing works with: those of the project, or of its own part.
+    pub fn table(&self, id: DrawingId) -> &ParamTable {
+        self.root_one_up(id).and_then(|r| self.one_up(r)?.own.as_ref()).unwrap_or(&self.params)
+    }
+    pub fn table_mut(&mut self, id: DrawingId) -> &mut ParamTable {
+        let own = self.root_one_up(id).filter(|r| self.one_up(*r).is_some_and(|o| o.own.is_some()));
+        // Looked up twice, because the borrow of the first look can't end early.
+        match own.and_then(|r| self.drawings.iter().position(|d| d.id == r)) {
+            Some(i) => match &mut self.drawings[i].kind {
+                DrawingKind::OneUp(OneUp { own: Some(t), .. }) => t,
+                _ => &mut self.params,
+            },
+            None => &mut self.params,
+        }
+    }
+    /// What the formulas of a flat box can use from outside: the numbers of its board, and the
+    /// values of the main box when it is another part.
+    pub fn outside(&self, id: DrawingId) -> Values {
+        let mut out = Values::default();
+        let Some(one) = self.one_up(id) else { return out };
+        out.vars.extend(one.material.extra.iter().map(|(n, v)| (format!("{BOARD}{n}"), *v)));
+        if one.own.is_some() {
+            let main = self.parts().find(|p| p.2.own.is_none()).map(|p| (p.0, p.2.material.thickness));
+            let values = main.map(|(m, t)| self.params.evaluate_with(t, &self.outside(m)).0).unwrap_or_default();
+            out.vars.extend(values.vars.into_iter().filter(|v| !v.0.starts_with(BOARD)).map(|(n, v)| (format!("{MAIN}{n}"), v)));
+        }
+        out
+    }
+
+    /// Takes a box out of another project in as one more part, with sizes of its own. Gives its flat
+    /// drawing and its 3D drawing.
+    pub fn take_in(&mut self, other: Project, id: DrawingId, name: &str) -> Option<(DrawingId, DrawingId)> {
+        let mut one = other.one_up(id)?.clone();
+        one.own = Some(other.table(id).clone());
+        let folded = other.drawings.iter().find_map(|d| match &d.kind {
+            DrawingKind::Model3D(m) if m.source == id => Some(m.clone()),
+            _ => None,
+        });
+        for (k, v) in other.components {
+            self.components.entry(k).or_insert(v);
+        }
+        for s in other.styles {
+            if !self.styles.iter().any(|x| x.id == s.id) {
+                self.styles.push(s);
+            }
+        }
+        let flat = self.add_drawing(name, DrawingKind::OneUp(one));
+        let mut m = folded.unwrap_or_else(|| Model3D::new(flat));
+        // What stood in it belongs to the other project.
+        (m.source, m.goods) = (flat, vec![]);
+        let name = format!("{}_3D", self.drawing(flat)?.name);
+        Some((flat, self.add_drawing(&name, DrawingKind::Model3D(m))))
+    }
+
     /// Deletes a drawing and everything made from it.
     pub fn delete_drawing(&mut self, id: DrawingId) {
         let mut gone = vec![id];
@@ -182,6 +260,11 @@ impl Project {
             i += 1;
         }
         self.drawings.retain(|d| !gone.contains(&d.id));
+        for d in &mut self.drawings {
+            if let DrawingKind::Model3D(m) = &mut d.kind {
+                m.goods.retain(|g| !matches!(g.shape, crate::goods::Shape::Part(x) if gone.contains(&x)));
+            }
+        }
     }
 
     pub fn style(&self, id: StyleId) -> &Style {
@@ -209,7 +292,7 @@ impl Project {
                 own.push(p.name.clone());
                 continue;
             }
-            self.params.add(p.clone());
+            self.table_mut(drawing).add(p.clone());
         }
         self.components.insert(def.id.clone(), def.source.clone());
         let one = self.one_up_mut(drawing)?;
@@ -223,8 +306,8 @@ impl Project {
     pub fn evaluate(&self, id: DrawingId, defs: &mut DefCache) -> Evaluated {
         let mut ev = Evaluated::default();
         let Some(one) = self.one_up(id) else { return ev };
-        let (values, rows) = self.params.evaluate(one.material.thickness);
-        for (p, r) in self.params.rows.iter().zip(&rows) {
+        let (values, rows) = self.table(id).evaluate_with(one.material.thickness, &self.outside(id));
+        for (p, r) in self.table(id).rows.iter().zip(&rows) {
             if let Err(e) = r {
                 ev.problems.push(format!("{}: {e}", p.name));
             }
@@ -489,6 +572,30 @@ mod tests {
         let to = ["tl", "tr"].map(|n| PointRef::Of { instance: a, point: n.into() }).to_vec();
         p.add_component(id, &flap, vec![], Placement::Attached { to, mirror: false }).unwrap();
         (p, id)
+    }
+
+    #[test]
+    fn a_second_box_keeps_its_own_sizes() {
+        let make = |size: &str| {
+            let mut p = Project::default();
+            p.params.add(crate::Param { name: "L".into(), group: "Main".into(), expr: size.into(), ..Default::default() });
+            let id = p.add_drawing("Box", DrawingKind::OneUp(OneUp::default()));
+            (p, id)
+        };
+        let (mut p, first) = make("300");
+        let (q, id) = make("50");
+        let (flat, m) = p.take_in(q, id, "Tray").unwrap();
+        p.table_mut(m).set("L", "main_L/2");
+        let mut defs = DefCache::default();
+        assert_eq!(p.evaluate(flat, &mut defs).values.vars["L"], 150.0);
+        p.table_mut(first).set("L", "200");
+        assert_eq!(p.evaluate(flat, &mut defs).values.vars["L"], 100.0);
+        // Without the tray, nothing of it stays in the picture of the box.
+        let mut shown = Model3D::new(first);
+        shown.goods.push(crate::Goods::new("Tray", crate::goods::Shape::Part(m)));
+        let shown = p.add_drawing("Box_3D", DrawingKind::Model3D(shown));
+        p.delete_drawing(flat);
+        assert!(p.drawings.len() == 2 && matches!(&p.drawing(shown).unwrap().kind, DrawingKind::Model3D(m) if m.goods.is_empty()));
     }
 
     #[test]

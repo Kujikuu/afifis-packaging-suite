@@ -34,7 +34,8 @@ pub fn show(app: &mut App, ui: &mut Ui) {
                 big_action(app, ui, cmd);
             }
             if app.prefs.simple {
-                uses(app, ui);
+                ui.add_space(18.0);
+                app.browser.uses(ui);
             }
             // The other language is offered in its own words.
             ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
@@ -105,7 +106,9 @@ fn designs(app: &mut App, ui: &mut Ui) {
     let mut b = std::mem::take(&mut app.browser);
     let simple = app.prefs.simple;
     ui.horizontal(|ui| {
-        ui.label(egui::RichText::new(tr(if simple { "What do you want to make?" } else { "Start from a design" })).font(theme::strong(20.0)));
+        let like = b.like_what().map(|name| format!("Like {}", tr(name)));
+        let title = like.unwrap_or(if simple { "What do you want to make?" } else { "Start from a design" }.into());
+        ui.label(egui::RichText::new(tr(title)).font(theme::strong(20.0)));
         if simple {
             let w = (ui.available_width() - 30.0).clamp(200.0, 400.0);
             ui.add_space((ui.available_width() - w - 6.0).max(8.0));
@@ -130,28 +133,6 @@ fn designs(app: &mut App, ui: &mut Ui) {
         }
     }
     app.browser = b;
-}
-
-/// What the boxes are used for, one below the other.
-fn uses(app: &mut App, ui: &mut Ui) {
-    let c = pal(ui);
-    ui.add_space(18.0);
-    ui.spacing_mut().item_spacing.y = 1.0;
-    let all = [(gallery::POPULAR, gallery::POPULAR)].into_iter().chain(tayya_library::USES.iter().map(|u| (u.name, u.name)));
-    for (name, path) in all.chain([("All designs", ""), (gallery::MINE, gallery::MINE)]) {
-        let on = app.browser.folder == path;
-        let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 32.0), Sense::click());
-        if on || resp.hovered() {
-            ui.painter().rect_filled(r, 5.0, if on { c.accent_soft } else { c.hover });
-        }
-        let g = crate::rtl::line(ui.painter(), &tr(name), FontId::proportional(theme::LARGE), if on { c.accent } else { c.ink });
-        ui.painter().galley(pos2(r.left() + 10.0, r.center().y - g.size().y / 2.0), g, c.ink);
-        resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, name));
-        if resp.clicked() {
-            app.browser.folder = path.into();
-            app.browser.search.clear();
-        }
-    }
 }
 
 fn folder_tabs(b: &mut gallery::Browser, ui: &mut Ui) {

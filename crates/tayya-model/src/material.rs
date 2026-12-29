@@ -18,6 +18,9 @@ pub struct Material {
     pub front: [u8; 3],
     pub back: [u8; 3],
     pub price_per_kg: f64,
+    /// Numbers of its own, like an edge crush value. Formulas use them with `board_` in front.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub extra: Vec<(String, f64)>,
 }
 
 impl Material {
@@ -39,6 +42,7 @@ impl Default for Material {
             front: [250, 250, 248],
             back: [236, 233, 226],
             price_per_kg: 1.1,
+            extra: vec![],
         }
     }
 }

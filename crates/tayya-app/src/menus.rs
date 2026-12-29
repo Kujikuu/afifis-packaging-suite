@@ -39,8 +39,8 @@ pub fn all(simple: bool) -> Vec<(&'static str, Vec<Entry>)> {
     }
     vec![
         ("File", list![New Library Open recent sep Save SaveAs SaveTemplate sep Import Export PrintFile sep ProjectProps MaterialProps sep CloseProject Quit]),
-        ("Edit", list![Undo Redo sep CutSel Copy Paste Delete sep SelectAll SelectNone SelectInvert SelectConnected sep Properties]),
-        ("View", list![ZoomIn ZoomOut ZoomFit ZoomWindow ZoomSelected ZoomPrevious Pan Redraw sep ToggleGrid ToggleSnapGrid ToggleSnap ToggleAxes TogglePoints ToggleDims ToggleSide sep
+        ("Edit", list![Undo Redo sep CutSel Copy Paste Delete sep SelectAll SelectNone SelectInvert SelectConnected FindObjects sep Properties]),
+        ("View", list![ZoomIn ZoomOut ZoomFit ZoomWindow ZoomSelected ZoomPrevious Pan Redraw sep ToggleGrid ToggleSnapGrid ToggleSnap ToggleAxes TogglePoints ToggleDims ToggleGlue ToggleSide sep
             ToggleTables ToggleSimple ToggleDark]),
         ("Objects", list![Point
             sub("Lines" Line LineConnected LineTangent LineTangent2 Parallel AxisLine)
@@ -53,7 +53,7 @@ pub fn all(simple: bool) -> Vec<(&'static str, Vec<Entry>)> {
             ChangeStyle Explode]),
         ("Dimensions", list![DimLinear DimAligned DimRadius DimDiameter DimAngle sep DimAuto ToggleDims sep Measure]),
         ("Layout", list![NewLayout AutoLayout NestLayout PlanRun sep TurnPlaced]),
-        ("Tools", list![New3D ImportModel ClientPicture sep NewDieboard NewStripping NewVarnish NewCounterplate NewCam NewPrint sep CheckDesign CostCalc ComponentEditor sep Preferences]),
+        ("Tools", list![New3D AddPart ImportModel ClientPicture sep NewDieboard NewStripping NewVarnish NewCounterplate NewCam NewPrint sep CheckDesign CostCalc ComponentEditor sep Preferences]),
         ("Window", list![windows]),
         ("Help", list![Guide Shortcuts News sep About]),
     ]

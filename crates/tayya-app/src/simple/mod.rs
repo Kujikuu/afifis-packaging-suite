@@ -5,6 +5,7 @@ mod artwork;
 mod box3d;
 mod check;
 mod files;
+mod machine;
 mod parts;
 mod sheet;
 mod size;
@@ -21,7 +22,7 @@ use crate::widgets::{icon_button, primary};
 use crate::{canvas, icons, shell, start, view3d};
 use eframe::egui::{self, pos2, vec2, Align, Align2, FontId, Frame, Id, Layout, Margin, Panel, Rect, RichText, Sense, Ui, Vec2};
 use std::path::PathBuf;
-use tayya_model::{DrawingId, DrawingKind, Model3D};
+use tayya_model::{DrawingId, DrawingKind};
 
 pub use artwork::{code_name, cover, put_on_side, side_at};
 pub use check::mark as mark_findings;
@@ -69,6 +70,8 @@ pub struct Simple {
     pub to_side: bool,
     /// The last file that was written.
     pub saved: Option<PathBuf>,
+    /// Another box of the project that was asked for. It opens with its sizes.
+    pub go_to: Option<DrawingId>,
     preview: box3d::Preview,
     sheets: sheet::Choices,
     pub check: check::Check,
@@ -76,6 +79,9 @@ pub struct Simple {
 
 pub fn show(app: &mut App, ui: &mut Ui) {
     let c = pal(ui);
+    if let Some(root) = app.simple.go_to.take() {
+        app.go_to_part(root, Step::Size);
+    }
     if matches!(app.simple.step, Step::Artwork | Step::Box3d | Step::Files) {
         check::keep_up(app, ui.ctx());
     }
@@ -252,6 +258,31 @@ fn running(app: &mut App, ui: &mut Ui) {
 
 // ---- The side ---------------------------------------------------------------------------------
 
+/// Which box of the project is open, when there are more: the main one, a tray, a header...
+pub(super) fn part_box(app: &mut App, ui: &mut Ui, wide: f32) {
+    let Some(d) = app.doc().filter(|d| d.project.parts().nth(1).is_some()) else { return };
+    let now = d.root().unwrap_or(d.active);
+    let list: Vec<(DrawingId, String)> =
+        d.project.parts().map(|(id, x, one)| (id, if one.own.is_none() { d.project.name.clone() } else { x.name.clone() })).collect();
+    let name = list.iter().find(|p| p.0 == now).map_or(String::new(), |p| p.1.clone());
+    let mut to = None;
+    ui.scope(|ui| {
+        ui.spacing_mut().interact_size.y = 34.0;
+        ui.spacing_mut().button_padding.x = 10.0;
+        crate::widgets::combo("part of the project").width(wide).height(420.0).selected_text(RichText::new(tr(&name)).size(theme::LARGE)).show_ui(ui, |ui| {
+            ui.set_min_width(wide - 12.0);
+            for (id, name) in &list {
+                if ui.selectable_label(*id == now, tr(name)).clicked() && *id != now {
+                    to = Some(*id);
+                }
+            }
+        });
+    });
+    if let Some(root) = to {
+        app.go_to_part(root, app.simple.step);
+    }
+}
+
 fn side(app: &mut App, ui: &mut Ui) {
     let c = pal(ui);
     let step = app.simple.step;
@@ -271,11 +302,14 @@ fn side(app: &mut App, ui: &mut Ui) {
         let r = ui.available_rect_before_wrap();
         let ui = &mut ui.new_child(egui::UiBuilder::new().max_rect(r));
         ui.shrink_clip_rect(r);
+        if app.doc().is_some_and(|d| d.project.parts().nth(1).is_some()) {
+            Frame::new().inner_margin(Margin { left: 18, right: 18, top: 10, bottom: 8 }).show(ui, |ui| part_box(app, ui, 294.0));
+        }
         // The small box takes the room that the settings leave, so the panel is never half empty.
         // That is worked out when the step opens. After that nothing moves under the mouse.
         let grows = step == Step::Size || step == Step::Artwork && !artwork::any(app);
         let checking = app.simple.check.open && matches!(step, Step::Artwork | Step::Box3d);
-        let (kept, state) = (Id::unique("side height"), (app.at, step, ui.available_height() as i32, app.doc().map_or(0, |d| d.project.params.rows.len())));
+        let (kept, state) = (Id::unique("side height"), (app.at, step, ui.available_height() as i32, app.doc().map_or(0, |d| d.table().rows.len())));
         let known = ui.data(|d| d.get_temp::<((usize, Step, i32, usize), f32)>(kept)).filter(|k| k.0 == state);
         if matches!(step, Step::Size | Step::Artwork) {
             let room = ui.available_height() - known.map_or(420.0, |k| k.1);
@@ -319,6 +353,15 @@ fn name_box(ui: &mut Ui, d: &mut Doc) {
 // ---- Moving between the steps -----------------------------------------------------------------
 
 impl App {
+    /// Opens another box of the project at this step.
+    pub fn go_to_part(&mut self, root: DrawingId, s: Step) {
+        if let Some(d) = self.doc_mut() {
+            d.go_to(root);
+        }
+        self.go_to_step(s);
+        self.fit = true;
+    }
+
     /// Opens a step, and makes its drawing the first time.
     pub fn go_to_step(&mut self, s: Step) {
         self.simple.home = false;
@@ -358,12 +401,10 @@ impl App {
     /// The 3D drawing of a box. It is made the first time.
     fn model_of(&mut self, root: DrawingId) -> Option<DrawingId> {
         let d = self.doc_mut()?;
-        let found = d.project.drawings.iter().find(|x| matches!(&x.kind, DrawingKind::Model3D(m) if m.source == root)).map(|x| x.id);
-        Some(found.unwrap_or_else(|| {
-            let name = format!("{}_3D", d.project.drawing(root).map_or("Box", |x| x.name.as_str()));
+        if d.project.model_of(root).is_none() {
             d.version += 1;
-            d.project.add_drawing(&name, DrawingKind::Model3D(Model3D::new(root)))
-        }))
+        }
+        Some(d.project.make_model(root))
     }
     /// The 3D drawing for the small picture. Making it is not a change of the project.
     fn quiet_model(&mut self, root: DrawingId) -> Option<DrawingId> {
@@ -409,8 +450,7 @@ impl App {
         }
         p.info.author = self.prefs.author.clone();
         p.info.company = self.prefs.company.clone();
-        let flat = p.drawing(id).map_or(String::new(), |d| d.name.clone());
-        p.add_drawing(&format!("{flat}_3D"), DrawingKind::Model3D(Model3D::new(id)));
+        p.make_model(id);
         // A design that was only looked at makes room for the next one.
         if self.doc().is_some_and(|d| !d.dirty && d.path.is_none()) {
             self.close_now();

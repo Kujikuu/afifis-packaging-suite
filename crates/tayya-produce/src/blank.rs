@@ -30,7 +30,7 @@ pub struct Blank {
 
 /// `panels` are the names of the panels, each with a point on it.
 pub fn blank(project: &Project, id: DrawingId, objects: &[Object], panels: &[(String, P2)]) -> Blank {
-    let glued = glued(project, objects, panels);
+    let glued = glued(project, objects, panels, &|name| name.contains("glue"));
     let process = |o: &Object| project.style(o.style).process;
     let travels = |o: &&Object| !o.hidden && (process(o).is_structural() || process(o) == Process::Nick);
     let objects: Vec<Object> = objects.iter().filter(travels).cloned().collect();
@@ -49,12 +49,17 @@ pub fn blank(project: &Project, id: DrawingId, objects: &[Object], panels: &[(St
     Blank { id, objects, outlines, area, bbox, cut_len, crease_len, perf_len, glued, artwork: vec![] }
 }
 
-/// Panels that are called after glue, and areas that were drawn with the glue style.
-fn glued(project: &Project, objects: &[Object], panels: &[(String, P2)]) -> Vec<Region> {
+/// Everything that gets glue on one of its sides. The folded box shows on which one.
+pub fn glue_marks(project: &Project, objects: &[Object], panels: &[(String, P2)]) -> Vec<Region> {
+    glued(project, objects, panels, &|name| name.contains("glue") || name.contains("seal flap"))
+}
+
+/// Panels with a name that is `wanted`, and areas that were drawn with the glue style.
+fn glued(project: &Project, objects: &[Object], panels: &[(String, P2)], wanted: &dyn Fn(&str) -> bool) -> Vec<Region> {
     let of = |wanted: &dyn Fn(Process) -> bool| -> Vec<Curve> {
         objects.iter().filter(|o| !o.hidden && wanted(project.style(o.style).process)).filter_map(|o| o.as_curve().copied()).collect()
     };
-    let names: Vec<P2> = panels.iter().filter(|p| p.0.to_lowercase().contains("glue")).map(|p| p.1).collect();
+    let names: Vec<P2> = panels.iter().filter(|p| wanted(&p.0.to_lowercase())).map(|p| p.1).collect();
     let mut out: Vec<Region> = Vec::new();
     if !names.is_empty() {
         let faces = Graph::build(&of(&Process::is_structural), 0.02).faces;

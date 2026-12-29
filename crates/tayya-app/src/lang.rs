@@ -111,7 +111,7 @@ fn parts(text: &str) -> Option<String> {
         exact(p).or_else(|| exact(&big)).or_else(|| exact(big.strip_suffix('s')?))
     };
     let one = |p: &str| {
-        let ends = [(" top and bottom", "{} العلوي والسفلي"), (" bottom", "{} السفلي"), (" base", "قاعدة {}")];
+        let ends = [(" top and bottom", "{} من الأعلى والأسفل"), (" bottom", "{} من الأسفل"), (" base", "قاعدة {}")];
         find(p).or_else(|| ends.iter().find_map(|(by, ar)| Some(ar.replace("{}", &find(p.strip_suffix(by)?)?))))
     };
     let known = |p: &str| {
@@ -175,7 +175,7 @@ mod tests {
     fn the_library_is_translated() {
         let mut texts: Vec<&str> = Vec::new();
         for d in tayya_library::designs() {
-            texts.extend([d.title.as_str(), &d.note]);
+            texts.extend([d.title.as_str(), d.everyday(), &d.note]);
             texts.extend(d.folder.split('/'));
         }
         for c in tayya_library::components() {
@@ -184,10 +184,14 @@ mod tests {
             texts.extend(c.params.iter().flat_map(|p| [p.note.as_str(), &p.group]));
             texts.extend(c.source.lines().filter_map(|l| l.strip_prefix("panel ")?.splitn(3, ' ').nth(2)));
         }
+        texts.extend(tayya_library::size_names::all_names());
+        texts.push("Details");
         texts.sort_unstable();
         texts.dedup();
-        texts.retain(|t| t.chars().any(char::is_lowercase) && !arabic(t, 0).chars().any(tayya_text::is_arabic));
-        assert!(texts.is_empty(), "{}", texts.join("\n"));
+        // Codes and sizes stay as they are, but no English word is left over, not even inside an Arabic text.
+        let english = |t: &str| t.split(|c: char| !c.is_ascii_alphabetic()).any(|w| w.len() > 2 && w.chars().skip(1).all(|c| c.is_ascii_lowercase()));
+        let left: Vec<String> = texts.iter().map(|t| (t, arabic(t, 0))).filter(|(_, a)| english(a)).map(|(t, a)| format!("{t} -> {a}")).collect();
+        assert!(left.is_empty(), "{}", left.join("\n"));
     }
 
     #[test]

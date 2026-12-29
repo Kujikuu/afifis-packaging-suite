@@ -105,10 +105,9 @@ fn lids_go_over_their_boxes() {
     let mut wrong = vec![];
     let mut seen = 0;
     // The drawer goes into its sleeve from the side.
-    for d in designs()
-        .iter()
-        .filter(|d| d.pieces == 2 && d.code != "CR 350" && (d.code.starts_with("FEFCO 03") || d.code.starts_with("TR 2") || d.code.starts_with("CR 3")))
-    {
+    for d in designs().iter().filter(|d| {
+        d.pieces == 2 && !d.title.contains("in a sleeve") && (d.code.starts_with("FEFCO 03") || d.code.starts_with("TR 2") || d.code.starts_with("CR 3"))
+    }) {
         let thick: &[f64] = if d.board == Board::Corrugated { &[1.6, 4.0, 7.0] } else { &[0.4] };
         for &t in thick {
             let f = fold(d, t);

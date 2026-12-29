@@ -7,22 +7,29 @@ mod blank;
 mod cartons;
 mod corrugated;
 mod displays;
+mod displays_more;
 mod ecma_a;
 mod fefco;
 mod food;
 mod inserts;
+mod inside;
 mod lidded;
 mod paper;
+mod printed;
 mod prisms;
 mod rigid;
+mod sets;
 mod shipping;
+mod shipping_more;
 mod signs;
+mod similar;
 mod sleeves;
 mod stands;
 mod stationery;
 mod trays;
 mod wraps;
 
+pub use similar::{open_like, similar};
 use std::sync::OnceLock;
 use tayya_geom::pt;
 use tayya_model::{DrawingId, Param, Placement, PointRef, Project};
@@ -45,6 +52,8 @@ pub struct Design {
     pub pieces: usize,
     params: Vec<(&'static str, String)>,
     uses: Vec<Use>,
+    /// Other boxes that come with it.
+    pub(crate) set: Option<&'static sets::Set>,
 }
 
 #[derive(Clone, Debug)]
@@ -64,7 +73,7 @@ enum At {
 
 impl Design {
     fn new(code: &str, title: &str, folder: &str, board: Board) -> Design {
-        Design { code: code.into(), title: title.into(), folder: folder.into(), note: String::new(), board, pieces: 1, params: vec![], uses: vec![] }
+        Design { code: code.into(), title: title.into(), folder: folder.into(), note: String::new(), board, pieces: 1, params: vec![], uses: vec![], set: None }
     }
     fn note(mut self, t: &str) -> Self {
         self.note = t.into();
@@ -115,32 +124,38 @@ impl Design {
             ids.push(p.add_component(drawing, &def, binds, place).unwrap_or(0));
         }
         for (n, e) in &self.params {
-            if p.params.get(n).is_some() {
-                p.params.set(n, e);
+            let table = p.table_mut(drawing);
+            if table.get(n).is_some() {
+                table.set(n, e);
             } else {
-                p.params.add(Param { name: n.to_string(), group: "Main".into(), expr: e.clone(), hidden: *n == "A", ..Default::default() });
+                table.add(Param { name: n.to_string(), group: "Main".into(), expr: e.clone(), hidden: *n == "A", ..Default::default() });
             }
         }
+        crate::size_names::name_sizes(p.table_mut(drawing), Some(self));
         // Rows people change most come first.
-        p.params.rows.sort_by_key(|r| (r.group != "Main", 0));
+        p.table_mut(drawing).rows.sort_by_key(|r| (r.group != "Main", 0));
     }
 }
 
 pub fn designs() -> &'static [Design] {
     static ALL: OnceLock<Vec<Design>> = OnceLock::new();
     ALL.get_or_init(|| {
-        [
+        let mut all: Vec<Design> = [
             ecma_a::all(),
             cartons::all(),
             lidded::all(),
             shipping::all(),
             sleeves::all(),
             inserts::all(),
+            inside::all(),
             stationery::all(),
+            printed::all(),
             rigid::all(),
             signs::all(),
             stands::all(),
+            displays_more::all(),
             corrugated::all(),
+            shipping_more::all(),
             food::all(),
             trays::four_sided(),
             prisms::all(),
@@ -150,13 +165,15 @@ pub fn designs() -> &'static [Design] {
             displays::all(),
             paper::all(),
         ]
-        .concat()
+        .concat();
+        all.extend(sets::all(&all));
+        all
     })
 }
 
 /// Boxes that most people start from, one of every kind.
 pub fn popular() -> Vec<&'static Design> {
-    const CODES: [&str; 28] = [
+    const CODES: [&str; 30] = [
         "A20.20.03.03",
         "A20.20.03.01",
         "A55.20.01.03",
@@ -185,6 +202,8 @@ pub fn popular() -> Vec<&'static Design> {
         "RB 104",
         "BG 101",
         "EN 102",
+        "ST 101",
+        "ST 103",
     ];
     CODES.iter().filter_map(|c| designs().iter().find(|d| d.code == *c)).collect()
 }

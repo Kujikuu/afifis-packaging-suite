@@ -5,10 +5,12 @@
 pub mod artwork;
 pub mod bend;
 pub mod export;
+pub mod glue;
 pub mod goods;
 pub mod math;
 pub mod mesh;
 pub mod photo;
+pub mod prc;
 pub mod render;
 pub mod sequence;
 pub mod structure;

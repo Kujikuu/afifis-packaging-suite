@@ -66,7 +66,7 @@ impl Run {
     }
     fn open(&mut self, d: &tayya_library::Design) {
         let (mut p, id) = tayya_library::open_design(d, crate::thumbs::default_material(d.board));
-        p.add_drawing("Box_3D", tayya_model::DrawingKind::Model3D(tayya_model::Model3D::new(id)));
+        p.make_model(id);
         self.app().add_doc(Doc::new(p, id));
         self.frames(3);
     }
@@ -557,7 +557,8 @@ fn designs_open(part: usize) {
     for d in tayya_library::designs().iter().skip(part).step_by(4) {
         r.app().docs.clear();
         r.open(d);
-        let three = r.doc().project.drawings[1].id;
+        let one = r.doc().active;
+        let three = r.doc().project.model_of(one).unwrap();
         r.app().go_to_drawing(three);
         r.frames(2);
         assert!(r.doc().fold(three).is_some(), "{} doesn't fold", d.code);
@@ -816,7 +817,8 @@ fn demo_project() {
 #[test]
 fn a_product_gives_the_box_its_size() {
     let mut r = Run::design("A20.20.03.03");
-    let three = r.doc().project.drawings[1].id;
+    let one = r.doc().active;
+    let three = r.doc().project.model_of(one).unwrap();
     r.app().go_to_drawing(three);
     r.frames(2);
     // The 3D file that this program writes is also a model that it can read.
@@ -832,7 +834,7 @@ fn a_product_gives_the_box_its_size() {
     let empty = closed(&m, &f);
     r.read(&file);
     let goods = r.doc().model(three).unwrap().goods.clone();
-    let size = goods[0].size();
+    let size = tayya_model::goods::size_of(&goods[0].one());
     assert!((0..3).all(|i| (size[i] - empty[i]).abs() < 1.0), "{size:?} {empty:?}");
     r.h.get_by_label("Fit box to products").click();
     r.frames(3);
@@ -1183,4 +1185,150 @@ fn a_picture_for_the_client_is_taken() {
     r.button("Cancel");
     r.frames(2);
     assert!(r.app().dialog.is_none());
+}
+
+#[test]
+fn a_carton_holds_other_boxes_of_the_project() {
+    use crate::dialogs::part::add;
+    use tayya_model::goods::Spot;
+    let mut r = Run::easy("FEFCO 0201");
+    r.app().go_to_step(crate::simple::Step::Box3d);
+    r.frames(3);
+    let before = r.doc().project.clone();
+    let tea = tayya_library::designs().iter().find(|d| d.code == "A20.20.03.03").unwrap();
+    let (p, id) = tayya_library::open_design(tea, crate::thumbs::default_material(tea.board));
+    assert!(add(r.doc(), p, id, "Tea"));
+    let id = r.doc().active;
+    assert_eq!(r.doc().goods(id)[0].spot, Spot::Inside, "it fits, so it stands inside");
+    // It is in the picture, in its own colour, and in every file.
+    let f = r.doc().fold(id).unwrap();
+    let m = r.doc().model(id).unwrap().clone();
+    let body = crate::view3d::body_at(&m, &f, f64::MAX);
+    let part: Vec<_> = body.tris.iter().filter(|t| t.panel >= tayya_fold::goods::OTHERS).collect();
+    assert!(!part.is_empty() && f.artwork.front.is_some(), "white board stands in a brown carton");
+    let on_sheet = part.iter().filter(|t| t.surface != tayya_fold::Surface::Edge);
+    assert!(on_sheet.flat_map(|t| t.uv).all(|q| q.x > 0.0 && f.artwork.area.grow(0.1).contains(q)));
+    assert!(crate::view3d::web_page(&m, &f, "Carton").is_ok());
+    // On top it starts where the carton ends, whatever size the carton gets.
+    for h in ["200", "350"] {
+        r.doc().change("Size", |p| p.params.set("H", h));
+        r.frames(2);
+        r.button("On top");
+        let top = |r: &mut Run| {
+            let (f, m) = (r.doc().fold(id).unwrap(), r.doc().model(id).unwrap().clone());
+            let body = crate::view3d::body_at(&m, &f, f64::MAX);
+            let z = |others: bool| body.tris.iter().filter(move |t| (t.panel >= tayya_fold::goods::OTHERS) == others).flat_map(|t| t.p).map(|p| p.z);
+            (z(false).fold(f64::MIN, f64::max), z(true).fold(f64::MAX, f64::min))
+        };
+        let (carton, tea) = top(&mut r);
+        assert!((carton - tea).abs() < 0.2, "the carton ends at {carton}, the tea box starts at {tea}");
+        r.button("Inside");
+    }
+    r.frames(2);
+    r.button("Its sizes and artwork");
+    r.frames(3);
+    let open = r.doc().root().unwrap();
+    assert!(r.doc().project.one_up(open).unwrap().own.is_some(), "the tea box is open");
+    assert_eq!(r.doc().table().get("A").unwrap().expr, "70");
+    // Taking it out leaves the project as it was.
+    r.app().go_to_part(1, crate::simple::Step::Box3d);
+    r.frames(3);
+    r.button("Take it out");
+    assert_eq!(r.doc().project.drawings.len(), before.drawings.len());
+}
+
+#[test]
+fn glue_shows_on_the_flat_box_in_3d_and_in_its_own_file() {
+    let mut r = Run::easy("A20.20.03.03");
+    r.app().go_to_step(crate::simple::Step::Box3d);
+    r.frames(3);
+    r.button("Show where glue goes");
+    r.frames(3);
+    let root = r.doc().root().unwrap();
+    assert!(r.doc().project.one_up(root).unwrap().show_glue);
+    let glue = r.doc().glue(root);
+    assert_eq!((glue.len(), glue[0].to.len(), glue[0].on.front), (1, 1, true), "one flap, on its printed side");
+    // More room at the edges leaves less glue.
+    let before = glue[0].area();
+    r.doc().change("Glue", |p| p.one_up_mut(root).unwrap().glue_gap = Some(4.0));
+    assert!(r.doc().glue(root)[0].area() < before * 0.8);
+    // Four lines and a word, on the layer of the glue.
+    let lines = crate::glue::lines(&r.doc().glue(root));
+    let curves = lines.iter().filter(|o| o.as_curve().is_some()).count();
+    assert!(curves >= 4 && lines.iter().all(|o| o.style == tayya_model::style::GLUE), "{curves}");
+    r.app().go_to_step(crate::simple::Step::Files);
+    r.frames(3);
+    r.h.get_by_label("Glue areas of one box: DXF");
+    // The flaps that close a glued end keep varnish off the printed side that they stick to.
+    let glued = tayya_library::designs().iter().find(|d| d.title.contains("glued ends")).unwrap();
+    let mut r = Run::easy(&glued.code);
+    let root = r.doc().root().unwrap();
+    let names: Vec<_> = r.doc().glue(root).iter().map(|g| (g.on.front, g.to.first().map(|t| t.front))).collect();
+    assert!(names.contains(&(false, Some(true))), "{names:?}");
+}
+
+#[test]
+fn a_roll_and_a_machine_change_what_is_offered() {
+    let mut r = Run::easy("A20.20.03.03");
+    r.app().prefs.sheets.push(tayya_library::roll());
+    r.app().go_to_step(crate::simple::Step::Sheet);
+    r.frames(3);
+    r.button("Roll 1000");
+    let id = r.doc().active;
+    let cut = r.doc().derive(id).stats.unwrap();
+    let width = |r: &mut Run| match r.doc().kind() {
+        Some(tayya_model::DrawingKind::Layout(l)) => l.sheet.w,
+        _ => panic!("no layout is open"),
+    };
+    assert!(width(&mut r) < 1050.0 && cut.roll.is_some_and(|m| m > 10.0), "{cut:?}");
+    // A bigger box moves the cut.
+    let before = width(&mut r);
+    r.doc().change("Size", |p| p.params.set("H", "171"));
+    r.app().go_to_step(crate::simple::Step::Size);
+    r.app().go_to_step(crate::simple::Step::Sheet);
+    r.frames(3);
+    crate::panels::details::refill(r.doc());
+    assert_ne!(width(&mut r), before);
+    // A small press doesn't take this sheet, and only what it takes is offered.
+    let press = tayya_library::machines().remove(0);
+    r.doc().change("Machine", |p| p.machine = Some(press));
+    r.frames(3);
+    assert!(r.doc().derive(id).problems.iter().any(|p| p.contains("too big for Press 370 x 520")));
+    assert!(r.h.query_by_label("700 x 1000").is_none());
+    r.button("350 x 500");
+    assert!(r.doc().derive(id).problems.is_empty(), "{:?}", r.doc().derive(id).problems);
+}
+
+#[test]
+fn similar_boxes_keep_the_size() {
+    let mut r = Run::easy("A20.20.03.03");
+    r.doc().change("Size", |p| p.params.set("H", "171"));
+    r.frames(2);
+    r.button("Similar boxes in this size");
+    r.frames(3);
+    let list = r.app().browser.list();
+    let crate::thumbs::Source::Library(d) = &list[2] else { panic!("own designs aren't compared") };
+    let made = r.app().browser.open(&list[2], None);
+    r.app().start_with(&list[2].clone(), made);
+    r.frames(3);
+    let root = r.doc().root().unwrap();
+    assert_eq!(r.doc().project.drawing(root).unwrap().name, d.code);
+    assert!(r.doc().project.params.rows.iter().any(|p| p.name == "H" && p.expr == "171"));
+}
+
+#[test]
+fn a_number_of_the_board_works_in_formulas_and_costs() {
+    let mut r = Run::easy("A20.20.03.03");
+    let root = r.doc().root().unwrap();
+    r.doc().change("Material", |p| p.one_up_mut(root).unwrap().material.extra.push(("Play".into(), 1.5)));
+    r.doc().change("Size", |p| p.params.set("H", "100+2*board_Play"));
+    assert_eq!(r.doc().eval(root).values.vars["H"], 103.0);
+    r.doc().change("Cost", |p| {
+        let i = p.cost.iter().position(|c| c.name == "CostPerBox").unwrap();
+        p.cost[i].expr = "board_Play*2".into();
+    });
+    r.app().go_to_step(crate::simple::Step::Sheet);
+    r.frames(3);
+    let table = r.doc().cost().unwrap();
+    assert!(table.values.contains(&Ok(3.0)), "{:?}", table.values);
 }

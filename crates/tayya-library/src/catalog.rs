@@ -1,4 +1,4 @@
-use tayya_model::{BridgeRule, CostRow, Dieboard, Material, Sheet};
+use tayya_model::{BridgeRule, CostRow, Dieboard, Machine, Material, Roll, Sheet};
 
 pub fn materials() -> Vec<Material> {
     let m = |base: &str, name: &str, kind: &str, t: f64, gsm: f64, front: [u8; 3], back: [u8; 3], price: f64| Material {
@@ -12,6 +12,7 @@ pub fn materials() -> Vec<Material> {
         front,
         back,
         price_per_kg: price,
+        extra: vec![],
     };
     let (fc, co, gb, ot) = ("Folding Carton Cardboard", "Corrugated Board", "Grey Board", "Other");
     let (white, cream, grey, kraft) = ([250, 250, 248], [238, 234, 226], [205, 203, 198], [198, 158, 112]);
@@ -42,7 +43,7 @@ pub fn materials() -> Vec<Material> {
 }
 
 pub fn sheets() -> Vec<Sheet> {
-    let s = |name: &str, w: f64, h: f64, m: [f64; 4]| Sheet { name: name.into(), w, h, margins: m };
+    let s = |name: &str, w: f64, h: f64, m: [f64; 4]| Sheet { name: name.into(), w, h, margins: m, roll: None };
     // Bottom margin is the gripper edge.
     let g = [12.0, 8.0, 8.0, 8.0];
     let c = [15.0, 10.0, 10.0, 10.0];
@@ -66,11 +67,30 @@ pub fn sheets() -> Vec<Sheet> {
     ]
 }
 
+/// Usual limits of presses and die cutters, by the sheet they are made for. Everyone changes them to
+/// those of their own machine.
+pub fn machines() -> Vec<Machine> {
+    let m = |name: &str, most: [f64; 2], least: [f64; 2]| Machine { name: name.into(), most, least };
+    vec![
+        m("Press 370 x 520", [520.0, 370.0], [148.0, 105.0]),
+        m("Press 530 x 740", [740.0, 530.0], [297.0, 210.0]),
+        m("Press 720 x 1020", [1020.0, 720.0], [480.0, 340.0]),
+        m("Press 1060 x 1450", [1450.0, 1060.0], [650.0, 500.0]),
+        m("Die cutter 750 x 1050", [1050.0, 750.0], [400.0, 350.0]),
+        m("Die cutter 1060 x 1450", [1450.0, 1060.0], [650.0, 500.0]),
+    ]
+}
+
+/// A roll to start from.
+pub fn roll() -> Sheet {
+    Sheet::from_roll("Roll 1000", Roll { width: 1000.0, shortest: 400.0, longest: 1050.0, lanes: 1 }, [12.0, 8.0, 8.0, 8.0])
+}
+
 pub fn dieboard_defaults(source: u32) -> Dieboard {
     let r = |up_to, count| BridgeRule { up_to, count };
     Dieboard {
         source,
-        board: Sheet { name: "Flat die 1050 x 750".into(), w: 1100.0, h: 780.0, margins: [40.0, 40.0, 40.0, 40.0] },
+        board: Sheet { name: "Flat die 1050 x 750".into(), w: 1100.0, h: 780.0, margins: [40.0, 40.0, 40.0, 40.0], roll: None },
         bridge_width: 6.0,
         bridge_rules: vec![r(25.0, 0), r(80.0, 1), r(180.0, 2), r(320.0, 3), r(500.0, 4), r(1e9, 5)],
         extra_bridges: vec![],

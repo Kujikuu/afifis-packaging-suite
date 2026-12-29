@@ -88,6 +88,8 @@ struct Bin {
 }
 
 pub fn nest(blanks: &[Blank], wanted: &[(DrawingId, u32)], sheet: &Sheet, gap: f64, turns: bool, stop: &AtomicBool) -> Nested {
+    // Here the sheet has the size that it has. Only `nest_on` moves the cut of a roll.
+    let sheet = &Sheet { roll: None, ..sheet.clone() };
     let mut left_out = Vec::new();
     let mut kinds = Vec::new();
     let room = pt(sheet.inner_w(), sheet.inner_h());

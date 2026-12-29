@@ -34,6 +34,8 @@ const LIDS: &[Closure] = &[
     closure(8, "tuck end with a hole for the neck", 3, "tuck_top", &[("DH", "A*0.5-RDM*0.5-3")]),
     closure(9, "tuck end with a tear tab", 3, "tuck_top", &[]),
     closure(10, "tuck end with header", 3, "tuck_top", &[]),
+    closure(11, "tuck end with a carry handle", 3, "tuck_top", &[]),
+    closure(12, "lid with a pointed flap over the front", 0, "", &[]),
 ];
 
 /// Bottoms that suit those lids: number in ECMA A and the panel that they hang on.
@@ -49,6 +51,10 @@ fn lids() -> Vec<Design> {
             let b = find(*bottom);
             let title = format!("{}, {} bottom", first_letter_up(lid.name), b.name);
             let mut d = close(body(100 + u32::from(lid.no) * 10 + i as u32, &title, "Other lids"), b, *panel, BOTTOM, true);
+            if lid.no == 12 {
+                v.push(sized(envelope_lid(d), 110, 40, 150));
+                continue;
+            }
             d = d.on(lid.component, 0, TOP);
             for (n, e) in lid.with {
                 d = d.with(n, e);
@@ -61,6 +67,19 @@ fn lids() -> Vec<Design> {
                 8 => d.on("round_hole", top, &["lid0", "lid1"]).with("RY", "B/2").set("RDM", 30),
                 9 => d.on("tear_tab", 0, &["t0", "t1"]),
                 10 => d.on("header_panel", 0, &["t0", "t1"]),
+                11 => {
+                    // The front goes up and comes down again behind itself, with a grip in both layers.
+                    d = d.on("leaf", 0, &["t0", "t1"]).with("LH", "HA").with("LA", 0).with("LN", 6).set("HA", 65);
+                    let up = d.last();
+                    d = d.on("leaf", up, &["l1", "r1"]).with("LH", "HA-1").with("LA", 180).with("LS", 6).with("LI", 1).with("LN", 5);
+                    let down = d.last();
+                    d.on("hand_hole", up, &["l1", "r1"])
+                        .with("HE", "HA*0.45")
+                        .on("hand_hole", down, &["r0", "l0"])
+                        .with("HE", "HA*0.45")
+                        .set("HW", 70)
+                        .set("HH", 24)
+                }
                 _ => d,
             };
             d = d.on("front_here", 0, &["t0", "t1"]);
@@ -71,12 +90,24 @@ fn lids() -> Vec<Design> {
                 5 => sized(d, 110, 80, 80),
                 6 | 7 if lid.no == 7 => sized(d, 80, 80, 150),
                 6 => sized(d, 160, 90, 110),
+                11 => sized(d, 170, 80, 200).note("HA is the height of the handle."),
                 8 => sized(d, 80, 80, 260),
                 _ => sized(d, 70, 45, 120),
             });
         }
     }
     v
+}
+
+/// The lid goes on over the front as a pointed flap, like an envelope. A sticker or a ribbon closes it.
+fn envelope_lid(mut d: Design) -> Design {
+    for ends in [["t1", "t2"], ["t3", "t4"]] {
+        d = d.on("leaf", 0, &ends).with("LH", "min(B*0.8,A*0.45)").with("LS", 3).with("LO", 1).with("LQ", 5).with("LR", 4).with("LN", 4);
+    }
+    d = d.on("leaf", 0, &["t2", "t3"]).with("LH", "B+d()").with("LS", 5).with("LN", 1);
+    let lid = d.last();
+    d = d.on("point_flap", lid, &["l1", "r1"]).with("LA", 90).with("LS", 6).with("LO", -1).set("PFH", "min(A*0.55,H*0.6)");
+    d.on("front_here", 0, &["t0", "t1"])
 }
 
 /// The usual pairs of ends: name, bottom and its panel, top and its panel.
@@ -106,13 +137,25 @@ const FEATURES: &[Feature] = &[
     (310, "Window around a corner", "Windows", &[0, 1, 2, 3, 4, 5, 6], [80, 60, 130]),
     (320, "Window in three panels", "Windows", &[0, 1, 2, 3, 4, 6], [80, 60, 130]),
     (330, "Window in the front and back", "Windows", &[0, 1, 2, 3, 4], [80, 45, 130]),
+    (340, "Round window in the front", "Windows", &[0, 1, 2, 3, 4, 5, 6], [80, 45, 130]),
+    (350, "Window with a round top in the front", "Windows", &[0, 1, 2, 3, 4, 5, 6], [80, 45, 130]),
+    (360, "Oval window in the front", "Windows", &[0, 1, 2, 3, 5, 6], [80, 45, 130]),
+    (370, "Heart window in the front", "Windows", &[0, 1, 2, 3, 6], [90, 45, 110]),
+    (380, "Window in the lid", "Windows", &[0, 1, 2, 3, 6], [120, 90, 70]),
+    (390, "Window over the front and the lid", "Windows", &[0, 1, 2, 3, 6], [110, 80, 90]),
     (400, "Tear strip around the box", "Tear strips and openings", &[2, 3, 4, 6], [90, 60, 180]),
     (410, "Perforated flip top", "Tear strips and openings", &[2, 3, 4, 6], [90, 40, 130]),
     (420, "Perforated opening in the front", "Tear strips and openings", &[0, 1, 2, 3, 4, 6], [80, 50, 140]),
     (430, "Pour spout in the side", "Tear strips and openings", &[2, 3, 4], [130, 60, 200]),
     (440, "Front and top tear off for the shelf", "Tear strips and openings", &[0, 2, 3, 4, 6], [120, 160, 150]),
+    (450, "Coin slot in the lid", "Tear strips and openings", &[0, 1, 2, 3, 6], [80, 80, 100]),
+    (460, "Tear-out corner at the bottom", "Tear strips and openings", &[0, 1, 2, 3, 4, 6], [90, 60, 180]),
+    (470, "Air slots in the sides", "Tear strips and openings", &[0, 2, 3, 4, 6], [160, 110, 90]),
+    (480, "Splits into two boxes", "Tear strips and openings", &[0, 2, 3, 4], [90, 50, 180]),
+    (490, "Thumb cut in the front", "Tear strips and openings", &[0, 1, 2, 3, 6], [70, 25, 100]),
     (500, "Hand holes in the front and back", "Handles and hangers", &[2, 3, 4], [220, 110, 190]),
     (510, "Fifth panel with a hanger", "Handles and hangers", &[0, 2, 3, 4], [90, 40, 130]),
+    (530, "Strap handle in the lid", "Handles and hangers", &[2, 3, 6], [200, 110, 130]),
     (520, "Built-in divider", "Dividers inside", &[0, 1, 2, 3, 4], [110, 60, 110]),
 ];
 
@@ -132,7 +175,7 @@ fn features() -> Vec<Design> {
                 }
                 d = d.on("leaf", 3, &["l1", "r1"]).with("LH", 12).with("LS", 1).with("LQ", 6).with("LN", 7);
             }
-            d = close_both(d, e, *no == 320);
+            d = close_both(d, e, matches!(no, 320 | 390));
             d = match no {
                 300 | 330 => {
                     d = window(d, ["t0", "t1"]);
@@ -144,6 +187,35 @@ fn features() -> Vec<Design> {
                 }
                 310 => d.on("window_two", 0, &["t0", "t1", "t2"]),
                 320 => d.on("window_three", 0, &["t1", "t2", "t3", "t4"]),
+                340 => d.on("round_hole", 0, &["t0", "t1"]).with("RY", "0-H*0.48").with("RDM", "min(A*0.7,H*0.6)"),
+                350 => d.on("arch_window", 0, &["t0", "t1"]),
+                360 => d.on("oval_window", 0, &["t0", "t1"]),
+                370 => d.on("heart_window", 0, &["t0", "t1"]),
+                380 | 450 | 530 => {
+                    let lid = d.uses.iter().rposition(|u| u.component == "tuck_top").expect("a lid");
+                    if *no == 380 {
+                        d.uses[lid].binds.push(("DH", "A*0.13".into()));
+                    }
+                    match no {
+                        380 => d.on("window", lid, &["lid1", "lid0"]).with("WW", "W*0.7").with("WH", "B*0.6").with("WY", "B*0.2"),
+                        450 => d.on("coin_slot", lid, &["lid0", "lid1"]),
+                        _ => d.on("strap", lid, &["lid1", "lid0"]).with("STY", "B/2"),
+                    }
+                }
+                390 => {
+                    // Short dust flaps stay out of the window.
+                    d = d.with("DH", "A*0.18");
+                    d.on("window_over", 0, &["t0", "t1"])
+                }
+                460 => d.on("corner_out", 0, &["t0", "t1", "t2"]),
+                470 => d.on("vent_slots", 0, &["t1", "t2"]).on("vent_slots", 0, &["t3", "t4"]),
+                480 => {
+                    d = d.on("tear_ring", 0, TOP).with("TRY", "H/2");
+                    let ring = d.uses.pop().expect("just added");
+                    d.uses.insert(1, ring);
+                    d
+                }
+                490 => d.on("thumb_cut", 0, &["t0", "t1"]),
                 400 => {
                     // Before the glue flap, or the part above the strip would hang on that flap.
                     d = d.on("zip_strip", 0, TOP);
@@ -160,7 +232,7 @@ fn features() -> Vec<Design> {
                 _ => d,
             };
             let front = match no {
-                310 => ["t1", "t2"],
+                310 | 460 => ["t1", "t2"],
                 320 | 430 | 510 => ["t2", "t3"],
                 _ => ["t0", "t1"],
             };

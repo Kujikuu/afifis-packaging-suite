@@ -3,11 +3,12 @@
 mod catalog;
 mod describe;
 mod designs;
+pub mod size_names;
 mod uses;
 
-pub use catalog::{cost_model, dieboard_defaults, materials, sheets};
+pub use catalog::{cost_model, dieboard_defaults, machines, materials, roll, sheets};
 pub use describe::{open_for, Entry, Wish};
-pub use designs::{designs, popular, Board, Design};
+pub use designs::{designs, open_like, popular, similar, Board, Design};
 pub use uses::{Use, USES};
 
 use std::sync::{Arc, OnceLock};
@@ -22,6 +23,8 @@ pub fn components() -> &'static [Arc<ComponentDef>] {
             include_str!("../components/closures.txt"),
             include_str!("../components/closures_more.txt"),
             include_str!("../components/cartons.txt"),
+            include_str!("../components/cartons_more.txt"),
+            include_str!("../components/printed.txt"),
             include_str!("../components/food.txt"),
             include_str!("../components/paper.txt"),
             include_str!("../components/inserts.txt"),
@@ -51,7 +54,16 @@ pub fn open_design(d: &Design, material: Material) -> (Project, DrawingId) {
     p.cost = cost_model();
     let id = p.add_drawing(&d.code, DrawingKind::OneUp(OneUp { material, show_dims: true, ..Default::default() }));
     d.add_to(&mut p, id);
+    if let Some(s) = d.set {
+        s.fill(&mut p, id);
+    }
     (p, id)
+}
+
+/// The board that a design of that kind starts with.
+pub fn board_for(b: Board) -> Material {
+    let name = if b == Board::Corrugated { "B flute" } else { "GC1 300" };
+    materials().into_iter().find(|m| m.name == name).unwrap_or_default()
 }
 
 #[cfg(test)]
@@ -85,13 +97,10 @@ mod tests {
         for d in designs() {
             let (mut p, id) = open_design(d, board(d));
             let before = p.evaluate(id, &mut cache).bbox();
-            for row in p
-                .params
-                .rows
-                .iter_mut()
-                .filter(|r| r.group == "Main" && matches!(r.name.as_str(), "A" | "B" | "H" | "L" | "DL" | "S" | "S1" | "S2" | "PW" | "DM"))
-            {
-                let Ok(v) = row.expr.parse::<f64>() else { continue };
+            // A set follows the sizes of what stands in it. Small numbers there say how many.
+            let is_size = |name: &str| matches!(name, "A" | "B" | "H" | "L" | "DL" | "S" | "S1" | "S2" | "PW" | "DM");
+            for row in p.params.rows.iter_mut().filter(|r| r.group == "Main" && (d.set.is_some() || is_size(&r.name))) {
+                let Some(v) = row.expr.parse::<f64>().ok().filter(|v| d.set.is_none() || *v > 12.0) else { continue };
                 row.expr = (v * 1.5).to_string();
             }
             let ev = p.evaluate(id, &mut cache);
@@ -101,6 +110,42 @@ mod tests {
             }
         }
         assert!(bad.is_empty(), "{bad:#?}");
+    }
+
+    /// Every size that a person sees has a name, does something, and the box has all of its own sizes.
+    #[test]
+    fn every_size_has_a_name_and_a_use() {
+        let mut cache = DefCache::default();
+        let mut bad = Vec::new();
+        for d in designs() {
+            let (mut p, id) = open_design(d, board(d));
+            let shape = |ev: &tayya_model::project::Evaluated| format!("{:?}", ev.objects.iter().map(|o| (&o.geom, &o.fold)).collect::<Vec<_>>());
+            let ev = p.evaluate(id, &mut cache);
+            let before = shape(&ev);
+            for (i, v) in ev.rows.iter().enumerate() {
+                let r = p.params.rows[i].clone();
+                let unused = size_names::is_unused(&r.name, d);
+                let main = matches!(r.group.as_str(), "Main" | "Details") && !r.hidden || unused;
+                if main && !unused && r.note.is_empty() && matches!(r.name.as_str(), "L" | "B" | "H") {
+                    bad.push(format!("{} {}: {} has no name", d.code, d.title, r.name));
+                }
+                let (true, false, Ok(v)) = (main && (unused || !r.note.is_empty()), r.yes_no || d.set.is_some(), v) else { continue };
+                p.params.rows[i].expr = if r.note.starts_with("Number") {
+                    v + 1.0
+                } else if *v == 0.0 {
+                    5.0
+                } else {
+                    v * 0.96
+                }
+                .to_string();
+                let same = shape(&p.evaluate(id, &mut cache)) == before;
+                if same != unused {
+                    bad.push(format!("{} {}: {} ({}) changes {}", d.code, d.title, r.name, r.note, if same { "nothing" } else { "the box" }));
+                }
+                p.params.rows[i] = r;
+            }
+        }
+        assert!(bad.is_empty(), "{}", bad.join("\n"));
     }
 
     #[test]

@@ -25,7 +25,7 @@ pub fn cut_shape(id: u32, corners: &[(f64, f64)]) -> Blank {
 }
 
 pub fn sheet(w: f64, h: f64, margin: f64) -> Sheet {
-    Sheet { name: format!("{w} x {h}"), w, h, margins: [margin; 4] }
+    Sheet { name: format!("{w} x {h}"), w, h, margins: [margin; 4], roll: None }
 }
 
 /// The outlines of everything on the sheet.

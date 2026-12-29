@@ -592,6 +592,8 @@ impl App {
             ZoomPrevious => d.views.before.iter().any(|v| v.0 == d.active),
             SelectAll | SelectInvert | SelectNone => one_up || layout,
             ToggleSide | TogglePoints | ToggleDims | DimAuto | Image => one_up,
+            ToggleGlue => one_up || three,
+            FindObjects => !three,
             BridgeTool | NickTool => die,
             New3D | NewLayout | AutoLayout | NestLayout | PlanRun | MaterialProps | CheckDesign | CostCalc => d.root().is_some(),
             NewDieboard | NewStripping | NewVarnish | NewCounterplate => tool_source(d).is_some(),
@@ -601,7 +603,7 @@ impl App {
             ZoomWindow | ToggleGrid | ToggleSnap | ToggleSnapGrid | ToggleAxes | PickCrossing | PickInside | PickOutside | PickLasso => !three,
             AutoPhases | ViewIso | ViewFront | ViewBack | ViewTop | ViewBottom | ViewLeft | ViewRight | ShadeSolid | ShadeWired | ShadeTransparent
             | ShadeWire | ShowImages | Perspective | ToStart | StepBack | PlayBack | Play | PauseAnim | StepAhead | ToEnd | ExportVideo | ClientPicture
-            | ImportModel => three,
+            | AddPart | ImportModel => three,
             _ => match c.tool() {
                 Some(t) if t.is_3d() => three,
                 Some(Tool::Select | Tool::Pan) => true,
@@ -626,6 +628,7 @@ impl App {
             Cmd::ToggleDark => p.dark,
             Cmd::ToggleSimple => p.simple,
             Cmd::ToggleSide => d.is_some_and(|d| d.rear),
+            Cmd::ToggleGlue => d.and_then(|d| d.project.one_up(d.root()?)).is_some_and(|o| o.show_glue),
             Cmd::ToggleDims => d.and_then(|d| d.project.one_up(d.active)).is_some_and(|o| o.show_dims),
             Cmd::PickCrossing => self.pick == PickMode::Crossing,
             Cmd::PickInside => self.pick == PickMode::Inside,
@@ -668,6 +671,7 @@ impl App {
             Export => self.dialog = dialogs::Export::open(self, None).map(Dialog::Export),
             ExportPdf => self.dialog = dialogs::Export::open(self, Some(dialogs::Kind::Flat(tayya_io::Format::Pdf))).map(Dialog::Export),
             ClientPicture => dialogs::studio::open(self),
+            AddPart => dialogs::part::AddPart::open(self),
             ExportVideo => self.dialog = dialogs::Export::open(self, Some(dialogs::Kind::Video)).map(Dialog::Export),
             ExportNc => self.dialog = dialogs::Export::open(self, Some(dialogs::Kind::Nc)).map(Dialog::Export),
             PrintFile => self.print(),
@@ -709,6 +713,7 @@ impl App {
             Delete => self.delete(),
             SelectAll | SelectNone | SelectInvert => self.select(c),
             SelectConnected => self.select_connected(),
+            FindObjects => self.dialog = Some(Dialog::Find(Default::default())),
             Properties => self.open_properties(),
             ZoomIn | ZoomOut | ZoomFit | ZoomSelected | ZoomPrevious => self.zoom(c),
             Redraw => {
@@ -735,6 +740,15 @@ impl App {
             ToggleSide => {
                 if let Some(d) = self.doc_mut() {
                     d.rear = !d.rear;
+                }
+            }
+            ToggleGlue => {
+                if let Some((d, id)) = self.doc_mut().and_then(|d| d.root().map(|id| (d, id))) {
+                    d.change("Glue areas", |p| {
+                        if let Some(o) = p.one_up_mut(id) {
+                            o.show_glue = !o.show_glue;
+                        }
+                    });
                 }
             }
             ToggleDims => {

@@ -90,8 +90,9 @@ fn a_flat_board_is_flat() {
 
 #[test]
 fn every_design_folds_without_problems() {
-    // Cards and most inserts are flat sheets.
-    let flat = |code: &str| code.starts_with("FEFCO 09") || code.starts_with("F80");
+    // Cards, most inserts and the board of a pallet are flat sheets.
+    const FLAT: [&str; 13] = ["ST 106", "IN 330", "IN 331", "IN 332", "IN 333", "IN 334", "IN 335", "FD 194", "CT 130", "CT 131", "CT 134", "CT 136", "CT 142"];
+    let flat = |code: &str| code.starts_with("FEFCO 09") || code.starts_with("F80") || FLAT.contains(&code);
     let mut wrong = vec![];
     for d in designs() {
         let f = fold(&d.code);
@@ -207,7 +208,42 @@ fn a_web_page_gets_even_moments() {
     let at = |k: f64| tayya_fold::mesh::build_in_parts(&f.s, &f.setup, &state_at(&f.phases, total_time(&f.phases) * k), f.t, &BTreeSet::new(), Some(3));
     let list: Vec<Mesh> = [0.0, 0.2, 0.5, 0.8, 1.0].map(at).into();
     assert!(list.iter().all(|m| m.tris.len() == list[0].tris.len() && m.wires.len() == list[0].wires.len()));
-    let words = tayya_fold::web::Words { play: "تشغيل".into(), pause: "وقفة".into(), button: [10, 20, 30], logo: "" };
+    let words = tayya_fold::web::Words {
+        play: "تشغيل".into(),
+        pause: "وقفة".into(),
+        views: ["Corner", "Front", "Back", "Top"].map(String::from),
+        see_through: "See-through".into(),
+        button: [10, 20, 30],
+        logo: "",
+    };
     let page = tayya_fold::web::page(&list, 4.0, [200; 3], [180; 3], None, &Default::default(), "A <b> & c", &words).unwrap();
+    // To look at the page itself: TAYYA_PAGE=page.html cargo test -p tayya-fold web_page
+    if let Ok(file) = std::env::var("TAYYA_PAGE") {
+        std::fs::write(file, &page).unwrap();
+    }
     assert!(!page.contains("DATA_HERE") && !page.contains("NAME_HERE") && page.contains("<title>A &lt;b> &amp; c</title>") && !page.contains("_HERE"));
+}
+
+#[test]
+fn glue_finds_what_it_sticks_to() {
+    let mut loose = vec![];
+    let mut found = 0;
+    for d in designs() {
+        let f = fold(&d.code);
+        let glue = |n: &str| n.contains("glue") || n.contains("seal flap");
+        let marks: Vec<_> = f.s.panels.iter().filter(|p| glue(&p.name.to_lowercase())).map(|p| p.region.clone()).collect();
+        if marks.is_empty() {
+            continue;
+        }
+        let closed = state_at(&f.phases, total_time(&f.phases) + 1.0);
+        for g in tayya_fold::glue::glued(&f.s, &f.setup, &closed, f.t, &marks, 2.0) {
+            found += 1;
+            assert!(g.area() < f.s.panels[g.on.panel].area, "{}", d.code);
+            if g.to.is_empty() {
+                loose.push(format!("{} {} {}", d.code, d.title, f.s.panels[g.on.panel].name));
+            }
+        }
+    }
+    // Round boxes are not looked at, and a few flaps stand free until the box is filled.
+    assert!(found > 1600 && loose.len() < 80, "{found} places, {} without a partner: {loose:#?}", loose.len());
 }

@@ -4,7 +4,7 @@ use super::{buttons, padded, window};
 use crate::app::App;
 use crate::lang::tr;
 use crate::theme::pal;
-use crate::widgets::{edit_box, note, number, plain, primary, section, Edit};
+use crate::widgets::{edit_box, icon_button, note, number, plain, primary, section, Edit};
 use eframe::egui::{self, vec2, Id, Margin, TextEdit, Ui};
 use tayya_geom::{pt, Curve, P2};
 use tayya_model::{component::base_id, expr::show as num, Code, CodeKind, FoldInfo, Geom, Layer, Material, ObjId, Object};
@@ -275,6 +275,39 @@ pub fn project(app: &mut App, ctx: &egui::Context) -> bool {
     })
 }
 
+/// Numbers that somebody wants to keep with a board, and use in formulas and in the cost.
+fn extra(ui: &mut Ui, m: &mut Material) {
+    let mut gone = None;
+    for i in 0..m.extra.len() {
+        ui.horizontal(|ui| {
+            let (name, v) = &mut m.extra[i];
+            if let (_, Edit::Done(t)) = edit_box(ui, Id::unique(("own number", i)), name, name, 110.0, true, None) {
+                // A formula has to be able to name it.
+                let t: String = t.chars().map(|c| if c.is_alphanumeric() { c } else { '_' }).collect();
+                if !t.is_empty() {
+                    *name = t;
+                }
+            }
+            number(ui, ("own value", i), v, 70.0);
+            note(ui, &format!("{}{name}", tayya_model::params::BOARD));
+            if icon_button(ui, "delete", 24.0, false, "Remove").clicked() {
+                gone = Some(i);
+            }
+        });
+    }
+    if let Some(i) = gone {
+        m.extra.remove(i);
+    }
+    if ui
+        .button(tr("Add a number of your own"))
+        .on_hover_text(tr("Keep any value with the board, like its strength or its supplier's price, and use it in formulas."))
+        .clicked()
+    {
+        let free = (1..).map(|i| format!("X{i}")).find(|n| m.extra.iter().all(|e| e.0 != *n)).unwrap();
+        m.extra.push((free, 0.0));
+    }
+}
+
 pub fn material(app: &mut App, ctx: &egui::Context, m: &mut Material) -> bool {
     window(ctx, "Material", vec2(480.0, 0.0), |ui| {
         padded(ui, |ui| {
@@ -285,6 +318,7 @@ pub fn material(app: &mut App, ctx: &egui::Context, m: &mut Material) -> bool {
                 number(ui, "price", &mut m.price_per_kg, 60.0);
                 note(ui, "per kg");
             });
+            extra(ui, m);
             ui.horizontal(|ui| {
                 note(ui, "Save as");
                 let r = edit_box(ui, Id::unique("board own name"), &m.name, &m.name, 170.0, true, None);

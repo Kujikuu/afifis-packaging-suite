@@ -18,6 +18,7 @@ use tayya_model::{expr::show as num, DrawingId, DrawingKind, Layout, Project, Sh
 use tayya_produce::{cost, plan_run, stats, Blank, CostInput, RunPlan};
 
 pub struct RunPlanner {
+    machine: Option<tayya_model::Machine>,
     items: Vec<(DrawingId, String, Blank, f64)>,
     sheets: BTreeSet<String>,
     gap: f64,
@@ -43,9 +44,11 @@ impl RunPlanner {
             d.project.drawings.iter().filter(|x| matches!(x.kind, DrawingKind::OneUp(_))).map(|x| (x.id, x.name.clone())).collect();
         let all = ids.into_iter().map(|(id, n)| (id, n, d.blank(id), if id == root { 5000.0 } else { 0.0 }));
         let items: Vec<_> = all.filter(|x| x.2.area > 0.0).collect();
-        let sheets = app.prefs.all_sheets().into_iter().filter(|s| !s.name.starts_with(['A', 'B'])).map(|s| s.name).collect();
+        let machine = d.project.machine.clone();
+        let sheets = app.prefs.press_sheets(machine.as_ref()).into_iter().map(|s| s.name).collect();
         (!items.is_empty()).then(|| RunPlanner {
             items,
+            machine,
             sheets,
             gap: app.prefs.gap,
             turns: true,
@@ -57,6 +60,10 @@ impl RunPlanner {
         })
     }
 
+    /// Every sheet that the machine takes.
+    fn all(&self, app: &App) -> Vec<Sheet> {
+        tayya_produce::for_machine(app.prefs.all_sheets(), self.machine.as_ref())
+    }
     fn stop(&mut self) {
         if let Some((_, stop)) = self.busy.take() {
             stop.store(true, Ordering::Relaxed);
@@ -72,7 +79,7 @@ impl RunPlanner {
     fn start(&mut self, app: &mut App, ctx: &egui::Context) {
         self.stop();
         let (blanks, wanted, gap, turns) = (self.blanks(), self.wanted(), self.gap, self.turns);
-        let sheets: Vec<Sheet> = app.prefs.all_sheets().into_iter().filter(|s| self.sheets.contains(&s.name)).collect();
+        let sheets: Vec<Sheet> = self.all(app).into_iter().filter(|s| self.sheets.contains(&s.name)).collect();
         let Some(Some((rows, values, material))) = app.with_doc(|_, d| {
             let root = d.root()?;
             Some((cost_rows(&d.project), d.eval(root).values.clone(), d.project.one_up(root)?.material.clone()))
@@ -160,7 +167,7 @@ impl RunPlanner {
                         self.gap = self.gap.max(0.0);
                         check(ui, &mut self.turns, "Allow turning by 90°");
                         section(ui, "Sheets");
-                        for s in app.prefs.all_sheets() {
+                        for s in self.all(app) {
                             let mut on = self.sheets.contains(&s.name);
                             if check(ui, &mut on, &s.name).changed() {
                                 if on {

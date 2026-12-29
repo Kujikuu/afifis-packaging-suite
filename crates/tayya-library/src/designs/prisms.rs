@@ -18,7 +18,7 @@ const CODES: &str = "
 30.50.01.10 30.50.01.11 30.50.01.90";
 
 /// More pairs of ends for the same bodies, with our own numbers. `40` is a cup: a cut-off pyramid that
-/// is wider at its open top. `70` has twelve sides. A glued lid and a tuck lid have the same outline
+/// is wider at its open top. `70` has twelve sides, `80` ten. A glued lid and a tuck lid have the same outline
 /// here, so each pair is listed once.
 #[rustfmt::skip]
 const MORE: &[(u16, &str)] = &[
@@ -33,6 +33,19 @@ const MORE: &[(u16, &str)] = &[
     (440, "30.20.60.01"), (441, "30.40.60.01"), (442, "30.50.60.01"), (443, "30.20.90.01"),
     (460, "40.20.01.60"), (461, "40.20.01.90"), (462, "40.20.01.10"), (463, "40.30.01.90"), (464, "40.30.01.10"), (465, "40.40.01.60"), (466, "40.40.01.90"),
     (467, "40.40.01.10"), (468, "40.50.01.60"), (469, "40.50.01.90"), (470, "40.70.01.90"), (471, "40.10.01.10"),
+    (312, "10.10.11.01"),
+    (513, "10.30.11.01"), (515, "10.30.90.21"), (622, "10.40.11.01"),
+    (624, "10.40.90.21"), (811, "10.50.20.01"), (812, "10.50.90.20"), (813, "10.50.60.21"),
+    (814, "10.50.11.20"), (123, "10.70.01.01"), (124, "10.70.10.10"), (125, "10.70.60.01"),
+    (126, "10.70.60.11"), (127, "10.70.60.90"), (130, "10.80.01.01"), (131, "10.80.90.90"), (132, "10.80.60.01"),
+    (133, "10.80.60.90"), (134, "10.80.11.11"), (135, "10.80.90.01"), (136, "10.80.60.20"), (137, "10.80.20.20"), (400, "20.10.01.01"),
+    (401, "20.10.90.90"), (402, "20.10.90.01"), (403, "20.20.01.01"), (404, "20.20.90.90"), (405, "20.20.60.11"), (406, "20.30.01.01"),
+    (407, "20.30.90.90"), (408, "20.30.90.01"), (409, "20.40.60.01"), (410, "20.40.90.90"), (411, "20.40.60.11"), (412, "20.40.90.01"),
+    (431, "20.50.60.20"), (432, "20.50.60.01"), (433, "20.50.90.90"), (434, "20.50.90.20"), (435, "20.70.90.90"),
+    (436, "20.70.90.01"), (437, "20.70.60.90"), (438, "20.80.90.90"), (439, "20.80.60.90"), (444, "30.70.90.01"), (445, "30.70.11.01"),
+    (446, "30.80.90.01"), (447, "30.80.60.01"), (473, "40.20.01.11"),
+    (475, "40.30.01.11"), (477, "40.40.01.11"), (478, "40.50.01.20"), (480, "40.50.01.11"),
+    (481, "40.70.01.60"), (482, "40.70.01.11"), (483, "40.80.01.90"), (484, "40.80.01.60"), (485, "40.10.01.90"),
 ];
 
 fn closure_name(no: u8) -> &'static str {
@@ -94,7 +107,7 @@ fn close(mut d: Design, no: u8, e: &End) -> Design {
                 4 => vec![2],
                 5 => vec![2, 3],
                 6 => vec![2, 3, 4],
-                _ => vec![3, 4, 5],
+                _ => vec![n / 2 - 1, n / 2, n / 2 + 1],
             };
             for i in across {
                 let ends = [format!("p{i}"), if i + 1 == n { "pe".into() } else { format!("p{}", i + 1) }];
@@ -146,6 +159,7 @@ fn shape(code: &str) -> Design {
         30 => (5, "Five"),
         40 => (6, "Six"),
         70 => (12, "Twelve"),
+        80 => (10, "Ten"),
         _ => (8, "Eight"),
     };
     let (kind, body) = match c[0] {
@@ -179,6 +193,7 @@ fn shape(code: &str) -> Design {
             3 => 80,
             5 => 55,
             6 => 48,
+            10 => 32,
             12 => 26,
             _ => 38,
         };
@@ -202,13 +217,16 @@ fn shape(code: &str) -> Design {
         4 => (80, 45),
         5 => (60, 36),
         6 => (52, 32),
+        10 => (34, 22),
         12 => (28, 20),
         _ => (42, 26),
     };
     if c[0] == 40 {
-        return d.set("S1", a * 17 / 20).set("S2", b).set("H", 130);
+        return d.set("S1", a * 17 / 20).set("S2", format!("S1*{:.2}", f64::from(b * 20) / f64::from(a * 17))).set("H", 130);
     }
-    d.set("S1", a).set("S2", if c[0] == 30 { 0 } else { b }).set("H", 100)
+    // The upper sides follow the lower ones until somebody types a number.
+    let top = if c[0] == 30 { "0".to_string() } else { format!("S1*{:.2}", f64::from(b) / f64::from(a)) };
+    d.set("S1", a).set("S2", top).set("H", 100)
 }
 
 /// The shape under one of our own numbers.
@@ -230,5 +248,9 @@ pub fn all() -> Vec<Design> {
     v.extend(MORE.iter().map(|(no, code)| own(*no, code)));
     v.push(window(308, "Three-sided prism with a window, tuck ends", "10.10.20.20"));
     v.push(window(612, "Six-sided prism with a window, crash-lock bottom", "10.40.60.20"));
+    v.push(window(530, "Five-sided prism with a window, tuck ends", "10.30.20.20"));
+    v.push(window(820, "Eight-sided prism with a window, crash-lock bottom", "10.50.60.20"));
+    v.push(window(490, "Four-sided cut-off pyramid with a window, tuck ends", "20.20.20.20"));
+    v.push(window(491, "Six-sided cut-off pyramid with a window, crash-lock bottom", "20.40.60.20"));
     v
 }

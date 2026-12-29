@@ -154,16 +154,27 @@ pub fn sheet_picker(ui: &mut Ui, sheets: &[Sheet], now: &Sheet) -> Option<Sheet>
                 }
             });
         });
-        row(ui, "Size", |ui| {
-            let w = value(ui, now.w, "×");
-            let h = value(ui, now.h, "mm");
-            if w.is_some() || h.is_some() {
-                let mut s = now.clone();
-                (s.w, s.h) = (w.unwrap_or(s.w).clamp(20.0, 10_000.0), h.unwrap_or(s.h).clamp(20.0, 10_000.0));
-                s.name = format!("{} x {}", num(s.h.min(s.w), 1), num(s.w.max(s.h), 1));
-                out = Some(s);
+        if let Some(r) = now.roll {
+            let mut new = r;
+            for (name, v) in [("Roll width", &mut new.width), ("Shortest cut", &mut new.shortest), ("Longest cut", &mut new.longest)] {
+                row(ui, name, |ui| *v = value(ui, *v, "mm").unwrap_or(*v).clamp(20.0, 10_000.0));
             }
-        });
+            row(ui, "Lanes", |ui| new.lanes = value(ui, f64::from(new.lanes), "").map_or(new.lanes, |v| v.round().clamp(1.0, 12.0) as u32));
+            if new != r {
+                out = Some(Sheet::from_roll(&now.name, new, now.margins));
+            }
+        } else {
+            row(ui, "Size", |ui| {
+                let w = value(ui, now.w, "×");
+                let h = value(ui, now.h, "mm");
+                if w.is_some() || h.is_some() {
+                    let mut s = now.clone();
+                    (s.w, s.h) = (w.unwrap_or(s.w).clamp(20.0, 10_000.0), h.unwrap_or(s.h).clamp(20.0, 10_000.0));
+                    s.name = format!("{} x {}", num(s.h.min(s.w), 1), num(s.w.max(s.h), 1));
+                    out = Some(s);
+                }
+            });
+        }
         let names = ["Gripper margin", "Left margin", "Top margin", "Right margin"];
         for (i, n) in names.iter().enumerate() {
             row(ui, n, |ui| {
@@ -195,17 +206,18 @@ fn layout(app: &mut App, d: &mut Doc, ui: &mut Ui) {
     let x = d.derive(d.active);
     if let Some(s) = &x.stats {
         section(ui, "Result");
-        figures(
-            ui,
-            c,
-            &[
-                ("Boxes on a sheet", s.ups.to_string()),
-                ("Waste", format!("{}%", num(s.waste * 100.0, 1))),
-                ("Sheets for the job", s.sheets.to_string()),
-                ("Cutting on a sheet", format!("{} m", num(s.cut_len / 1000.0, 2))),
-                ("Creasing on a sheet", format!("{} m", num(s.crease_len / 1000.0, 2))),
-            ],
-        );
+        let mut list = vec![
+            ("Boxes on a sheet", s.ups.to_string()),
+            ("Waste", format!("{}%", num(s.waste * 100.0, 1))),
+            ("Sheets for the job", s.sheets.to_string()),
+            ("Cutting on a sheet", format!("{} m", num(s.cut_len / 1000.0, 2))),
+            ("Creasing on a sheet", format!("{} m", num(s.crease_len / 1000.0, 2))),
+        ];
+        if let Some(m) = s.roll {
+            list.push(("Cut every", format!("{} mm", num(l.sheet.w, 0))));
+            list.push(("Length of the roll", format!("{} m", num(m, 0))));
+        }
+        figures(ui, c, &list);
     }
     section(ui, "Job");
     grid(ui, "job", |ui| {
@@ -348,6 +360,11 @@ fn die(d: &mut Doc, ui: &mut Ui) {
         ui.add_space(6.0);
         for n in &w.notes {
             note(ui, n);
+        }
+        if let Some(t) = w.tight.first() {
+            let places = if w.tight.len() == 1 { "1 place".to_string() } else { format!("{} places", w.tight.len()) };
+            ui.label(RichText::new(tr(format!("Thin wood between rules: {}, {} mm at the least", tr(places), num(t.gap, 1)))).color(c.warn))
+                .on_hover_text(tr("Wood under 3 mm breaks out. Ask the die maker for a metal strip there, or move the lines apart."));
         }
         if w.rubber_area > 0.0 {
             figures(

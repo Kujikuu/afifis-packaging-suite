@@ -1,7 +1,7 @@
 //! The dieboard: which rules go into it, where they are bridged, and everything around them.
 
 use crate::lines::{join, Rule};
-use crate::parts::parts;
+use crate::parts::{parts, Part};
 use crate::shape::{around, at_length, aux_box, aux_line, number, on_layer, sheet_box, solid, take_away, without_holes};
 use rayon::prelude::*;
 use tayya_geom::poly::{self, Region};
@@ -33,6 +33,17 @@ pub struct DieWork {
     pub problems: Vec<String>,
     /// Worth knowing, and nothing is wrong.
     pub notes: Vec<String>,
+    /// Where two rules stand so close that hardly any wood is left between them.
+    pub tight: Vec<Tight>,
+}
+
+/// Two rules side by side.
+#[derive(Clone, Debug)]
+pub struct Tight {
+    /// The stretch of one of them.
+    pub line: Vec<P2>,
+    /// Smallest distance to the other one, in mm.
+    pub gap: f64,
 }
 
 /// Bridges stay this far from corners and crossings, or the wood there breaks out.
@@ -50,6 +61,9 @@ const NICK_MIN: f64 = 40.0;
 const CHASE_HOLE: f64 = 8.5;
 /// From the edge of the board to the middle of a chase hole.
 const HOLE_INSET: f64 = 15.0;
+
+/// Wood thinner than this between two rules breaks out, in mm.
+const THIN_WOOD: f64 = 3.0;
 
 /// The rules of a die as the sheet lies flat, and the bridges of each one.
 pub(crate) fn standing(project: &Project, die: &Dieboard, lines: &[Object]) -> (Vec<Rule>, Vec<Vec<f64>>) {
@@ -91,6 +105,7 @@ pub fn dieboard(project: &Project, die: &Dieboard, lines: &[Object]) -> DieWork 
         let pieces = without_gaps(&r.curve, b, die.bridge_width);
         out.objects.extend(pieces.into_iter().map(|c| on_layer(r.style, Layer::Structural, Geom::Curve(c))));
     }
+    out.tight = tight(&rules, &parts(project, lines).boxes);
     out.rules = rule_list(project, &rules, die.rotary.as_ref());
     add_nicks(project, die, lines, &rules, &bridges, &mut out);
     if die.rotary.is_none() {
@@ -104,10 +119,62 @@ pub fn dieboard(project: &Project, die: &Dieboard, lines: &[Object]) -> DieWork 
     }
     if let (Some(r), Some(m)) = (&die.rotary, around) {
         out.objects = out.objects.iter().flat_map(|o| bend(o, &m)).collect();
-        out.bridges.iter_mut().chain(&mut out.nicks).for_each(|p| *p = m.apply(*p));
+        let near = out.tight.iter_mut().flat_map(|t| &mut t.line);
+        out.bridges.iter_mut().chain(&mut out.nicks).chain(near).for_each(|p| *p = m.apply(*p));
         add_shells(r, die.center_line, &sheet, &found, &rules, &m, &mut out);
     }
     number(&mut out.objects);
+    out
+}
+
+/// Finds rules that run beside each other with too little wood between them. Rules that meet in a
+/// corner come close there too, so nothing is looked at near an end. The narrow slots between the
+/// flaps of one box belong to its design, and die makers have their ways for them.
+fn tight(rules: &[Rule], whole: &[Part]) -> Vec<Tight> {
+    let owner = |p: P2| whole.iter().position(|b| poly::contains(&b.region.outer, p));
+    // Each rule has its box on the side away from the other rule.
+    let one_box = |p: P2, q: P2| {
+        let away = (p - q).unit() * 0.05;
+        owner(p + away).is_some_and(|b| owner(q - away) == Some(b))
+    };
+    let boxes: Vec<BBox> = rules.iter().map(|r| r.curve.bbox()).collect();
+    let mut out: Vec<Tight> = rules
+        .par_iter()
+        .enumerate()
+        .flat_map_iter(|(i, r)| {
+            let near: Vec<usize> = (0..i).filter(|j| boxes[*j].touches(&boxes[i].grow(THIN_WOOD))).collect();
+            let len = r.curve.len();
+            let steps = ((len / 2.0).ceil() as usize).clamp(1, 4000);
+            let points: Vec<P2> =
+                (0..=steps).map(|k| len * k as f64 / steps as f64).filter(|s| *s > 5.0 && *s < len - 5.0).map(|s| r.curve.at(at_length(&r.curve, s))).collect();
+            near.into_iter()
+                .flat_map(move |j| {
+                    let other = &rules[j].curve;
+                    let ends = [other.start(), other.end()];
+                    let mut runs: Vec<Tight> = Vec::new();
+                    let mut open = false;
+                    for p in &points {
+                        let (t, d) = other.nearest(*p);
+                        let on = d > 0.2
+                            && d < THIN_WOOD - 1e-6
+                            && ends.iter().all(|e| other.at(t).dist(*e) > 5.0 || other.is_closed())
+                            && !one_box(*p, other.at(t));
+                        if on && !open {
+                            runs.push(Tight { line: vec![], gap: d });
+                        }
+                        open = on;
+                        if let (true, Some(l)) = (on, runs.last_mut()) {
+                            l.line.push(*p);
+                            l.gap = l.gap.min(d);
+                        }
+                    }
+                    runs.retain(|t| t.line.len() > 2);
+                    runs
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    out.sort_by(|a, b| a.gap.total_cmp(&b.gap));
     out
 }
 
@@ -570,6 +637,28 @@ mod tests {
         let mut bottom: Vec<f64> = w.bridges.iter().filter(|p| p.y == 0.0).map(|p| p.x).collect();
         bottom.sort_by(f64::total_cmp);
         assert_eq!(bottom, vec![50.0, 150.0, 250.0]);
+    }
+
+    #[test]
+    fn rules_with_too_little_wood_between_them_are_found() {
+        // Two lines 2 mm apart, one 6 mm away, and a corner where lines meet as they should.
+        let line = |a: (f64, f64), b: (f64, f64)| Object::curve(style::CUTTING, Curve::line(pt(a.0, a.1), pt(b.0, b.1)));
+        let lines = [line((0.0, 0.0), (100.0, 0.0)), line((30.0, 2.0), (90.0, 2.0)), line((0.0, 8.0), (100.0, 8.0)), line((100.0, 0.0), (100.0, 80.0))];
+        let w = dieboard(&Project::default(), &tayya_library::dieboard_defaults(1), &lines);
+        assert_eq!(w.tight.len(), 1, "{:?}", w.tight);
+        let t = &w.tight[0];
+        assert!((t.gap - 2.0).abs() < 1e-9 && t.line.iter().all(|p| p.x > 30.0 && p.x < 90.0));
+    }
+
+    #[test]
+    fn only_wood_between_boxes_is_called_thin() {
+        // A box with a slot of 1.5 mm, and the same box again 2 mm beside it.
+        let b = cut_shape(1, &[(0.0, 0.0), (49.0, 0.0), (49.0, 40.0), (50.5, 40.0), (50.5, 0.0), (100.0, 0.0), (100.0, 60.0), (0.0, 60.0)]);
+        let c = array(&b, &sheet(300.0, 200.0, 0.0), (2.0, 2.0), Pattern::Straight, false, Some((1, 2)));
+        let l = Layout { sheet: c.sheet, gap_x: 2.0, gap_y: 2.0, method: Method::Manual, source: 1, placed: c.placed, run: 1, marks: false };
+        let w = dieboard(&Project::default(), &bare(), &layout_objects(&l, &[b]).0);
+        assert_eq!(w.tight.len(), 1, "{:?}", w.tight);
+        assert!((w.tight[0].gap - 2.0).abs() < 1e-6);
     }
 
     #[test]

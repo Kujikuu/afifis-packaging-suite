@@ -22,6 +22,14 @@ enum From {
     Paper,
 }
 
+/// What a file holds besides the lines. Its row shows only when the box has it.
+#[derive(Clone, Copy, PartialEq)]
+enum Extra {
+    None,
+    Braille,
+    Glue,
+}
+
 struct Row {
     icon: &'static str,
     name: &'static str,
@@ -29,8 +37,7 @@ struct Row {
     from: From,
     dims: bool,
     artwork: bool,
-    /// With the dots of braille. The row shows only when the box has some.
-    braille: bool,
+    extra: Extra,
     kinds: &'static [Kind],
     /// Added to the file's name.
     end: &'static str,
@@ -54,7 +61,7 @@ const GROUPS: &[(&str, &[Row])] = &[
                 from: From::Sheet,
                 dims: false,
                 artwork: true,
-                braille: false,
+                extra: Extra::None,
                 kinds: &[PDF, AI],
                 end: "sheet",
             },
@@ -65,7 +72,7 @@ const GROUPS: &[(&str, &[Row])] = &[
                 from: From::Flat,
                 dims: false,
                 artwork: true,
-                braille: false,
+                extra: Extra::None,
                 kinds: &[PDF, AI],
                 end: "artwork",
             },
@@ -81,7 +88,7 @@ const GROUPS: &[(&str, &[Row])] = &[
                 from: From::Sheet,
                 dims: false,
                 artwork: false,
-                braille: false,
+                extra: Extra::None,
                 kinds: &[DXF, DWG, CF2, PDF],
                 end: "die",
             },
@@ -92,7 +99,7 @@ const GROUPS: &[(&str, &[Row])] = &[
                 from: From::Flat,
                 dims: false,
                 artwork: false,
-                braille: false,
+                extra: Extra::None,
                 kinds: &[DXF, DWG, CF2, PDF],
                 end: "die, one box",
             },
@@ -103,7 +110,7 @@ const GROUPS: &[(&str, &[Row])] = &[
                 from: From::Sheet,
                 dims: false,
                 artwork: false,
-                braille: false,
+                extra: Extra::None,
                 kinds: &[Kind::Steel, Kind::SteelTable],
                 end: "steel",
             },
@@ -114,9 +121,20 @@ const GROUPS: &[(&str, &[Row])] = &[
                 from: From::Sheet,
                 dims: false,
                 artwork: false,
-                braille: true,
+                extra: Extra::Braille,
                 kinds: &[DXF, DWG, PDF],
                 end: "braille",
+            },
+            Row {
+                icon: "glue",
+                name: "Glue areas of one box",
+                about: "For the folding and gluing machine, on their own layer.",
+                from: From::Flat,
+                dims: false,
+                artwork: false,
+                extra: Extra::Glue,
+                kinds: &[PDF, DXF, DWG],
+                end: "glue",
             },
         ],
     ),
@@ -130,8 +148,8 @@ const GROUPS: &[(&str, &[Row])] = &[
                 from: From::Box3d,
                 dims: false,
                 artwork: true,
-                braille: false,
-                kinds: &[Kind::Web, Kind::Picture, Kind::Video],
+                extra: Extra::None,
+                kinds: &[Kind::Web, Kind::Picture, Kind::Video, Kind::Pdf3d],
                 end: "3D",
             },
             Row {
@@ -141,7 +159,7 @@ const GROUPS: &[(&str, &[Row])] = &[
                 from: From::Paper,
                 dims: true,
                 artwork: false,
-                braille: false,
+                extra: Extra::None,
                 kinds: &[PDF],
                 end: "drawing",
             },
@@ -156,7 +174,7 @@ const GROUPS: &[(&str, &[Row])] = &[
             from: From::Flat,
             dims: false,
             artwork: false,
-            braille: false,
+            extra: Extra::None,
             kinds: &[PDF, AI, SVG],
             end: "template",
         }],
@@ -169,6 +187,7 @@ fn button(k: Kind) -> &'static str {
         Kind::Web => "Web page",
         Kind::Picture => "Picture",
         Kind::Video => "Film",
+        Kind::Pdf3d => "3D PDF",
         Kind::Steel => "PDF",
         Kind::SteelTable => "Excel",
         Kind::Flat(Format::Ai) => "Illustrator",
@@ -199,13 +218,20 @@ pub fn show(app: &mut App, ui: &mut Ui) {
             ui.vertical(|ui| {
                 ui.set_width(w - 32.0);
                 ui.add_space(18.0);
-                problems(app, ui);
+                super::part_box(app, ui, 320.0);
                 let braille = has_braille(app);
+                let glue = app.with_doc(|_, d| d.root().is_some_and(|r| !d.glue(r).is_empty())).unwrap_or(false);
+                problems(app, ui);
+                let has = |e: Extra| match e {
+                    Extra::None => true,
+                    Extra::Braille => braille,
+                    Extra::Glue => glue,
+                };
                 for (who, rows) in GROUPS {
                     ui.add_space(18.0);
                     ui.label(RichText::new(tr(*who)).font(theme::strong(theme::HEAD)));
                     ui.add_space(4.0);
-                    for r in rows.iter().filter(|r| !r.braille || braille) {
+                    for r in rows.iter().filter(|r| has(r.extra)) {
                         row(app, ui, r);
                     }
                 }
@@ -260,9 +286,9 @@ fn save(app: &mut App, ctx: &egui::Context, r: &Row, k: Kind) {
     };
     app.go_to_step(Step::Files);
     if let (Some(id), true) = (id, right) {
-        let o = Options { dims: r.dims, artwork: r.artwork, braille: r.braille, ..Default::default() };
+        let o = Options { dims: r.dims, artwork: r.artwork, braille: r.extra == Extra::Braille, ..Default::default() };
         let k = if r.from == From::Paper { Kind::Paper } else { k };
-        export::quick(app, ctx, id, k, o, r.end);
+        export::quick(app, ctx, id, k, o, r.extra == Extra::Glue, r.end);
     }
 }
 

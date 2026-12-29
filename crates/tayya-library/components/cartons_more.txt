@@ -1,0 +1,105 @@
+component coin_slot
+title Coin slot
+folder Individual Components/Cuts
+note Slot for coins or cards in the middle of a lid. Attach it to the fold of the lid.
+anchors 80
+param CSL min(40,W*0.6) min=5 group=Cuts "Slot length"
+param CST 5 min=1 group=Cuts "Slot width"
+param CSY B/2 group=Cuts "Slot distance from the fold"
+cut: R W/2-CSL/2 CSY-CST/2 CSL CST CST/2-0.1
+===
+component corner_out
+title Tear-out corner
+folder Individual Components/Cuts
+note A perforated corner at the bottom. When it is torn out, the goods come out one by one.
+anchors A B
+param COW W1*0.6 min=5 group=Cuts "Opening in the first panel"
+param COD W2*0.7 min=5 group=Cuts "Opening in the second panel"
+param COH H*0.3 min=5 group=Cuts "Opening height"
+param COY 6 min=2 group=Cuts "Opening distance from the bottom"
+let z COY-H
+let t z+COH
+let r min(8,COH*0.3)
+perf: M W1 t H W1-COW+r
+perf: M W1-COW+r t T W1-COW+r*0.3 t-r*0.3 W1-COW t-r
+perf: M W1-COW t-r V z H W1
+perf: M W1 z H W1+COD V t-r
+perf: M W1+COD t-r T W1+COD-r*0.3 t-r*0.3 W1+COD-r t
+perf: M W1+COD-r t H W1
+panel W1-COW/2 z+COH/2 Tear-out corner
+panel W1+COD/2 z+COH/2 Tear-out corner
+===
+component vent_slots
+title Air slots
+folder Individual Components/Cuts
+note A row of upright slots that let steam or air out. Attach it to the top edge of a panel.
+anchors 80
+param VSN max(2,round(W/22)) min=1 max=40 group=Cuts "Air slots"
+param VSH H*0.3 min=4 group=Cuts "Air slot height"
+param VSW 5 min=1 group=Cuts "Air slot width"
+param VSY H*0.2 min=2 group=Cuts "Air slot distance from the edge"
+let s W*0.8/VSN
+for i 1 VSN
+cut: R W/2+(i-(VSN+1)/2)*s-VSW/2 0-VSY-VSH VSW VSH VSW/2-0.1
+end
+===
+component arch_window
+title Window with a round top
+folder Individual Components/Cuts
+note Window like a gate: straight at the bottom and round at the top.
+anchors 80
+param AWW W*0.62 min=5 group=Cuts "Window width"
+param AWH H*0.6 min=8 group=Cuts "Window height"
+param AWY H*0.18 min=0 group=Cuts "Window distance from the edge"
+let a W/2-AWW/2
+let b W/2+AWW/2
+let t 0-AWY
+let z t-AWH
+let k min(AWW/2,AWH*0.7)
+cut: M a t-k V z r=3 H b r=3 V t-k
+cut: M b t-k T W/2 t a t-k
+===
+component oval_window
+title Oval window
+folder Individual Components/Cuts
+note Window in the shape of an egg lying in the middle of a panel.
+anchors 80
+param OWW W*0.66 min=5 group=Cuts "Window width"
+param OWH H*0.55 min=5 group=Cuts "Window height"
+param OWY H*0.22 min=0 group=Cuts "Window distance from the edge"
+let c W/2
+let y 0-OWY-OWH/2
+let p OWW/2
+let q OWH/2
+let k 0.5523
+cut: M c-p y C c-p y+q*k c-p*k y+q c y+q C c+p*k y+q c+p y+q*k c+p y
+cut: M c+p y C c+p y-q*k c+p*k y-q c y-q C c-p*k y-q c-p y-q*k c-p y
+===
+component heart_window
+title Heart window
+folder Individual Components/Cuts
+note Window in the shape of a heart, for gifts and sweets.
+anchors 80
+param HTW min(W*0.6,H*0.6) min=8 group=Cuts "Heart width"
+param HTY H*0.25 min=0 group=Cuts "Heart distance from the edge"
+let c W/2
+let h HTW*0.92
+let t 0-HTY
+let r HTW/2
+cut: M c t-h*0.22 C c t+h*0.02 c-r t+h*0.06 c-r t-h*0.3 C c-r t-h*0.62 c-r*0.35 t-h*0.82 c t-h
+cut: M c t-h*0.22 C c t+h*0.02 c+r t+h*0.06 c+r t-h*0.3 C c+r t-h*0.62 c+r*0.35 t-h*0.82 c t-h
+===
+component window_over
+title Window over an edge
+folder Individual Components/Cuts
+note One window that starts in a panel and goes on in the lid that hangs on it.
+anchors 80
+param WVW W*0.6 min=5 group=Cuts "Window width"
+param WVD H*0.5 min=3 group=Cuts "Window depth in the panel"
+param WVU B*0.6 min=3 group=Cuts "Window depth in the lid"
+param WVR 5 min=0 group=Cuts "Window corner radius"
+let a W/2-WVW/2
+let b W/2+WVW/2
+open: M a 0 H b
+cut: M a 0 V 0-WVD r=WVR H b r=WVR V 0
+cut: M a 0 V WVU r=WVR H b r=WVR V 0

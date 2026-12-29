@@ -20,12 +20,12 @@ mod strip;
 mod varnish;
 
 pub use artwork::artwork;
-pub use blank::{blank, Blank};
+pub use blank::{blank, glue_marks, Blank};
 pub use cam::{default_tools, gcode, hpgl, plan, Pass, Plan};
 pub use cost::{cost, CostInput, COST_FUNCTIONS};
 pub use counterplate::{counterplate, PlateWork};
 pub use die::{dieboard, DieWork, RuleLine};
-pub use layout::{array, automatic, check, layout_objects, refill, stats, Candidate, Stats, Trouble};
+pub use layout::{array, automatic, better, check, for_machine, layout_objects, nest_on, refill, stats, trimmed, Candidate, Stats, Trouble};
 pub use lines::{join, Rule};
 pub use nest::{nest, Nested};
 pub use parts::{parts, Part, Parts};

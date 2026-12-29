@@ -115,7 +115,7 @@ impl Brush<'_> {
         self.p.extend(Shape::dashed_line_with_offset(&pts, stroke, &on, &off, 0.0));
     }
 
-    fn stroke(&self, o: &Object, look: Look) -> (Stroke, Vec<f32>) {
+    pub fn stroke(&self, o: &Object, look: Look) -> (Stroke, Vec<f32>) {
         let c = theme::of(self.dark);
         let s = self.project.style(o.style);
         let base = theme::drawing_color(s.color, self.dark);

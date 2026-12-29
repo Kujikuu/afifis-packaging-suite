@@ -56,7 +56,7 @@ const FOLDERS: &[Row] = &[
         "panel",
         "L",
         "B",
-        "R pad=L:a180:s6:o-1 B tuck=80:a180:s4:o0:i0:r0 {<glue=15:a180:s3}",
+        "R pad=L:a180:s6:o-1 B tuck=80:a180:s4:o0:i0:r0 {>glue=15:a180:s3}",
         &[("L", "220"), ("B", "305")],
     ),
     (
@@ -65,7 +65,7 @@ const FOLDERS: &[Row] = &[
         "panel",
         "L",
         "B",
-        "R pad=L:a160:s6 {>tuck=80:a180:s4:o0:i0:r0} B tuck=80:a180:s4:o0:i0:r0 {<glue=15:a180:s3}",
+        "R pad=L:a160:s6 {>tuck=80:a180:s4:o0:i0:r0[-,glue=15:a180:s3]} B tuck=80:a180:s4:o0:i0:r0 {>glue=15:a180:s3}",
         &[("L", "220"), ("B", "305")],
     ),
     (
@@ -74,7 +74,7 @@ const FOLDERS: &[Row] = &[
         "panel",
         "L",
         "B",
-        "R pad=SP+d():s6 pad=L:s7 B wall=SP:s4 wall=80:s5 {<glue=15:s3}",
+        "R pad=SP+d():s6 pad=L:s7 B wall=SP:s4 wall=80:s5 {>glue=15:s3}",
         &[("L", "220"), ("B", "305"), ("SP", "8")],
     ),
     (
@@ -83,7 +83,7 @@ const FOLDERS: &[Row] = &[
         "panel",
         "L",
         "B",
-        "R pad=L:a180:s6:o-1 B tuck=60:a180:s4:o0:i0:r0 {<glue=12:a180:s3}",
+        "R pad=L:a180:s6:o-1 B tuck=60:a180:s4:o0:i0:r0 {>glue=12:a180:s3}",
         &[("L", "155"), ("B", "215")],
     ),
     ("FD 107", "Leaflet with three panels, folded in", "panel", "L", "B", "R pad=L:a180:s6 L pad=L-1:a180:s4:o2", &[("L", "100"), ("B", "210")]),

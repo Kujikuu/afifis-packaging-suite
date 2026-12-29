@@ -7,7 +7,7 @@ use super::{Board, Design};
 const TOP: &[&str] = &["t0", "t1", "t2", "t3", "t4"];
 const BOTTOM: &[&str] = &["b0", "b1", "b2", "b3", "b4"];
 
-fn new(no: u32, title: &str, folder: &str) -> Design {
+pub(super) fn new(no: u32, title: &str, folder: &str) -> Design {
     Design::new(&format!("CR {no}"), title, &format!("Corrugated/{folder}"), Board::Corrugated)
 }
 
@@ -268,7 +268,6 @@ fn storage() -> Vec<Design> {
         v.push(sized(d, [380, 300, if flat.is_empty() { 250 } else { 145 }]).set("LH0", 55).set("HW", 90).note("LH0 is the height of the lid."));
     }
     // Archive boxes for folders: the lid hangs on the back and tucks in at the front.
-    // Archive boxes for folders: the lid hangs on the back and tucks in at the front.
     for (no, title, tab, ends) in [(330, "Archive box with a tuck lid", "B*0.48", "wall=H"), (331, "Archive box, double end walls", "B*0.45", "roll=H")] {
         let sides = format!("T wall=H {{tab={tab}}} lid=PB-d() {{ear=60:o2}} tuck=60:r12 B wall=H {{tab={tab}}} L {ends} R {ends}");
         // The hole for a finger is in the back of the file, near its top.
@@ -285,7 +284,7 @@ fn storage() -> Vec<Design> {
     let mut d = tray(new(341, "Magazine file, glued corners", PLACE), "L+2*d()", "B+2*d()", "T wall=H {tab=40} B wall=HF {tab=40}");
     d = d.on("wall_curve", 0, &["tr", "br"]).with("SF", "Yes").on("wall_curve", 0, &["bl", "tl"]);
     v.push(sizes(d, "L", "B"));
-    let sleeve = "T wall=H+3*d()+2 lid=B+6*d()+2 wall=H+4*d()+2:s10 glue=40:s11:o-1";
+    let sleeve = "T wall=H+3*d()+2 lid=B+6*d()+2 wall=H+3*d()+2:s10 glue=40:s11:o-1";
     let front = "T wall=H {tab=60} B wall=H {tab=60} L wall=H R wall=H hand=H*0.45";
     let (d, r) = piece(
         new(350, "Storage drawer in a sleeve", PLACE),
@@ -308,7 +307,7 @@ fn bottles() -> Vec<Design> {
         for (level, hole, height) in [(1, "DM*0.94", "HB"), (2, "DM*0.42", "HN")] {
             let sides = format!("T pad={height} B pad={height} L pad={height} R pad={height}");
             let (next, r) = piece(d, before.as_ref(), &Piece { base: "panel", length: "L-d()-1", width: "B-d()-1", level, upside_down: true, sides: &sides });
-            d = next.on("deck_holes", r.part, &["tl", "tr"]).with("DHR", hole).with("NR", rows).with("DPY", format!("(B-d()-1)/{rows}"));
+            d = next.on("deck_holes", r.part, &["tl", "tr"]).with("NC", "NC").with("DHR", hole).with("NR", rows).with("DPY", format!("(B-d()-1)/{rows}"));
             before = Some(r);
         }
         let r = before.expect("two platforms");

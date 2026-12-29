@@ -71,7 +71,10 @@ pub fn show(app: &mut App, ui: &mut Ui) {
     }
 
     let m = doc.model(id).cloned().unwrap_or_else(|| Model3D::new(0));
-    let body = body_at(&m, &folded, look.time);
+    let mut body = body_at(&m, &folded, look.time);
+    if doc.project.one_up(m.source).is_some_and(|o| o.show_glue) {
+        tayya_fold::glue::add(&mut body, &doc.glue(m.source), folded.material.real_thickness);
+    }
     let (center, radius) = frame_of(&folded, &body);
     let view = View::new(&cam, center, radius, f64::from(rect.width()), f64::from(rect.height()));
 
@@ -202,8 +205,29 @@ pub fn body_at(m: &Model3D, f: &Folded, time: f64) -> Mesh {
 pub fn body_with(m: &Model3D, f: &Folded, angles: &sequence::Angles, time: f64) -> Mesh {
     let t = f.material.real_thickness;
     let mut body = mesh::build(&f.structure, &f.setup, angles, t, &m.hidden);
-    tayya_fold::goods::add(&mut body, &f.structure, &f.setup, &f.phases, &m.goods, time, t);
+    tayya_fold::goods::add(&mut body, &f.structure, &f.setup, &f.phases, &f.goods, &f.parts, time, t);
     body
+}
+
+/// The closed box, with its top open when that shows what is in it.
+pub fn body_to_show(m: &Model3D, f: &Folded) -> Mesh {
+    let inside = f.goods.iter().any(|g| !g.hidden && g.spot == tayya_model::goods::Spot::Inside);
+    let closed = sequence::state_at(&f.phases, f64::MAX);
+    let empty = || mesh::build(&f.structure, &f.setup, &closed, f.material.real_thickness, &m.hidden);
+    let open = if inside { tayya_fold::photo::opened(&f.structure, &f.setup, &closed, &empty(), 0.15) } else { None };
+    body_with(m, f, &open.unwrap_or(closed), f64::MAX)
+}
+
+/// The box of a small picture: a little open when that tells more about how it closes.
+pub fn body_in_library(m: &Model3D, f: &Folded) -> Mesh {
+    let closed = sequence::state_at(&f.phases, f64::MAX);
+    let whole = mesh::build(&f.structure, &f.setup, &closed, f.material.real_thickness, &m.hidden);
+    let part = tayya_fold::photo::telling(&f.structure, &f.setup, &closed, &whole);
+    if part < 1.0 && f.goods.is_empty() {
+        body_at(m, f, sequence::total_time(&f.phases) * part)
+    } else {
+        body_to_show(m, f)
+    }
 }
 
 /// A web page that shows the box, to send to somebody.
@@ -214,7 +238,7 @@ pub fn web_page(m: &Model3D, f: &Folded, name: &str) -> Result<String, String> {
         .map(|i| {
             let time = total * i as f64 / count as f64;
             let mut body = mesh::build_in_parts(&f.structure, &f.setup, &sequence::state_at(&f.phases, time), t, &m.hidden, Some(3));
-            tayya_fold::goods::add(&mut body, &f.structure, &f.setup, &f.phases, &m.goods, time, t);
+            tayya_fold::goods::add(&mut body, &f.structure, &f.setup, &f.phases, &f.goods, &f.parts, time, t);
             body
         })
         .collect();
@@ -223,10 +247,41 @@ pub fn web_page(m: &Model3D, f: &Folded, name: &str) -> Result<String, String> {
     let words = tayya_fold::web::Words {
         play: crate::lang::tr("Play"),
         pause: crate::lang::tr("Pause"),
+        views: ["Corner", "Front", "Back", "Top"].map(crate::lang::tr),
+        see_through: crate::lang::tr("See-through"),
         button: [c.r(), c.g(), c.b()],
         logo: include_str!("../assets/logo/web.svg"),
     };
     tayya_fold::web::page(&moments, total, f.material.front, f.material.back, art, &m.camera, name, &words)
+}
+
+/// A PDF page in which Adobe Acrobat can turn the box.
+pub fn pdf(m: &Model3D, f: &Folded, time: f64, name: &str) -> Result<Vec<u8>, String> {
+    let body = body_at(m, f, time);
+    let names = tayya_fold::prc::Names { outside: tr("Outside"), inside: tr("Inside"), edges: tr("Cut edges"), lines: tr("Lines"), product: tr("Product") };
+    let art = m.show_images.then_some(&f.artwork);
+    let model = tayya_fold::prc::write(name, &tayya_fold::prc::parts(&body, f.material.front, f.material.back, art, &names));
+
+    let [_, _, w, h] = tayya_io::pdf_3d::PLACE;
+    let (middle, radius) = frame_of(f, &body);
+    let view = |name: &str, yaw: f64, pitch: f64, see_through: bool| {
+        let camera = Camera { yaw, pitch, perspective: true, ..Default::default() };
+        let (camera, distance, angle) = View::new(&camera, middle, radius, w, h).for_pdf(w.min(h));
+        tayya_io::pdf_3d::View { name: tr(name), camera, distance, angle, see_through }
+    };
+    let corner = Camera::default();
+    let views = [
+        view("Corner", corner.yaw, corner.pitch, false),
+        view("Front", 0.0, 0.0, false),
+        view("Back", 180.0, 0.0, false),
+        view("Top", 0.0, 89.0, false),
+        view("See-through", corner.yaw, corner.pitch, true),
+    ];
+    // Three dots for each point on the paper print well.
+    let shot = picture(m, f, time, (w * 3.0) as usize, (h * 3.0) as usize, Some([255; 3]), &corner);
+    let poster = tayya_fold::export::jpeg(&shot)?;
+    let hint = tr("Open this page in Adobe Acrobat Reader on a computer, then click the box to turn it.");
+    tayya_io::pdf_3d::write(&tayya_io::pdf_3d::Scene { title: name, hint: &hint, model: &model, poster: &poster, views: &views })
 }
 
 /// The middle and size of the closed box, so the view stands still while it folds.
@@ -243,10 +298,14 @@ pub fn picture(m: &Model3D, f: &Folded, time: f64, w: usize, h: usize, bg: Optio
 /// The same with other artwork on the box, when there is any.
 #[allow(clippy::too_many_arguments)]
 pub fn picture_with(m: &Model3D, f: &Folded, art: Option<&Artwork>, time: f64, w: usize, h: usize, bg: Option<[u8; 3]>, cam: &Camera) -> Frame {
-    let body = body_at(m, f, time);
-    let (center, radius) = frame_of(f, &body);
+    picture_of(&body_at(m, f, time), m, f, art, w, h, bg, cam)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn picture_of(body: &Mesh, m: &Model3D, f: &Folded, art: Option<&Artwork>, w: usize, h: usize, bg: Option<[u8; 3]>, cam: &Camera) -> Frame {
+    let (center, radius) = frame_of(f, body);
     let view = View::new(cam, center, radius, w as f64, h as f64);
-    let mut scene = scene(m, f, &body, view, bg, None, 2);
+    let mut scene = scene(m, f, body, view, bg, None, 2);
     scene.artwork = art.or(scene.artwork);
     render(&scene, w, h)
 }

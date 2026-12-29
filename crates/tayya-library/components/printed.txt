@@ -1,0 +1,33 @@
+component tear_line
+title Perforated line
+folder Individual Components/Cuts
+note One perforated line from side to side, for tickets, coupons and reply cards.
+anchors 90
+param TLY 30 min=1 group=Cuts "Perforated line distance from the edge"
+perf: M 0 0-TLY H W
+panel W/2 0-TLY/2 Part that comes off
+===
+component tag_end
+title Tag end with a hole
+folder Individual Components/Panels
+note A narrower end with a hole for a string, as on luggage tags.
+anchors 90
+param TGH 15 min=5 group=Main "Height of the tag end"
+param TGQ W*0.25 min=0 group=Main "Slant on each side"
+param TGD 4 min=0 group=Cuts "Hole diameter"
+open: M 0 0 H W
+cut: M 0 0 L TGQ TGH r=2 H W-TGQ r=2 L W 0
+if TGD>0
+cut: O W/2 TGH*0.45 TGD/2
+end
+===
+component cord_pair
+title Two holes for a string
+folder Individual Components/Cuts
+note The string goes around two buttons, or an elastic band goes through.
+anchors 90
+param CPD 4 min=1 group=Cuts "Hole diameter"
+param CPX W*0.6 min=2 group=Cuts "Distance between the holes"
+param CPY 12 min=2 group=Cuts "Hole distance from the edge"
+cut: O W/2-CPX/2 0-CPY CPD/2
+cut: O W/2+CPX/2 0-CPY CPD/2

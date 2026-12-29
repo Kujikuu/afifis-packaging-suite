@@ -71,7 +71,10 @@ fn alone(blanks: &[Blank], (id, count): (DrawingId, u32), sheets: &[Sheet], gap:
     let Some(b) = blanks.iter().find(|b| b.id == id) else { return vec![] };
     let mut out: Vec<Layout> = Vec::new();
     for s in sheets {
-        let Some(c) = automatic(b, std::slice::from_ref(s), (gap, gap), turns).into_iter().filter(|c| c.ups > 0).max_by_key(|c| c.ups) else { continue };
+        let Some(c) = automatic(b, std::slice::from_ref(s), (gap, gap), turns).into_iter().filter(|c| c.ups > 0).max_by(|a, b| crate::layout::better(a, b))
+        else {
+            continue;
+        };
         let method = Method::Array { pattern: c.pattern, turned: c.turned, rows: c.rows, cols: c.cols, fit: true };
         let run = count.div_ceil(c.ups as u32) * c.ups as u32;
         out.push(Layout { sheet: c.sheet, gap_x: c.gap_x, gap_y: c.gap_y, method, source: id, placed: c.placed, run, marks: false });
@@ -117,7 +120,16 @@ fn together(blanks: &[Blank], wanted: &[(DrawingId, u32)], sheet: &Sheet, gap: f
     let on = |id: DrawingId| placed.iter().filter(|p| p.source == id).count() as u32;
     let sheets = wanted.iter().map(|w| w.1.div_ceil(on(w.0).max(1))).max()?;
     let run = sheets * placed.len() as u32;
-    Some(Layout { sheet: sheet.clone(), gap_x: gap, gap_y: gap, method: Method::Manual, source: wanted[0].0, placed, run, marks: false })
+    Some(Layout {
+        sheet: crate::trimmed(sheet, &placed, blanks),
+        gap_x: gap,
+        gap_y: gap,
+        method: Method::Manual,
+        source: wanted[0].0,
+        placed,
+        run,
+        marks: false,
+    })
 }
 
 #[cfg(test)]

@@ -6,12 +6,14 @@ use crate::lang::tr;
 use crate::theme::pal;
 use crate::widgets::{cell_text, cells, edit_box, icon_button, in_cell, note, table_head, table_row, Edit};
 use eframe::egui::{self, Frame, Id, Margin, Ui};
+use tayya_model::params::MAIN;
 use tayya_model::{expr::show as num, expr::FUNCTIONS, Param};
 
 pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
     let c = pal(ui);
     let hidden_id = Id::unique("hidden parameters");
     let mut all = ui.data(|m| m.get_temp::<bool>(hidden_id)).unwrap_or(false);
+    let id = d.active;
     let picked_id = Id::unique("picked parameter");
     let mut picked = ui.data(|m| m.get_temp::<String>(picked_id)).unwrap_or_default();
 
@@ -19,11 +21,11 @@ pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
             if icon_button(ui, "add", 26.0, false, "Add parameter").clicked() {
-                let name = (1..).map(|i| format!("P{i}")).find(|n| d.project.params.get(n).is_none()).unwrap_or_default();
-                d.change("Add parameter", |p| p.params.add(Param { name: name.clone(), group: "Main".into(), expr: "10".into(), ..Default::default() }));
+                let name = (1..).map(|i| format!("P{i}")).find(|n| d.table().get(n).is_none()).unwrap_or_default();
+                d.change("Add parameter", |p| p.table_mut(id).add(Param { name: name.clone(), group: "Main".into(), expr: "10".into(), ..Default::default() }));
                 picked = name;
             }
-            let at = d.project.params.rows.iter().position(|r| r.name == picked);
+            let at = d.table().rows.iter().position(|r| r.name == picked);
             ui.add_enabled_ui(at.is_some(), |ui| {
                 if icon_button(ui, "delete", 26.0, false, "Delete parameter").clicked() {
                     delete(app, d, &picked);
@@ -32,14 +34,14 @@ pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
             ui.add_enabled_ui(at.is_some_and(|i| i > 0), |ui| {
                 if icon_button(ui, "up", 26.0, false, "Move up").clicked() {
                     if let Some(i) = at {
-                        d.change("Move parameter", |p| p.params.rows.swap(i, i - 1));
+                        d.change("Move parameter", |p| p.table_mut(id).rows.swap(i, i - 1));
                     }
                 }
             });
-            ui.add_enabled_ui(at.is_some_and(|i| i + 1 < d.project.params.rows.len()), |ui| {
+            ui.add_enabled_ui(at.is_some_and(|i| i + 1 < d.table().rows.len()), |ui| {
                 if icon_button(ui, "down", 26.0, false, "Move down").clicked() {
                     if let Some(i) = at {
-                        d.change("Move parameter", |p| p.params.rows.swap(i, i + 1));
+                        d.change("Move parameter", |p| p.table_mut(id).rows.swap(i, i + 1));
                     }
                 }
             });
@@ -67,7 +69,7 @@ pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
     table_head(ui, &[("Name", widths[0]), ("Expression", widths[1]), ("Value", widths[2]), ("Description", widths[3])]);
     egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
         let mut groups: Vec<String> = vec![];
-        for r in &d.project.params.rows {
+        for r in &d.table().rows {
             if !groups.contains(&r.group) {
                 groups.push(r.group.clone());
             }
@@ -75,13 +77,12 @@ pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
         // The sizes that people change most come first.
         groups.sort_by_key(|g| g != "Main");
         for g in groups {
-            let rows: Vec<usize> =
-                (0..d.project.params.rows.len()).filter(|i| d.project.params.rows[*i].group == g && (all || !d.project.params.rows[*i].hidden)).collect();
+            let rows: Vec<usize> = (0..d.table().rows.len()).filter(|i| d.table().rows[*i].group == g && (all || !d.table().rows[*i].hidden)).collect();
             if rows.is_empty() {
                 continue;
             }
-            let id = Id::unique(("group", &g));
-            let open = ui.data_mut(|m| *m.get_persisted_mut_or_insert_with(id, || true));
+            let group = Id::unique(("group", &g));
+            let open = ui.data_mut(|m| *m.get_persisted_mut_or_insert_with(group, || true));
             let (r, resp) = ui.allocate_exact_size(egui::vec2(w, 24.0), egui::Sense::click());
             ui.painter().rect_filled(r, 0.0, c.chrome.gamma_multiply(0.7));
             crate::icons::draw(
@@ -93,13 +94,13 @@ pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
             );
             ui.painter().text(r.left_center() + egui::vec2(23.0, 0.0), egui::Align2::LEFT_CENTER, tr(&g), crate::theme::strong(crate::theme::TEXT), c.ink);
             if resp.clicked() {
-                ui.data_mut(|m| m.insert_persisted(id, !open));
+                ui.data_mut(|m| m.insert_persisted(group, !open));
             }
             if !open {
                 continue;
             }
             for i in rows {
-                let row = d.project.params.rows[i].clone();
+                let row = d.table().rows[i].clone();
                 let value = ev.rows.get(i).cloned().unwrap_or(Ok(0.0));
                 let (resp, change) = table_row(ui, 27.0, picked == row.name, |ui, r| {
                     let [a, b, v, t] = cells(r, widths);
@@ -171,18 +172,19 @@ pub fn show(app: &mut App, d: &mut Doc, ui: &mut Ui) {
 }
 
 fn apply(app: &mut App, d: &mut Doc, i: usize, what: &str, x: &str) {
-    let old = d.project.params.rows[i].name.clone();
+    let id = d.active;
+    let old = d.table().rows[i].name.clone();
     if what == "name" {
         let good = x.chars().next().is_some_and(char::is_alphabetic) && x.chars().all(|c| c.is_alphanumeric() || c == '_');
-        if !good || (x != old && d.project.params.get(x).is_some()) {
+        if !good || (x != old && d.table().get(x).is_some()) {
             app.fail(format!("{x} can't be used as a name"));
             return;
         }
-        d.change("Rename parameter", |p| rename(p, &old, x));
+        d.change("Rename parameter", |p| rename(p, id, &old, x));
         return;
     }
     d.change_running("Change parameter", &format!("param {old}"), |p| {
-        let r = &mut p.params.rows[i];
+        let r = &mut p.table_mut(id).rows[i];
         match what {
             "note" => r.note = x.into(),
             _ => r.expr = x.into(),
@@ -193,13 +195,14 @@ fn apply(app: &mut App, d: &mut Doc, i: usize, what: &str, x: &str) {
 /// Smallest and largest value, and the group. Opens with a right click.
 fn limits(d: &mut Doc, i: usize, ui: &mut Ui) {
     ui.set_min_width(220.0);
-    let row = d.project.params.rows[i].clone();
+    let id = d.active;
+    let row = d.table().rows[i].clone();
     for (label, part, text) in [("Group", 0, row.group), ("Smallest", 1, row.min), ("Largest", 2, row.max)] {
         ui.horizontal(|ui| {
             ui.add_sized([64.0, 22.0], egui::Label::new(tr(label)).halign(egui::Align::LEFT));
             if let (_, Edit::Done(x)) = edit_box(ui, Id::unique(("limit", i, part)), &text, &text, 130.0, true, None) {
                 d.change("Change parameter", |p| {
-                    let r = &mut p.params.rows[i];
+                    let r = &mut p.table_mut(id).rows[i];
                     match part {
                         0 => r.group = x,
                         1 => r.min = x,
@@ -211,18 +214,19 @@ fn limits(d: &mut Doc, i: usize, ui: &mut Ui) {
     }
     let mut hidden = row.hidden;
     if crate::widgets::check(ui, &mut hidden, "Hide in the short list").changed() {
-        d.change("Change parameter", |p| p.params.rows[i].hidden = hidden);
+        d.change("Change parameter", |p| p.table_mut(id).rows[i].hidden = hidden);
     }
 }
 
 fn delete(app: &mut App, d: &mut Doc, name: &str) {
-    let used = d.project.params.rows.iter().any(|r| r.name != name && uses(&r.expr, name));
+    let id = d.active;
+    let used = d.table().rows.iter().any(|r| r.name != name && uses(&r.expr, name));
     if used {
         app.fail(format!("{name} is used in another formula"));
         return;
     }
     let before = d.root().map(|r| d.eval(r).problems.len()).unwrap_or(0);
-    d.change("Delete parameter", |p| p.params.rows.retain(|r| r.name != name));
+    d.change("Delete parameter", |p| p.table_mut(id).rows.retain(|r| r.name != name));
     if d.root().map(|r| d.eval(r).problems.len()).unwrap_or(0) > before {
         d.undo();
         app.fail(format!("{name} is needed by a component"));
@@ -237,26 +241,33 @@ fn uses(expr: &str, name: &str) -> bool {
     v.iter().any(|x| x == name)
 }
 
+/// A formula with another name in place of one of its names.
+fn replaced(text: &str, old: &str, new: &str) -> String {
+    let mut out = String::new();
+    let mut word = String::new();
+    for ch in text.chars().chain(['\0']) {
+        if ch.is_alphanumeric() || ch == '_' {
+            word.push(ch);
+            continue;
+        }
+        out.push_str(if word == old { new } else { &word });
+        word.clear();
+        if ch != '\0' {
+            out.push(ch);
+        }
+    }
+    out
+}
+
 /// Gives a parameter another name, in every formula that uses it. Components keep their own
 /// name for it and get a link to the new one.
-fn rename(p: &mut tayya_model::Project, old: &str, new: &str) {
-    let swap = |t: &str| -> String {
-        let mut out = String::new();
-        let mut word = String::new();
-        for ch in t.chars().chain(['\0']) {
-            if ch.is_alphanumeric() || ch == '_' {
-                word.push(ch);
-                continue;
-            }
-            out.push_str(if word == old { new } else { &word });
-            word.clear();
-            if ch != '\0' {
-                out.push(ch);
-            }
-        }
-        out
-    };
-    for r in &mut p.params.rows {
+fn rename(p: &mut tayya_model::Project, id: tayya_model::DrawingId, old: &str, new: &str) {
+    let root = p.root_one_up(id).unwrap_or(id);
+    let of_main = p.one_up(root).is_some_and(|o| o.own.is_none());
+    let swap = |t: &str| replaced(t, old, new);
+    // The other parts call the sizes of the main box by a longer name.
+    let swap_main = |t: &str| replaced(t, &format!("{MAIN}{old}"), &format!("{MAIN}{new}"));
+    for r in &mut p.table_mut(id).rows {
         if r.name == old {
             r.name = new.into();
         }
@@ -266,6 +277,15 @@ fn rename(p: &mut tayya_model::Project, old: &str, new: &str) {
         p.components.iter().filter_map(|(id, s)| Some((id.clone(), tayya_model::ComponentDef::parse(s).ok()?.params.iter().any(|x| x.name == old)))).collect();
     for d in &mut p.drawings {
         let tayya_model::DrawingKind::OneUp(one) = &mut d.kind else { continue };
+        if let Some(own) = one.own.as_mut().filter(|_| of_main) {
+            for r in &mut own.rows {
+                (r.expr, r.min, r.max) = (swap_main(&r.expr), swap_main(&r.min), swap_main(&r.max));
+            }
+        }
+        // The other parts have a parameter of the same name for themselves.
+        if one.own.is_none() != of_main || !of_main && d.id != root {
+            continue;
+        }
         for i in &mut one.instances {
             for b in &mut i.binds {
                 b.1 = swap(&b.1);
@@ -301,7 +321,7 @@ mod tests {
             let (mut p, id) = tayya_library::open_design(d, tayya_model::Material::default());
             let before = p.evaluate(id, &mut Default::default());
             for n in ["B", "H"] {
-                rename(&mut p, n, &format!("{n}_new"));
+                rename(&mut p, id, n, &format!("{n}_new"));
             }
             let after = p.evaluate(id, &mut Default::default());
             assert!(after.problems.is_empty(), "{:?}", after.problems);
