@@ -1236,8 +1236,6 @@ All designs
 كل التصميمات
 My design
 تصميمي
-Search or describe it
-ابحث أو صف المنتج
 Search or describe it: perfume bottle, 12 cm high
 ابحث أو صف المنتج: زجاجة عطر ارتفاعها 12 سم
 Use Save to my designs in the File menu to keep a box here.
@@ -4227,8 +4225,22 @@ Save a film of the folding
 احفظ فيديو للطي
 Save a 3D page for the phone
 احفظ صفحة 3D للهاتف
-This box fits on none of the sheets. Add a bigger sheet in the preferences.
-لا يتسع أي فرخ لهذه العلبة. أضف فرخًا أكبر من الإعدادات.
+This box fits on none of the sheets. Use the files for one box.
+لا يتسع أي فرخ لهذه العلبة. استخدم ملفات العلبة الواحدة.
+Next come the files for the printer and the die maker.
+الخطوة التالية: ملفات المطبعة وصانع الداي كت.
+Bigger than a sheet
+أكبر من الفرخ
+The parts of this box don't fit on one sheet together. They are usually cut one by one on a cutting table, from the files for one box.
+قطع هذه العلبة لا يسعها فرخ واحد معًا. تُقص عادةً قطعةً قطعةً على طاولة القص، من ملفات العلبة الواحدة.
+This box fits on none of the sheets. It is usually cut on a cutting table, from the files for one box.
+لا يتسع أي فرخ لهذه العلبة. تُقص عادةً على طاولة القص، من ملفات العلبة الواحدة.
+Board in one box
+الكرتون في العلبة الواحدة
+Parts
+القطع
+If your printer has a bigger sheet, add it in the preferences.
+إذا كان لدى مطبعتك فرخ أكبر، فأضفه من الإعدادات.
 Cost of the job
 تكلفة الطلبية
 Prices

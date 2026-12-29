@@ -8,7 +8,7 @@ use crate::doc::Doc;
 use crate::lang::tr;
 use crate::theme::pal;
 use eframe::egui::{pos2, vec2, Align2, FontId, Id, RichText, Sense, Ui};
-use tayya_model::{expr::show as num, DrawingId, DrawingKind, Layout, Method, Sheet};
+use tayya_model::{expr::show as num, DrawingId, DrawingKind, Layout, Machine, Method, Sheet};
 use tayya_produce::{automatic, better, Blank, Candidate, CostInput};
 
 /// The best way for every sheet, worked out again when the box or the gap changes.
@@ -22,7 +22,17 @@ pub struct Choices {
 const RUN: u32 = 5000;
 
 /// The best candidate of every sheet, in the order of the list. Sheets that are too small are left out.
-fn best(blank: &Blank, sheets: &[Sheet], gap: f64) -> Vec<Candidate> {
+/// A box that fits on none of them gets the big boards of cutting tables.
+fn best(blank: &Blank, sheets: &[Sheet], machine: Option<&Machine>, gap: f64) -> Vec<Candidate> {
+    let usual = best_of(blank, sheets, gap);
+    if usual.is_empty() {
+        best_of(blank, &tayya_produce::for_machine(tayya_library::big_sheets(), machine), gap)
+    } else {
+        usual
+    }
+}
+
+fn best_of(blank: &Blank, sheets: &[Sheet], gap: f64) -> Vec<Candidate> {
     let all = automatic(blank, sheets, (gap, gap), true);
     sheets.iter().filter_map(|s| all.iter().filter(|c| c.sheet.name == s.name && c.ups > 0).max_by(|a, b| better(a, b))).cloned().collect()
 }
@@ -45,22 +55,19 @@ pub fn first(app: &mut App, root: DrawingId) {
     let machine = app.prefs.machine.clone();
     let (sheets, gap) = (app.prefs.press_sheets(machine.as_ref()), app.prefs.gap);
     let usual = app.prefs.last_sheet.clone();
-    let made = app
-        .with_doc(|_, d| {
-            let blank = d.blank(root);
-            let list = if blank.area > 0.0 { best(&blank, &sheets, gap) } else { vec![] };
-            let pick = list.iter().find(|c| c.sheet.name == usual).or_else(|| list.iter().find(|c| c.sheet.name == "700 x 1000")).or(list.first())?;
-            let name = format!("{}_Layout", d.project.drawing(root).map_or("Box", |x| x.name.as_str()));
-            let l = layout(pick, root, RUN);
-            Some(d.change("New layout", |p| {
-                p.machine = p.machine.take().or(machine);
-                p.add_drawing(&name, DrawingKind::Layout(l))
-            }))
-        })
-        .flatten();
-    if made.is_none() {
-        app.fail("This box fits on none of the sheets. Add a bigger sheet in the preferences.");
-    }
+    // Without a layout the step says what to do instead.
+    app.with_doc(|_, d| {
+        let blank = d.blank(root);
+        let list = if blank.area > 0.0 { best(&blank, &sheets, machine.as_ref(), gap) } else { vec![] };
+        let pick = list.iter().find(|c| c.sheet.name == usual).or_else(|| list.iter().find(|c| c.sheet.name == "700 x 1000")).or(list.first())?;
+        let name = format!("{}_Layout", d.project.drawing(root).map_or("Box", |x| x.name.as_str()));
+        let l = layout(pick, root, RUN);
+        Some(d.change("New layout", |p| {
+            p.machine = p.machine.take().or(machine);
+            p.add_drawing(&name, DrawingKind::Layout(l))
+        }))
+    })
+    .flatten();
 }
 
 fn change(d: &mut Doc, what: &str, f: impl FnOnce(&mut Layout)) {
@@ -74,7 +81,7 @@ fn change(d: &mut Doc, what: &str, f: impl FnOnce(&mut Layout)) {
 
 pub fn show(app: &mut App, ui: &mut Ui) {
     let Some(DrawingKind::Layout(l)) = app.doc().and_then(Doc::kind).cloned() else {
-        hint(ui, "This box fits on none of the sheets. Add a bigger sheet in the preferences.");
+        too_big(app, ui);
         return;
     };
     let mut run = None;
@@ -124,6 +131,42 @@ pub fn show(app: &mut App, ui: &mut Ui) {
     }
 }
 
+/// For a box that is bigger than every sheet: what it costs by itself, and the way to its files.
+fn too_big(app: &mut App, ui: &mut Ui) {
+    let Some((pieces, area, price)) = app
+        .with_doc(|_, d| {
+            let b = d.blank(d.root()?);
+            Some((b.outlines.len(), b.area / 1e6, price(d)))
+        })
+        .flatten()
+    else {
+        return;
+    };
+    heading(ui, "Bigger than a sheet");
+    let why = if pieces > 1 {
+        "The parts of this box don't fit on one sheet together. They are usually cut one by one on a cutting table, from the files for one box."
+    } else {
+        "This box fits on none of the sheets. It is usually cut on a cutting table, from the files for one box."
+    };
+    hint(ui, why);
+    ui.add_space(6.0);
+    if pieces > 1 {
+        fact(ui, "Parts", &pieces.to_string(), true);
+    }
+    fact(ui, "Board in one box", &format!("{} m²", num(area, 2)), true);
+    if let Some((one, _)) = price {
+        fact(ui, "Cost of one box", &format!("{one:.3}"), true);
+        if app.prefs.prices.is_empty() {
+            hint(ui, "Worked out with example prices. Type yours under Prices.");
+        }
+    }
+    hint(ui, "If your printer has a bigger sheet, add it in the preferences.");
+    ui.add_space(4.0);
+    if fold_out(ui, "Prices") {
+        prices(app, ui);
+    }
+}
+
 /// Production cost of one box and of the job.
 fn price(d: &mut Doc) -> Option<(f64, f64)> {
     let t = d.cost()?;
@@ -161,7 +204,7 @@ fn sheets(app: &mut App, ui: &mut Ui, l: &Layout) {
         let blank = d.blank(l.source);
         let key = format!("{} {} {} {:?} {}", blank.bbox.w(), blank.bbox.h(), blank.area, blank.outlines.len(), l.gap_x) + &format!("{all:?}");
         if kept.key != key {
-            kept = Choices { key, list: best(&blank, &all, l.gap_x) };
+            kept = Choices { key, list: best(&blank, &all, machine.as_ref(), l.gap_x) };
         }
         let costs: Vec<Option<f64>> = kept.list.iter().map(|k| price_on(d, k, &blank, l.run)).collect();
         let least = costs.iter().flatten().copied().fold(f64::MAX, f64::min);

@@ -28,27 +28,30 @@ pub fn show(app: &mut App, ui: &mut Ui) {
                 name(ui, 28.0);
             });
             ui.add_space(14.0);
-            // In the easy view the boxes are right here.
-            let first = if app.prefs.simple { 2 } else { 0 };
-            for cmd in [Cmd::New, Cmd::Library, Cmd::Open, Cmd::Import].into_iter().skip(first) {
-                big_action(app, ui, cmd);
-            }
-            if app.prefs.simple {
-                ui.add_space(18.0);
-                app.browser.uses(ui);
-            }
-            // The other language is offered in its own words.
-            ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
-                let other = if app.prefs.arabic { "English" } else { "العربية" };
-                if ui.add(egui::Button::new(other).frame(false)).on_hover_text(tr("Language")).clicked() {
-                    app.prefs.arabic = !app.prefs.arabic;
-                    crate::lang::set_arabic(app.prefs.arabic);
-                }
+            // This part keeps its place at the bottom, and in a short window the list above it scrolls.
+            Panel::bottom("start foot").frame(Frame::new().inner_margin(Margin { top: 8, ..Margin::ZERO })).show_separator_line(false).show(ui, |ui| {
                 if app.prefs.seen != crate::dialogs::VERSION {
                     let news = ui.add(egui::Button::new(tr(format!("What's new in {}", crate::dialogs::VERSION))).frame(false));
                     if news.clicked() {
                         app.queue.push(Cmd::News);
                     }
+                }
+                // The other language is offered in its own words.
+                let other = if app.prefs.arabic { "English" } else { "العربية" };
+                if ui.add(egui::Button::new(other).frame(false)).on_hover_text(tr("Language")).clicked() {
+                    app.prefs.arabic = !app.prefs.arabic;
+                    crate::lang::set_arabic(app.prefs.arabic);
+                }
+            });
+            egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+                // In the easy view the boxes are right here.
+                let first = if app.prefs.simple { 2 } else { 0 };
+                for cmd in [Cmd::New, Cmd::Library, Cmd::Open, Cmd::Import].into_iter().skip(first) {
+                    big_action(app, ui, cmd);
+                }
+                if app.prefs.simple {
+                    ui.add_space(18.0);
+                    app.browser.uses(ui);
                 }
             });
         });
@@ -109,11 +112,9 @@ fn designs(app: &mut App, ui: &mut Ui) {
         let like = b.like_what().map(|name| format!("Like {}", tr(name)));
         let title = like.unwrap_or(if simple { "What do you want to make?" } else { "Start from a design" }.into());
         ui.label(egui::RichText::new(tr(title)).font(theme::strong(20.0)));
-        if simple {
-            let w = (ui.available_width() - 30.0).clamp(200.0, 400.0);
-            ui.add_space((ui.available_width() - w - 6.0).max(8.0));
-            b.search_box(ui, w, "Describe it: perfume bottle, 12 cm high");
-        }
+        let w = (ui.available_width() - 30.0).clamp(200.0, 400.0);
+        ui.add_space((ui.available_width() - w - 6.0).max(8.0));
+        b.search_box(ui, w, "Describe it: perfume bottle, 12 cm high");
     });
     ui.add_space(4.0);
     if !simple {
@@ -136,7 +137,8 @@ fn designs(app: &mut App, ui: &mut Ui) {
 }
 
 fn folder_tabs(b: &mut gallery::Browser, ui: &mut Ui) {
-    ui.horizontal(|ui| {
+    // On a second line where they don't fit. A row wider than the window would push the pictures out of it.
+    ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing.x = 0.0;
         let mut tops: Vec<&str> = tayya_library::designs().iter().filter_map(|d| d.folder.split('/').next()).collect();
         tops.sort_by_key(|t| tayya_library::designs().iter().position(|d| d.folder.starts_with(t)));
@@ -150,9 +152,6 @@ fn folder_tabs(b: &mut gallery::Browser, ui: &mut Ui) {
                 b.folder = path.into();
             }
         }
-        let w = 220.0;
-        ui.add_space((ui.available_width() - w - 6.0).max(8.0));
-        b.search_box(ui, w, "Search or describe it");
     });
 }
 

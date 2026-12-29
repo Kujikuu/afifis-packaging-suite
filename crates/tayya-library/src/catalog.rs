@@ -67,6 +67,12 @@ pub fn sheets() -> Vec<Sheet> {
     ]
 }
 
+/// Boards for flatbed printers and cutting tables. They are only offered for boxes that fit on no other sheet.
+pub fn big_sheets() -> Vec<Sheet> {
+    let s = |name: &str, w: f64, h: f64| Sheet { name: name.into(), w, h, margins: [10.0; 4], roll: None };
+    vec![s("1600 x 3200", 3200.0, 1600.0), s("2050 x 3050", 3050.0, 2050.0)]
+}
+
 /// Usual limits of presses and die cutters, by the sheet they are made for. Everyone changes them to
 /// those of their own machine.
 pub fn machines() -> Vec<Machine> {

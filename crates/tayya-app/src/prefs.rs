@@ -167,11 +167,13 @@ impl Prefs {
     pub fn all_sheets(&self) -> Vec<Sheet> {
         let mut v = self.sheets.clone();
         v.extend(tayya_library::sheets());
+        v.extend(tayya_library::big_sheets());
         v
     }
-    /// What is printed on, without the paper formats of a plotter.
+    /// What is printed on, without the paper formats of a plotter and the big boards of cutting tables.
     pub fn press_sheets(&self, machine: Option<&Machine>) -> Vec<Sheet> {
-        let all = self.all_sheets().into_iter().filter(|s| !s.name.starts_with(['A', 'B'])).collect();
+        let all =
+            self.all_sheets().into_iter().filter(|s| !s.name.starts_with(['A', 'B']) && tayya_library::big_sheets().iter().all(|b| b.name != s.name)).collect();
         tayya_produce::for_machine(all, machine)
     }
     pub fn all_machines(&self) -> Vec<Machine> {

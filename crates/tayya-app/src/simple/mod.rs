@@ -125,6 +125,7 @@ pub fn show(app: &mut App, ui: &mut Ui) {
 
 fn bar(app: &mut App, ui: &mut Ui, open: bool) {
     let whole = ui.max_rect();
+    let mut free = whole.x_range();
     ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
         ui.spacing_mut().item_spacing.x = 2.0;
         if app.doc().is_some() {
@@ -134,9 +135,7 @@ fn bar(app: &mut App, ui: &mut Ui, open: bool) {
             }
             ui.add_space(4.0);
         }
-        if !app.system_menus {
-            crate::menus::short(app, ui);
-        }
+        free.min = if app.system_menus { ui.cursor().left() } else { crate::menus::short(app, ui) } + 8.0;
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.spacing_mut().item_spacing.x = 4.0;
             let all = ui.add(egui::Button::new(tr("All tools")).min_size(vec2(0.0, 30.0))).on_hover_text(tr("Shows every drawing, die and machine tool"));
@@ -149,27 +148,31 @@ fn bar(app: &mut App, ui: &mut Ui, open: bool) {
                     crate::toolbar::tool_button(app, ui, c, 34.0);
                 }
             }
+            free.max = ui.min_rect().left() - 8.0;
         });
     });
     if open {
-        steps(app, ui, whole);
+        steps(app, ui, whole, free);
     }
 }
 
-/// The steps in the middle of the bar. Each can be opened at any time.
-fn steps(app: &mut App, ui: &mut Ui, bar: Rect) {
+/// The steps in the middle of the bar. Each can be opened at any time. `free` is what the menus and
+/// the buttons leave, and the steps move closer together when it is short.
+fn steps(app: &mut App, ui: &mut Ui, bar: Rect, free: egui::Rangef) {
     let c = pal(ui);
     let now = app.simple.step;
     let text: Vec<_> = Step::ALL
         .iter()
         .map(|s| crate::rtl::line(ui.painter(), &tr(s.name()), if *s == now { theme::strong(theme::LARGE) } else { FontId::proportional(theme::LARGE) }, c.ink))
         .collect();
-    let gap = 22.0;
-    let wide: f32 = text.iter().map(|g| g.size().x + 28.0).sum::<f32>() + gap * 4.0;
-    // In the middle of the window, unless the menus need the room.
-    let mut x = (bar.center().x - wide / 2.0).max(bar.left() + 250.0);
+    let words: f32 = text.iter().map(|g| g.size().x).sum();
+    let ease = ((free.span() - words - 5.0 * 12.0 - 4.0 * 14.0) / (5.0 * 16.0 + 4.0 * 8.0)).clamp(0.0, 1.0);
+    let (room, gap) = (12.0 + 16.0 * ease, 14.0 + 8.0 * ease);
+    let wide = words + room * 5.0 + gap * 4.0;
+    // In the middle of the window, unless the menus or the buttons need the place.
+    let mut x = (bar.center().x - wide / 2.0).min(free.max - wide).max(free.min);
     for (i, (s, g)) in Step::ALL.into_iter().zip(text).enumerate() {
-        let r = Rect::from_min_size(pos2(x, bar.top() + 9.0), vec2(g.size().x + 28.0, 34.0));
+        let r = Rect::from_min_size(pos2(x, bar.top() + 9.0), vec2(g.size().x + room, 34.0));
         let resp = ui.interact(r, Id::unique(("step", i)), Sense::click());
         let on = s == now;
         if on || resp.hovered() {
@@ -378,7 +381,8 @@ impl App {
                 if self.sheet_of(root).is_none() {
                     sheet::first(self, root);
                 }
-                self.sheet_of(root)
+                // A box that is too big for every sheet stays in sight as it is.
+                self.sheet_of(root).or(Some(root))
             }
         };
         let Some(id) = to else { return };

@@ -72,12 +72,15 @@ pub fn bar(app: &mut App, ui: &mut Ui) {
     });
 }
 
-/// The menus of the easy view.
-pub fn short(app: &mut App, ui: &mut Ui) {
-    egui::MenuBar::new().ui(ui, |ui| {
-        ui.spacing_mut().button_padding = vec2(8.0, 5.0);
-        menus(app, ui, true);
-    });
+/// The menus of the easy view. Answers where the last one ends.
+pub fn short(app: &mut App, ui: &mut Ui) -> f32 {
+    egui::MenuBar::new()
+        .ui(ui, |ui| {
+            ui.spacing_mut().button_padding = vec2(8.0, 5.0);
+            menus(app, ui, true);
+            ui.cursor().left()
+        })
+        .inner
 }
 
 fn menus(app: &mut App, ui: &mut Ui, simple: bool) {

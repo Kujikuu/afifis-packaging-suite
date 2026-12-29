@@ -6,7 +6,7 @@ mod designs;
 pub mod size_names;
 mod uses;
 
-pub use catalog::{cost_model, dieboard_defaults, machines, materials, roll, sheets};
+pub use catalog::{big_sheets, cost_model, dieboard_defaults, machines, materials, roll, sheets};
 pub use describe::{open_for, Entry, Wish};
 pub use designs::{designs, open_like, popular, similar, Board, Design};
 pub use uses::{Use, USES};

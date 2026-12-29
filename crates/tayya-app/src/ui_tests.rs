@@ -784,6 +784,36 @@ fn turning_playing_and_picking_in_3d() {
     assert!(r.doc().looks[&id].time > 3.9);
 }
 
+/// A board display whose parts fit on no sheet together still gets a price, and a big box a big board.
+#[test]
+fn a_box_bigger_than_every_sheet() {
+    let mut r = Run::easy("DS 204");
+    r.app().go_to_step(crate::simple::Step::Sheet);
+    r.frames(3);
+    assert!(r.doc().is_one_up() && r.doc().cost().is_some());
+    let mut r = Run::easy("DS 343");
+    r.app().go_to_step(crate::simple::Step::Sheet);
+    r.frames(3);
+    let tayya_model::DrawingKind::Layout(l) = r.doc().kind().unwrap() else { panic!("no layout") };
+    assert!(tayya_library::big_sheets().iter().any(|s| s.name == l.sheet.name), "{}", l.sheet.name);
+}
+
+/// In the smallest window the folders go on a second line, and the language stays in sight.
+#[test]
+fn the_start_page_fits_a_small_window() {
+    let mut r = Run::new();
+    r.h.set_size([980.0, 620.0].into());
+    r.frames(4);
+    let last = r.h.get_all_by_label("My designs").map(|n| n.rect().right()).fold(0.0, f32::max);
+    assert!(last > 0.0 && last <= 980.0, "{last}");
+    let picture = r.h.get_by_label_contains("A10.10.03.03").rect();
+    assert!(picture.right() <= 980.0, "{picture:?}");
+    r.app().prefs.simple = true;
+    r.frames(4);
+    let language = r.h.get_by_label("العربية").rect();
+    assert!(language.bottom() <= 620.0, "{language:?}");
+}
+
 #[test]
 fn nothing_is_drawn_while_nothing_happens() {
     let mut r = Run::design("A20.20.03.03");

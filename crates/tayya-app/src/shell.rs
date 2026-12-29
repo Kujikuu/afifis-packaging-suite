@@ -533,6 +533,7 @@ pub fn status(app: &mut App, ui: &mut Ui) {
             let easy = app.prefs.simple && d.tool.tool == Tool::Select && matches!(d.kind(), Some(DrawingKind::OneUp(_)));
             let hint = match app.simple.step {
                 crate::simple::Step::Size if easy => "Click a flap to change its sizes.",
+                crate::simple::Step::Sheet if easy => "Next come the files for the printer and the die maker.",
                 _ if easy => "Drag a picture to move it. Drag its corners to change its size.",
                 _ => hint,
             };

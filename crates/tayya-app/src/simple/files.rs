@@ -289,6 +289,8 @@ fn save(app: &mut App, ctx: &egui::Context, r: &Row, k: Kind) {
         let o = Options { dims: r.dims, artwork: r.artwork, braille: r.extra == Extra::Braille, ..Default::default() };
         let k = if r.from == From::Paper { Kind::Paper } else { k };
         export::quick(app, ctx, id, k, o, r.extra == Extra::Glue, r.end);
+    } else if r.from == From::Sheet {
+        app.fail("This box fits on none of the sheets. Use the files for one box.");
     }
 }
 
